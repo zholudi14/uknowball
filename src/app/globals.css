@@ -3,7 +3,7 @@
 
 /*
   uknowball palette (gothic)
-  - ink:    #121111  near-black, page background
+  - silver: #666565  grey, page background
   - bone:   #f2e9e9  off-white, text and borders
   - blood:  #380606  deep red, accents and fills
 
@@ -12,11 +12,11 @@
 
 
 @theme {
-  --color-ink: #121111;
+  --color-silver: #666565;
   --color-bone: #f2e9e9;
   --color-blood: #380606;
 
-  --color-background: var(--color-ink);
+  --color-background: var(--color-silver);
   --color-foreground: var(--color-bone);
   --color-accent: var(--color-blood);
 
@@ -27,6 +27,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
+  --font-gothic: var(--font-unifraktur);
 }
 
 

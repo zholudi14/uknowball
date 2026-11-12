@@ -52,7 +52,7 @@ Grow an audience first. Monetize later (resale affiliate links, newsletter, spon
 
 ## Design
 - Gothic style: sharp edges (no rounded corners), no gradients.
-- Palette only: #121111 (ink, background), #f2e9e9 (bone, text), #380606 (blood, accent). Tokens live in src/app/globals.css.
+- Palette only: #666565 (silver, background), #f2e9e9 (bone, text), #380606 (blood, accent). Tokens live in src/app/globals.css.
 
 ## Code Requirements
 - Code must be written with proper readable indentations and spacing, also 'pressing Enter' for readability.
