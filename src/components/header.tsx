@@ -1,48 +1,67 @@
+"use client";
+
+// Site header: logo on the left, page links and the language menu on the right.
+// Slim bar that sticks to the top of the screen.
+
 import Image from "next/image";
 import Link from "next/link";
 
-import { SecondaryButton } from "@/components/secondary_button";
+import { LanguageMenu } from "@/components/language_menu";
+import { useLanguage } from "@/lib/i18n/language_provider";
 
 
 export function Header() {
+  const { t } = useLanguage();
+
+  const links = [
+    { href: "/#modes", label: t.nav_modes },
+    { href: "/#how", label: t.nav_how },
+    { href: "#credits", label: t.nav_credits },
+  ];
+
+
   return (
-    // Three columns: empty left | logo centered | globe on the right.
-    <header className="grid grid-cols-[1fr_auto_1fr] items-center px-13 py-6">
-      <Link href="/" aria-label="uknowball home" className="col-start-2">
+    <header
+      className="
+        sticky top-0 z-20 flex items-center justify-between gap-6
+        px-6 sm:px-13 py-2 bg-silver/40 backdrop-blur-md
+        border-b border-blood/30
+      "
+    >
+      <Link href="/" aria-label="uknowball home" className="shrink-0">
         <Image
           src="/images/logo.png"
           alt="uknowball"
           width={3739}
           height={1581}
           preload
-          className="h-21 w-auto"
+          className="h-auto w-24 sm:w-28"
         />
       </Link>
 
-      <SecondaryButton aria-label="Change language" className="px-3 justify-self-end">
-        <GlobeIcon />
-      </SecondaryButton>
+
+      <div className="flex items-center gap-8">
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-8">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="
+                    text-base font-light text-blood
+                    underline-offset-8 decoration-blood decoration-1
+                    hover:underline
+                  "
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <LanguageMenu />
+      </div>
     </header>
-  );
-}
-
-
-function GlobeIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3c2.5 2.5 3.75 5.5 3.75 9S14.5 18.5 12 21" />
-      <path d="M12 3c-2.5 2.5-3.75 5.5-3.75 9S9.5 18.5 12 21" />
-    </svg>
   );
 }

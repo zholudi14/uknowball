@@ -27,7 +27,47 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
-  --font-gothic: var(--font-unifraktur);
+
+  /* Thin, high-contrast serif for headings (supports Cyrillic). */
+  --font-display: var(--font-cormorant), serif;
+}
+
+
+/* Collage photos settle onto the page. */
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+
+/* Line under "scroll" that keeps drawing downward. */
+@keyframes scroll-hint {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 
@@ -40,6 +80,17 @@ html {
   background-color: var(--color-silver);
   background-image: linear-gradient(to bottom, var(--color-silver), var(--color-bone));
   background-attachment: fixed;
+
+  /* Links like /#modes glide instead of jumping, and stop below the sticky header. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 

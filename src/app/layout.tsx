@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, UnifrakturMaguntia } from "next/font/google";
+import { Cormorant_Garamond, Geist } from "next/font/google";
 
 import { Header } from "@/components/header";
+import { SiteFooter } from "@/components/site_footer";
+import { LanguageProvider } from "@/lib/i18n/language_provider";
 
 import "./globals.css";
 
 
 const geist_sans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
 });
 
 
-const unifraktur = UnifrakturMaguntia({
-  variable: "--font-unifraktur",
-  weight: "400",
-  subsets: ["latin"],
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["300", "400"],
+  subsets: ["latin", "cyrillic"],
 });
 
 
@@ -29,12 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist_sans.variable} ${unifraktur.variable} h-full antialiased`}
+      className={`${geist_sans.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Header />
+        <LanguageProvider>
+          <Header />
 
-        {children}
+          {children}
+
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

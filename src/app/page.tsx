@@ -1,12 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { SecondaryButton } from "@/components/secondary_button";
-import { TeaserSlideshow } from "@/components/teaser_slideshow";
+import { GameModes } from "@/components/game_modes";
+import { Hero } from "@/components/hero";
+import { HeroCollage } from "@/components/hero_collage";
+import { HowToPlay } from "@/components/how_to_play";
+import { ScrollFade } from "@/components/scroll_fade";
 
 
-// Every photo in public/images/test is shown in the teaser.
-function get_teaser_images() {
+// Every photo in public/images/test can appear in the hero collage.
+function get_hero_images() {
   const folder = path.join(process.cwd(), "public", "images", "test");
 
   if (!fs.existsSync(folder)) {
@@ -22,13 +25,19 @@ function get_teaser_images() {
 
 
 export default function Home() {
-  const images = get_teaser_images();
+  const images = get_hero_images();
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-8 pb-16">
-      <TeaserSlideshow images={images} />
+    <main className="flex flex-1 flex-col">
+      <ScrollFade />
 
-      <SecondaryButton>Play</SecondaryButton>
+      <HeroCollage images={images} />
+
+      <Hero />
+
+      <GameModes />
+
+      <HowToPlay />
     </main>
   );
 }
