@@ -1,0 +1,51 @@
+# uknowball
+
+A web game: the player is shown a photo of an archive fashion piece and picks the brand from 4 options.
+
+## Image sourcing (decided)
+- NO runway, lookbook, editorial or other copyrighted photos.
+- NO scraping Vinted, Depop, Google Images, etc. Listing photos belong to the sellers, and scraping breaks those platforms' terms.
+- Chosen approach: **player submissions**. Players upload photos of pieces they own, state the brand, and tick a checkbox giving uknowball permission to use the photo. This also builds the community.
+- Possible later extras: eBay Browse API listings (official API, affiliate links via eBay Partner Network) and photos from resellers who give permission.
+
+## Game flow
+1. Player signs up and uploads a photo + brand + permission checkbox.
+2. Photo goes to a moderation queue (auto-check + admin review).
+3. Approved photos enter the game pool.
+4. Rounds and a daily puzzle: photo + 4 brand options, then score, streak and a shareable result.
+5. Uploader gets credit ("photo by @username").
+
+## Tech stack
+- Frontend: Next.js (React) + Tailwind CSS
+- Database, auth, storage: Supabase (Postgres, Supabase Auth, Supabase Storage) or Cloudflare R2 for images
+- Image processing: Sharp. Resize, convert to WebP, and STRIP EXIF/GPS data (player privacy)
+- Backend logic: Next.js API routes + Supabase functions
+- Anti-spam: Cloudflare Turnstile
+- Auto-moderation: an image moderation API (Sightengine / AWS Rekognition)
+- Email: Resend
+- Code: GitHub. Hosting: Vercel (auto-deploy on push)
+- Domain: Cloudflare or Namecheap
+- Analytics: Plausible or Vercel Analytics
+
+## Database tables
+- users: username, avatar, score, streak
+- brands: brand names
+- submissions: image, correct brand, era/season (optional), uploader, status (pending/approved/rejected), permission granted + timestamp
+- rounds: which submission is shown on which date
+- answers: user, round, chosen brand, correct?
+- reports: flags for wrong brand or stolen photo
+
+## Non-code requirements
+- Upload terms page (uploader owns the photo and grants a usage license), linked from the upload checkbox
+- Takedown / report contact for stolen photos
+- Brand verification: admin review + "report wrong brand" button
+- Privacy policy (GDPR, EU players)
+
+## Build order
+1. Game only: playable rounds with ~30 sample items, score, share result
+2. Accounts: login, streaks, leaderboard
+3. Uploads + moderation: upload form, review queue, admin page
+4. Growth: daily challenge, difficulty levels, profiles, uploader badges
+
+## Goals
+Grow an audience first. Monetize later (resale affiliate links, newsletter, sponsorships, merch).
