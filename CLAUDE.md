@@ -45,6 +45,12 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 1. Game only: playable rounds with ~30 sample items, score, share result
 2. Accounts: login, streaks, leaderboard
 3. Uploads + moderation: upload form, review queue, admin page
+   - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
+   - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
+   - Store only the stickered version, never the original (the answer can't leak).
+   - Cap sticker size / covered area so the piece stays playable.
+   - Moderation: text detection (e.g. AWS Rekognition) flags photos with readable tags for admin review; add "brand visible" as a report reason.
+   - Sticker design: simplified logo badge on a solid blood or bone patch.
 4. Growth: daily challenge, difficulty levels, profiles, uploader badges
 
 ## Goals
