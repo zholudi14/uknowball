@@ -13,7 +13,7 @@ export function GameModes() {
   const modes = [
     { number: "I", name: t.mode_avant_garde, description: t.mode_avant_garde_text, image: "/images/test/cdg_09.webp" },
     { number: "II", name: t.mode_luxury, description: t.mode_luxury_text, image: "/images/test/rick_owens_04.webp" },
-    { number: "III", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/cdg_10.webp" },
+    { number: "III", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/cdg_11.webp" },
   ];
 
 
