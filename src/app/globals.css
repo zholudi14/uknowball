@@ -31,8 +31,19 @@
 }
 
 
+/*
+  Page background: silver at the top fading to bone at the bottom.
+  "fixed" pins the gradient to the screen, so it looks the same
+  however long the page is or how far you scroll.
+*/
+html {
+  background-color: var(--color-silver);
+  background-image: linear-gradient(to bottom, var(--color-silver), var(--color-bone));
+  background-attachment: fixed;
+}
+
+
 body {
-  background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans), sans-serif;
 }

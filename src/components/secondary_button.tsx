@@ -36,10 +36,11 @@ export function SecondaryButton({ children, className = "", ...props }: Secondar
       className={`
         group relative isolate overflow-visible
         bg-bone text-blood font-sans font-thin text-2xl px-5 py-3 cursor-pointer
+        border border-blood hover:border-bone
         outline-0 outline-solid outline-blood
-        [transition:color_150ms,outline-width_150ms,border-radius_150ms,background-color_0ms]
+        [transition:color_150ms,outline-width_150ms,border-radius_150ms,border-color_150ms,background-color_0ms]
         hover:text-bone hover:outline-4 hover:rounded-[2px]
-        hover:bg-blood hover:[transition-delay:0ms,0ms,0ms,200ms]
+        hover:bg-blood hover:[transition-delay:0ms,0ms,0ms,0ms,200ms]
         ${className}
       `}
       {...props}

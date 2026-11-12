@@ -51,7 +51,8 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 Grow an audience first. Monetize later (resale affiliate links, newsletter, sponsorships, merch).
 
 ## Design
-- Gothic style: sharp edges (no rounded corners), no gradients.
+- Gothic style: sharp edges (no rounded corners), no gradients on components.
+- Exceptions: the page background is a silver-to-bone gradient (top to bottom); SecondaryButton gets 2px rounded corners on hover.
 - Palette only: #666565 (silver, background), #f2e9e9 (bone, text), #380606 (blood, accent). Tokens live in src/app/globals.css.
 
 ## Code Requirements
