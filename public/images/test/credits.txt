@@ -1,97 +1,148 @@
-Test photos from Wikimedia Commons. Each is used under the license shown.
-CC BY / CC BY-SA photos must keep this credit when published.
+PHOTO CREDITS - uknowball
+
+All photos come from Wikimedia Commons and are used under the license listed for each.
+
+Changes made to every photo:
+  - cropped or padded to a 3:4 portrait (noted per photo), resized to 675 x 900 px,
+    converted to WebP, and embedded metadata removed;
+  - shown in black and white on the site (game mode photos turn to color on hover).
+
+ShareAlike: our modified versions of CC BY-SA photos are shared under the same
+license as the original photo (see the license link next to each one).
+
+CC0 photos are public domain dedications; credit is given as a courtesy.
+
+------------------------------------------------------------------------
 
 cdg_03.webp
-  Comme des Garçons dress in red, white and blue.jpg
-  by Peloponnesian Folklore Foundation | CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Comme_des_Gar%C3%A7ons_dress_in_red,_white_and_blue.jpg
+  Title:    Comme des Garçons dress in red, white and blue
+  Author:   Peloponnesian Folklore Foundation
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Comme_des_Gar%C3%A7ons_dress_in_red,_white_and_blue.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 cdg_04.webp
-  Jumper dress by Rei Kawakubo for Comme des Garcons, 1983-84.jpg
-  by Photographer working for Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Jumper_dress_by_Rei_Kawakubo_for_Comme_des_Garcons,_1983-84.jpg
+  Title:    Jumper dress by Rei Kawakubo for Comme des Garcons, 1983-84
+  Author:   Photographer working for Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Jumper_dress_by_Rei_Kawakubo_for_Comme_des_Garcons,_1983-84.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 cdg_06.webp
-  1997 Comme des Garçons white dress.jpg
-  by we-make-money-not-art | CC BY-SA 2.0
-  https://commons.wikimedia.org/wiki/File:1997_Comme_des_Gar%C3%A7ons_white_dress.jpg
+  Title:    1997 Comme des Garçons white dress
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:1997_Comme_des_Gar%C3%A7ons_white_dress.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 cdg_07.webp
-  Lumps and Bumps, Collection SS 1997. Comme des Garçons.jpg
-  by we-make-money-not-art | CC BY-SA 2.0
-  https://commons.wikimedia.org/wiki/File:Lumps_and_Bumps,_Collection_SS_1997._Comme_des_Gar%C3%A7ons.jpg
+  Title:    Lumps and Bumps, Collection SS 1997. Comme des Garçons
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Lumps_and_Bumps,_Collection_SS_1997._Comme_des_Gar%C3%A7ons.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 cdg_09.webp
-  Comme des Garcons at the Met 01.jpg
-  by vi_britannia57 | CC BY 2.0
-  https://commons.wikimedia.org/wiki/File:Comme_des_Garcons_at_the_Met_01.jpg
+  Title:    Comme des Garcons at the Met 01
+  Author:   vi_britannia57
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Comme_des_Garcons_at_the_Met_01.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 cdg_11.webp
-  2008 shirt by Rei Kawakubo for Comme des Garçons, hairstyles print 01.jpg
-  by Staff photographer for the Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:2008_shirt_by_Rei_Kawakubo_for_Comme_des_Gar%C3%A7ons,_hairstyles_print_01.jpg
+  Title:    2008 shirt by Rei Kawakubo for Comme des Garçons, hairstyles print 01
+  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2008_shirt_by_Rei_Kawakubo_for_Comme_des_Gar%C3%A7ons,_hairstyles_print_01.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_01.webp
-  Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 01.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_01.jpg
+  Title:    Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 01
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_01.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_02.webp
-  Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 01.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_01.jpg
+  Title:    Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 01
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_01.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_03.webp
-  Raf Simons Spiderweb sweater, AW 1998-99.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-99.jpg
+  Title:    Raf Simons Spiderweb sweater, AW 1998-99
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-99.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_04.webp
-  Raf Simons Spiderweb sweater, AW 1998-101.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-101.jpg
+  Title:    Raf Simons Spiderweb sweater, AW 1998-101
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-101.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_05.webp
-  Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 02.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_02.jpg
+  Title:    Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 02
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_02.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 raf_simons_06.webp
-  Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 02.jpg
-  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_02.jpg
+  Title:    Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 02
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_02.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_01.webp
-  2008 Rick Owens woman's jacket, leather, cotton, and rayon 01.jpg
-  by Staff photographer for Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:2008_Rick_Owens_woman%27s_jacket,_leather,_cotton,_and_rayon_01.jpg
+  Title:    2008 Rick Owens woman's jacket, leather, cotton, and rayon 01
+  Author:   Staff photographer for Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2008_Rick_Owens_woman%27s_jacket,_leather,_cotton,_and_rayon_01.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_02.webp
-  2015 Rick Owens man's jumpsuit, Sphinx collection, cashmere knit 01.jpg
-  by Staff photographer for Rhode Island School of Design Museum of Art | CC0
-  https://commons.wikimedia.org/wiki/File:2015_Rick_Owens_man%27s_jumpsuit,_Sphinx_collection,_cashmere_knit_01.jpg
+  Title:    2015 Rick Owens man's jumpsuit, Sphinx collection, cashmere knit 01
+  Author:   Staff photographer for Rhode Island School of Design Museum of Art
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2015_Rick_Owens_man%27s_jumpsuit,_Sphinx_collection,_cashmere_knit_01.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_04.webp
-  Rick Owens Cargo Basket Sneaker Boots.jpg
-  by Red de Leon | CC BY-SA 3.0
-  https://commons.wikimedia.org/wiki/File:Rick_Owens_Cargo_Basket_Sneaker_Boots.jpg
+  Title:    Rick Owens Cargo Basket Sneaker Boots
+  Author:   Red de Leon
+  License:  CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Rick_Owens_Cargo_Basket_Sneaker_Boots.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_05.webp
-  Puffers 1 - Rick Owens a.jpg
-  by Premeditated Chaos | CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_a.jpg
+  Title:    Puffers 1 - Rick Owens a
+  Author:   Premeditated Chaos
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_a.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_06.webp
-  Puffers 2 - Rick Owens puffer.jpg
-  by Premeditated Chaos | CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Puffers_2_-_Rick_Owens_puffer.jpg
+  Title:    Puffers 2 - Rick Owens puffer
+  Author:   Premeditated Chaos
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Puffers_2_-_Rick_Owens_puffer.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_07.webp
-  Puffers 1 - Rick Owens b.jpg
-  by Premeditated Chaos | CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_b.jpg
+  Title:    Puffers 1 - Rick Owens b
+  Author:   Premeditated Chaos
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_b.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
 rick_owens_08.webp
-  Rick Owens Dunk.png
-  by Jgourl | CC BY-SA 4.0
-  https://commons.wikimedia.org/wiki/File:Rick_Owens_Dunk.png
+  Title:    Rick Owens Dunk
+  Author:   Jgourl
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Rick_Owens_Dunk.png
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
