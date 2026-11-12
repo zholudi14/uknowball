@@ -4,7 +4,7 @@
 
 export const LANGUAGES = [
   { code: "en", label: "English" },
-  { code: "uk", label: "Українська" },
+  { code: "ru", label: "Русский" },
 ] as const;
 
 
@@ -47,37 +47,37 @@ const en = {
 export type Dictionary = typeof en;
 
 
-const uk: Dictionary = {
-  nav_modes: "Режими",
-  nav_how: "Як грати",
-  nav_credits: "Автори фото",
-  language: "Мова",
+const ru: Dictionary = {
+  nav_modes: "Режимы",
+  nav_how: "Как играть",
+  nav_credits: "Авторы фото",
+  language: "Язык",
 
-  hero_kicker: "гра-вгадайка про архівну моду",
-  hero_title: "Назви бренд.",
-  hero_text: "Одне фото. Чотири бренди. Жодних бірок. Наскільки добре ти знаєш архів?",
-  hero_cta: "Обрати режим",
-  hero_scroll: "гортай",
+  hero_kicker: "игра-угадайка об архивной моде",
+  hero_title: "Назови бренд.",
+  hero_text: "Одно фото. Четыре бренда. Никаких бирок. Насколько хорошо ты знаешь архив?",
+  hero_cta: "Выбрать режим",
+  hero_scroll: "листай",
 
-  modes_title: "Обери свій стиль",
+  modes_title: "Выбери свой стиль",
   mode_avant_garde: "авангард",
-  mode_avant_garde_text: "Деконструкція, об'єм і силуети, що сперечаються з тобою.",
+  mode_avant_garde_text: "Деконструкция, объём и силуэты, которые спорят с тобой.",
   mode_luxury: "люкс",
-  mode_luxury_text: "Шкіра, кашемір і тиха впевненість великої ціни.",
-  mode_everyday: "повсякдення",
-  mode_everyday_text: "Футболки, светри й штани: архів, який справді носять.",
+  mode_luxury_text: "Кожа, кашемир и тихая уверенность большой цены.",
+  mode_everyday: "повседневное",
+  mode_everyday_text: "Футболки, свитеры и брюки: архив, который действительно носят.",
 
-  how_title: "Як грати",
-  how_look: "Дивись",
-  how_look_text: "Річ із чийогось архіву. Без бірок і логотипів у кадрі.",
-  how_choose: "Обирай",
-  how_choose_text: "Чотири бренди на вибір. Лише один із них її створив.",
-  how_share: "Ділись",
-  how_share_text: "Тримай серію перемог і публікуй результат.",
+  how_title: "Как играть",
+  how_look: "Смотри",
+  how_look_text: "Вещь из чьего-то архива. Без бирок и логотипов в кадре.",
+  how_choose: "Выбирай",
+  how_choose_text: "Четыре бренда на выбор. Только один из них её создал.",
+  how_share: "Делись",
+  how_share_text: "Держи серию побед и публикуй результат.",
 
-  footer_photos: "Тестові фото: Wikimedia Commons, за їхніми ліцензіями.",
-  footer_credits: "Автори фото",
+  footer_photos: "Тестовые фото: Wikimedia Commons, по их лицензиям.",
+  footer_credits: "Авторы фото",
 };
 
 
-export const DICTIONARY: Record<Language, Dictionary> = { en, uk };
+export const DICTIONARY: Record<Language, Dictionary> = { en, ru };
