@@ -1,0 +1,77 @@
+Test photos from Wikimedia Commons. Each is used under the license shown.
+CC BY / CC BY-SA photos must keep this credit when published.
+
+cdg_06.webp
+  1997 Comme des Garçons white dress.jpg
+  by we-make-money-not-art | CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:1997_Comme_des_Gar%C3%A7ons_white_dress.jpg
+
+cdg_07.webp
+  Lumps and Bumps, Collection SS 1997. Comme des Garçons.jpg
+  by we-make-money-not-art | CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Lumps_and_Bumps,_Collection_SS_1997._Comme_des_Gar%C3%A7ons.jpg
+
+raf_simons_01.webp
+  Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 01.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_01.jpg
+
+raf_simons_02.webp
+  Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 01.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_01.jpg
+
+raf_simons_03.webp
+  Raf Simons Spiderweb sweater, AW 1998-99.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-99.jpg
+
+raf_simons_04.webp
+  Raf Simons Spiderweb sweater, AW 1998-101.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_Spiderweb_sweater,_AW_1998-101.jpg
+
+raf_simons_05.webp
+  Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 02.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_black_cotton_cape_for_a_man,_Autumn-Winter_1999-2000_02.jpg
+
+raf_simons_06.webp
+  Raf Simons Bodysnatcher pants, Autumn Winter 2004-2005 02.jpg
+  by Staff photographer, Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_02.jpg
+
+rick_owens_01.webp
+  2008 Rick Owens woman's jacket, leather, cotton, and rayon 01.jpg
+  by Staff photographer for Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:2008_Rick_Owens_woman%27s_jacket,_leather,_cotton,_and_rayon_01.jpg
+
+rick_owens_02.webp
+  2015 Rick Owens man's jumpsuit, Sphinx collection, cashmere knit 01.jpg
+  by Staff photographer for Rhode Island School of Design Museum of Art | CC0
+  https://commons.wikimedia.org/wiki/File:2015_Rick_Owens_man%27s_jumpsuit,_Sphinx_collection,_cashmere_knit_01.jpg
+
+rick_owens_04.webp
+  Rick Owens Cargo Basket Sneaker Boots.jpg
+  by Red de Leon | CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Rick_Owens_Cargo_Basket_Sneaker_Boots.jpg
+
+rick_owens_05.webp
+  Puffers 1 - Rick Owens a.jpg
+  by Premeditated Chaos | CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_a.jpg
+
+rick_owens_06.webp
+  Puffers 2 - Rick Owens puffer.jpg
+  by Premeditated Chaos | CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Puffers_2_-_Rick_Owens_puffer.jpg
+
+rick_owens_07.webp
+  Puffers 1 - Rick Owens b.jpg
+  by Premeditated Chaos | CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Puffers_1_-_Rick_Owens_b.jpg
+
+rick_owens_08.webp
+  Rick Owens Dunk.png
+  by Jgourl | CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Rick_Owens_Dunk.png

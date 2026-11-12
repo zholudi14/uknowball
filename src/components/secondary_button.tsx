@@ -1,4 +1,4 @@
-// Secondary button: bone background, blood text, gothic font.
+// Secondary button: bone background, blood text, thin sans font.
 // Accepts all normal <button> props (onClick, aria-label, disabled, ...).
 //
 // Hover: the blood color "pixelates" in. A grid of small square pixels
@@ -35,7 +35,7 @@ export function SecondaryButton({ children, className = "", ...props }: Secondar
       type="button"
       className={`
         group relative isolate overflow-visible
-        bg-bone text-blood font-gothic text-2xl px-5 py-3 cursor-pointer
+        bg-bone text-blood font-sans font-thin text-2xl px-5 py-3 cursor-pointer
         outline-0 outline-solid outline-blood
         [transition:color_150ms,outline-width_150ms,border-radius_150ms,background-color_0ms]
         hover:text-bone hover:outline-4 hover:rounded-[2px]
