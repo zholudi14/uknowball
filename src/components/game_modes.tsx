@@ -1,6 +1,9 @@
 "use client";
 
 // The three game modes. Fades in as the hero fades out.
+// Choosing a mode opens its game page without reloading the site.
+
+import { useRouter } from "next/navigation";
 
 import { GameModeCard } from "@/components/game_mode_card";
 import { useLanguage } from "@/lib/i18n/language_provider";
@@ -8,12 +11,13 @@ import { useLanguage } from "@/lib/i18n/language_provider";
 
 export function GameModes() {
   const { t } = useLanguage();
+  const router = useRouter();
 
-  // The photo that represents each style.
+  // The photo that represents each style. Modes without a game yet are disabled.
   const modes = [
-    { number: "I", name: t.mode_avant_garde, description: t.mode_avant_garde_text, image: "/images/test/cdg_09.webp" },
-    { number: "II", name: t.mode_luxury, description: t.mode_luxury_text, image: "/images/test/rick_owens_04.webp" },
-    { number: "III", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/cdg_11.webp" },
+    { number: "I", slug: "avant-garde", name: t.mode_avant_garde, description: t.mode_avant_garde_text, image: "/images/test/cdg_09.webp", ready: true },
+    { number: "II", slug: "luxury", name: t.mode_luxury, description: t.mode_luxury_text, image: "/images/test/rick_owens_04.webp", ready: false },
+    { number: "III", slug: "everyday", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/cdg_11.webp", ready: false },
   ];
 
 
@@ -32,7 +36,15 @@ export function GameModes() {
 
       <div className="flex flex-wrap justify-center gap-10">
         {modes.map((mode) => (
-          <GameModeCard key={mode.number} {...mode} />
+          <GameModeCard
+            key={mode.number}
+            number={mode.number}
+            name={mode.name}
+            description={mode.description}
+            image={mode.image}
+            badge={mode.ready ? undefined : t.mode_soon}
+            onPlay={mode.ready ? () => router.push(`/play/${mode.slug}`) : undefined}
+          />
         ))}
       </div>
     </section>

@@ -41,6 +41,24 @@ const en = {
 
   footer_photos: "Test photos: Wikimedia Commons, used under their licenses.",
   footer_credits: "Photo credits",
+
+  mode_soon: "coming soon",
+
+  game_round: "Round",
+  game_score: "Score",
+  game_question: "Which house made this?",
+  game_correct: "Correct.",
+  game_wrong: "Not quite. It was",
+  game_next: "Next round",
+  game_finish: "See result",
+  game_loading: "Laying out the pieces…",
+
+  result_title: "Your result",
+  result_text: "pieces named correctly",
+  result_share: "Share result",
+  result_copied: "Copied to clipboard",
+  result_again: "Play again",
+  result_back: "Back to modes",
 };
 
 
@@ -77,6 +95,24 @@ const ru: Dictionary = {
 
   footer_photos: "Тестовые фото: Wikimedia Commons, по их лицензиям.",
   footer_credits: "Авторы фото",
+
+  mode_soon: "скоро",
+
+  game_round: "Раунд",
+  game_score: "Счёт",
+  game_question: "Какой бренд это создал?",
+  game_correct: "Верно.",
+  game_wrong: "Не совсем. Это",
+  game_next: "Следующий раунд",
+  game_finish: "Результат",
+  game_loading: "Раскладываем вещи…",
+
+  result_title: "Твой результат",
+  result_text: "вещей угадано",
+  result_share: "Поделиться",
+  result_copied: "Скопировано",
+  result_again: "Играть снова",
+  result_back: "К режимам",
 };
 
 

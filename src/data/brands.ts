@@ -31,3 +31,29 @@ export const BRANDS = [
   "Vivienne Westwood",
   "Yohji Yamamoto",
 ] as const;
+
+
+export type Brand = (typeof BRANDS)[number];
+
+
+// Brands that fit each mode. Wrong answers in a round come from the
+// round's mode, so the options are plausible and not a giveaway.
+export const MODE_BRANDS = {
+  "avant-garde": [
+    "Ann Demeulemeester",
+    "Boris Bidjan Saberi",
+    "Carol Christian Poell",
+    "Comme des Garçons",
+    "Helmut Lang",
+    "Issey Miyake",
+    "Junya Watanabe",
+    "Maison Margiela",
+    "Number (N)ine",
+    "Raf Simons",
+    "Rick Owens",
+    "Undercover",
+    "Yohji Yamamoto",
+  ],
+  "luxury": [],
+  "everyday": [],
+} satisfies Record<string, Brand[]>;

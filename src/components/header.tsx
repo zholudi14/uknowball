@@ -45,7 +45,7 @@ export function Header() {
           <ul className="flex items-center gap-8">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="
                     text-base font-light text-blood
@@ -54,7 +54,7 @@ export function Header() {
                   "
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

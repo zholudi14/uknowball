@@ -1,5 +1,6 @@
 // One game mode option: a numbered card with a photo that represents
-// the style, a short description, and the mode name as a SecondaryButton.
+// the style, a short description, and the mode name as a SecondaryButton
+// that starts the game.
 // The photo is black-and-white and turns to color when the card is hovered.
 
 import Image from "next/image";
@@ -12,10 +13,16 @@ type GameModeCardProps = {
   name: string;
   description: string;
   image: string;
+
+  // Small note next to the number, e.g. "coming soon".
+  badge?: string;
+
+  // Called when the mode button is pressed. No handler = button disabled.
+  onPlay?: () => void;
 };
 
 
-export function GameModeCard({ number, name, description, image }: GameModeCardProps) {
+export function GameModeCard({ number, name, description, image, badge, onPlay }: GameModeCardProps) {
   return (
     <article
       className="
@@ -26,6 +33,10 @@ export function GameModeCard({ number, name, description, image }: GameModeCardP
     >
       <div className="flex items-baseline justify-between text-blood">
         <span className="font-display font-light text-3xl">{number}</span>
+
+        {badge && (
+          <span className="text-xs uppercase tracking-[0.2em] font-light">{badge}</span>
+        )}
       </div>
 
 
@@ -48,7 +59,7 @@ export function GameModeCard({ number, name, description, image }: GameModeCardP
       </p>
 
 
-      <SecondaryButton className="mt-4 w-full">
+      <SecondaryButton className="mt-4 w-full" disabled={!onPlay} onClick={onPlay}>
         {name}
       </SecondaryButton>
     </article>
