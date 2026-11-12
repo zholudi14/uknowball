@@ -49,3 +49,10 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 
 ## Goals
 Grow an audience first. Monetize later (resale affiliate links, newsletter, sponsorships, merch).
+
+## Code Requirements
+- Code must be written with proper readable indentations and spacing, also 'pressing Enter' for readability.
+- Naming of the files shoud be lowercase, short, using _ instead of - where needed.
+
+## Git rules
+- Commit after each working change with a clear message. Push to GitHub at the end of each task.
