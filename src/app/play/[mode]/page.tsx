@@ -8,8 +8,8 @@ import { GameSession } from "@/components/game_session";
 import { is_mode, type Mode } from "@/lib/game/types";
 
 
-// Modes that already have a game. The others show "coming soon" on the home page.
-const PLAYABLE_MODES: Mode[] = ["avant-garde"];
+// Modes that already have a game.
+const PLAYABLE_MODES: Mode[] = ["avant-garde", "luxury", "everyday"];
 
 
 export function generateStaticParams() {
