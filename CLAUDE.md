@@ -28,7 +28,9 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 - Analytics: Plausible or Vercel Analytics
 
 ## Database tables
-- users: username, avatar, score, streak
+- Built (supabase/migrations/20261115000000_accounts.sql): profiles (username, avatar, total score, games played, current/best daily streak) and games (mode, score, date). Scores and streaks change only through the record_game() function.
+- Planned:
+- users: username, avatar, score, streak (done as profiles)
 - brands: brand names
 - submissions: image, correct brand, era/season (optional), uploader, status (pending/approved/rejected), permission granted + timestamp
 - rounds: which submission is shown on which date

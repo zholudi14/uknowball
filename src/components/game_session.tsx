@@ -7,9 +7,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { SecondaryButton } from "@/components/secondary_button";
+import { useAuth } from "@/lib/auth/auth_provider";
+import type { Profile } from "@/lib/auth/types";
+import { create_client } from "@/lib/supabase/client";
 import { make_game } from "@/lib/game/make_game";
 import type { Mode, Round } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
@@ -306,7 +309,32 @@ type GameResultProps = {
 
 function GameResult({ mode, mode_name, results, score, on_play_again }: GameResultProps) {
   const { t } = useLanguage();
+  const { configured, user, profile, set_profile } = useAuth();
   const [copied, set_copied] = useState(false);
+  const [save_state, set_save_state] = useState<"idle" | "saved" | "error">("idle");
+  const saved_once = useRef(false);
+
+
+  // Logged in: save this game once (the server updates score and streak).
+  useEffect(() => {
+    if (!configured || !user || saved_once.current) {
+      return;
+    }
+
+    saved_once.current = true;
+
+    create_client()
+      .rpc("record_game", { p_mode: mode, p_score: score, p_total: results.length })
+      .then(({ data, error }) => {
+        if (error) {
+          set_save_state("error");
+          return;
+        }
+
+        set_profile(data as Profile);
+        set_save_state("saved");
+      });
+  }, [configured, user, mode, score, results.length, set_profile]);
 
 
   async function share() {
@@ -346,6 +374,29 @@ function GameResult({ mode, mode_name, results, score, on_play_again }: GameResu
         <div className="mt-6">
           <Progress results={results} total={results.length} />
         </div>
+
+
+        {/* Saved to profile, or a nudge to log in */}
+        {configured && (
+          <p aria-live="polite" className="mt-6 text-sm font-light">
+            {save_state === "saved" && profile && (
+              <>
+                {t.result_saved} {profile.current_streak} {t.profile_days}
+              </>
+            )}
+
+            {save_state === "error" && t.result_save_error}
+
+            {!user && (
+              <Link
+                href={`/login?next=/play/${mode}`}
+                className="underline underline-offset-4 decoration-1 hover:decoration-2"
+              >
+                {t.result_login}
+              </Link>
+            )}
+          </p>
+        )}
 
 
         <div className="mt-10 flex w-full flex-col gap-3">

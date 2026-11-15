@@ -7,16 +7,18 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { LanguageMenu } from "@/components/language_menu";
+import { useAuth } from "@/lib/auth/auth_provider";
 import { useLanguage } from "@/lib/i18n/language_provider";
 
 
 export function Header() {
   const { t } = useLanguage();
+  const { configured, loading, profile } = useAuth();
 
   const links = [
     { href: "/#modes", label: t.nav_modes },
     { href: "/#how", label: t.nav_how },
-    { href: "#credits", label: t.nav_credits },
+    { href: "/leaderboard", label: t.nav_leaderboard },
   ];
 
 
@@ -59,6 +61,20 @@ export function Header() {
             ))}
           </ul>
         </nav>
+
+        {/* Account: username when logged in, otherwise "Log in". Hidden until accounts are switched on. */}
+        {configured && !loading && (
+          <Link
+            href={profile ? "/profile" : "/login"}
+            className="
+              max-w-32 truncate text-base font-light text-blood
+              underline underline-offset-8 decoration-blood decoration-1
+              hover:decoration-2
+            "
+          >
+            {profile ? profile.username : t.nav_login}
+          </Link>
+        )}
 
         <LanguageMenu />
       </div>

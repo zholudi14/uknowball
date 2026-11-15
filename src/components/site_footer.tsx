@@ -1,6 +1,9 @@
 "use client";
 
-// Site footer with the photo credits link (needed for CC BY / CC BY-SA photos).
+// Site footer with the photo credits link (needed for CC BY / CC BY-SA photos)
+// and the privacy policy.
+
+import Link from "next/link";
 
 import { useLanguage } from "@/lib/i18n/language_provider";
 
@@ -23,6 +26,10 @@ export function SiteFooter() {
         >
           {t.footer_credits}
         </a>
+        {" · "}
+        <Link href="/privacy" className="underline underline-offset-4 decoration-1 hover:decoration-2">
+          {t.footer_privacy}
+        </Link>
       </p>
 
       <p className="font-display font-light text-xl">uknowball</p>
