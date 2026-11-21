@@ -29,13 +29,12 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 
 ## Database tables
 - Built (supabase/migrations/20261115000000_accounts.sql): profiles (username, avatar, total score, games played, current/best daily streak) and games (mode, score, date). Scores and streaks change only through the record_game() function.
+- Built (supabase/migrations/20261121000000_uploads.sql): profiles.is_admin, brands (name + modes, seeded from src/data/brands.ts), submissions (stickered image path, brand, era, mode, status pending/approved/rejected/removed, text_detected, permission + terms version), reports (wrong_brand/stolen_photo/brand_visible/inappropriate/other), public "photos" storage bucket (WebP only).
+  - Only the server (secret key) inserts submissions and uploads photos. Status changes only through review_submission() (admins). Max 10 pending per player.
+  - No public read of submissions (approved rows contain the answer); the server serves the game pool.
 - Planned:
-- users: username, avatar, score, streak (done as profiles)
-- brands: brand names
-- submissions: image, correct brand, era/season (optional), uploader, status (pending/approved/rejected), permission granted + timestamp
 - rounds: which submission is shown on which date
 - answers: user, round, chosen brand, correct?
-- reports: flags for wrong brand or stolen photo
 
 ## Non-code requirements
 - Upload terms page (uploader owns the photo and grants a usage license), linked from the upload checkbox
