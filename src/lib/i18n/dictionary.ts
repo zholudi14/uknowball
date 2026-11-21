@@ -101,6 +101,7 @@ const en = {
   leaderboard_loading: "Loading…",
 
   footer_privacy: "Privacy",
+  footer_terms: "Upload terms",
   loading: "Loading…",
 };
 
@@ -198,6 +199,7 @@ const ru: Dictionary = {
   leaderboard_loading: "Загрузка…",
 
   footer_privacy: "Конфиденциальность",
+  footer_terms: "Правила загрузки",
   loading: "Загрузка…",
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
-// Site footer with the photo credits link (needed for CC BY / CC BY-SA photos)
-// and the privacy policy.
+// Site footer with the photo credits link (needed for CC BY / CC BY-SA photos),
+// the privacy policy and the upload terms.
 
 import Link from "next/link";
 
@@ -29,6 +29,10 @@ export function SiteFooter() {
         {" · "}
         <Link href="/privacy" className="underline underline-offset-4 decoration-1 hover:decoration-2">
           {t.footer_privacy}
+        </Link>
+        {" · "}
+        <Link href="/terms" className="underline underline-offset-4 decoration-1 hover:decoration-2">
+          {t.footer_terms}
         </Link>
       </p>
 

@@ -3,11 +3,10 @@
 // Privacy policy, in the current site language.
 // Keep this in sync with what the site actually collects.
 
+import { CONTACT_EMAIL } from "@/data/legal";
 import { useLanguage } from "@/lib/i18n/language_provider";
 
 
-// TODO before launch: replace with a real contact address you check.
-const CONTACT_EMAIL = "privacy@uknowball.example";
 const UPDATED = "2026-11-15";
 
 
