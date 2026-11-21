@@ -5,6 +5,7 @@ import { GameModes } from "@/components/game_modes";
 import { Hero } from "@/components/hero";
 import { HeroCollage } from "@/components/hero_collage";
 import { HowToPlay } from "@/components/how_to_play";
+import { LeaderboardCarousel } from "@/components/leaderboard_carousel";
 import { ScrollFade } from "@/components/scroll_fade";
 
 
@@ -36,6 +37,8 @@ export default function Home() {
       <Hero />
 
       <GameModes />
+
+      <LeaderboardCarousel />
 
       <HowToPlay />
     </main>

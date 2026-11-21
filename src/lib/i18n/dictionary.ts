@@ -105,6 +105,8 @@ const en = {
   leaderboard_play: "Play this mode",
   leaderboard_loading: "Loading…",
   leaderboard_error: "Couldn't load the leaderboard. Please try again later.",
+  leaderboard_full: "Full leaderboard",
+  leaderboard_carousel: "Leaderboards by game mode",
 
   footer_privacy: "Privacy",
   footer_terms: "Upload terms",
@@ -209,6 +211,8 @@ const ru: Dictionary = {
   leaderboard_play: "Играть в этот режим",
   leaderboard_loading: "Загрузка…",
   leaderboard_error: "Не удалось загрузить рейтинг. Попробуй позже.",
+  leaderboard_full: "Весь рейтинг",
+  leaderboard_carousel: "Рейтинги по режимам",
 
   footer_privacy: "Конфиденциальность",
   footer_terms: "Правила загрузки",

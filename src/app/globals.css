@@ -71,6 +71,18 @@
 }
 
 
+/* Line in the leaderboard widget that fills up while a slide is shown. */
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
 /*
   Page background: silver at the top fading to bone at the bottom.
   "fixed" pins the gradient to the screen, so it looks the same
