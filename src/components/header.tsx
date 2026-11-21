@@ -62,22 +62,46 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Account: username when logged in, otherwise "Log in". Hidden until accounts are switched on. */}
+        {/* Account: user icon + username when logged in, otherwise "Log in". Hidden until accounts are switched on. */}
         {configured && !loading && (
           <Link
             href={profile ? "/profile" : "/login"}
-            className="
-              max-w-32 truncate text-base font-light text-blood
-              underline underline-offset-8 decoration-blood decoration-1
-              hover:decoration-2
-            "
+            className="group flex items-center gap-2 text-base font-light text-blood"
           >
-            {profile ? profile.username : t.nav_login}
+            <UserIcon />
+
+            <span
+              className="
+                max-w-32 truncate
+                underline underline-offset-8 decoration-blood decoration-1
+                group-hover:decoration-2
+              "
+            >
+              {profile ? profile.username : t.nav_login}
+            </span>
           </Link>
         )}
 
         <LanguageMenu />
       </div>
     </header>
+  );
+}
+
+
+// Thin outline of a person (head and shoulders), drawn with a 1px blood line.
+function UserIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      className="size-5 shrink-0"
+    >
+      <circle cx="12" cy="8" r="4" vectorEffect="non-scaling-stroke" />
+      <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" vectorEffect="non-scaling-stroke" />
+    </svg>
   );
 }
