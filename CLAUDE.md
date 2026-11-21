@@ -54,6 +54,23 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
    - Sticker design: simplified logo badge on a solid blood or bone patch.
 4. Growth: daily challenge, difficulty levels, profiles, uploader badges
 
+## Backlog (added 2026-11-21)
+
+1. **Rework game modes so photos and brands match each mode's style.**
+   - Define each mode clearly: avant-garde, luxury, everyday.
+   - Re-sort the current photos (src/data/sample_items.ts) and brand lists (MODE_BRANDS in src/data/brands.ts, brands.modes in the database).
+   - Known problem: everyday has 8 photos, and 3 are clearly not everyday (CDG sequined tee, Rick Owens Dunks, Raf Simons Spiderweb sweater x2).
+2. **More brands and photos per mode.**
+   - Now: avant-garde 42 photos / 8 brands with photos, luxury 20 / 5, everyday 8 / 5.
+   - Main source: player uploads (step 3). Until then: more CC-licensed photos and the admin's own pieces.
+3. **"No name" pieces.** A piece that looks designer but is an unbranded or no-name brand. Makes rounds harder and more fun.
+   - Open questions:
+     - Is "No name" one of the 4 options only in some rounds, or always there?
+     - How often should a no-name piece be the answer?
+     - Which mode does a no-name piece go in? It should go by how it looks.
+   - Uploads: add "No name" to the brand picker as a special brand (a flag on the brands table, not a normal brand).
+   - Moderation: harder to verify, so admin review is needed, and "wrong brand" reports also cover "this is actually designer".
+
 ## Goals
 Grow an audience first. Monetize later (resale affiliate links, newsletter, sponsorships, merch).
 
