@@ -1,6 +1,5 @@
 // Builds one game: a set of rounds for a mode, each with 4 brand options.
 
-import { MODE_BRANDS } from "@/data/brands";
 import { SAMPLE_ITEMS } from "@/data/sample_items";
 
 import type { Item, Mode, Round } from "./types";
@@ -23,11 +22,23 @@ function shuffle<T>(items: readonly T[]): T[] {
 }
 
 
+function items_in(mode: Mode): Item[] {
+  return SAMPLE_ITEMS.filter((item) => item.modes.includes(mode));
+}
+
+
+// A mode's answer options are the brands with at least one photo in it,
+// so every option can also be the right answer.
+export function mode_brands(mode: Mode): string[] {
+  return [...new Set(items_in(mode).map((item) => item.brand))];
+}
+
+
 function pick_items(mode: Mode, count: number): Item[] {
   const used_groups = new Set<string>();
   const picked: Item[] = [];
 
-  for (const item of shuffle(SAMPLE_ITEMS.filter((item) => item.modes.includes(mode)))) {
+  for (const item of shuffle(items_in(mode))) {
     if (used_groups.has(item.group)) {
       continue;
     }
@@ -45,10 +56,10 @@ function pick_items(mode: Mode, count: number): Item[] {
 
 
 export function make_game(mode: Mode): Round[] {
-  const mode_brands: readonly string[] = MODE_BRANDS[mode];
+  const brands = mode_brands(mode);
 
   return pick_items(mode, ROUNDS_PER_GAME).map((item) => {
-    const wrong = shuffle(mode_brands.filter((brand) => brand !== item.brand))
+    const wrong = shuffle(brands.filter((brand) => brand !== item.brand))
       .slice(0, OPTIONS_PER_ROUND - 1);
 
     return {

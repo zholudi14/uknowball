@@ -52,7 +52,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Comme des Garçons",
     piece: "printed tee with sequined sleeves, 2008",
     group: "cdg_hairstyles_tee",
-    modes: ["avant-garde", "everyday"],
+    modes: ["avant-garde"],
   },
 
 
@@ -63,7 +63,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Rick Owens",
     piece: "woman's leather jacket, 2008",
     group: "rick_jacket_2008",
-    modes: ["avant-garde", "luxury"],
+    modes: ["avant-garde"],
   },
   {
     id: "rick_owens_02",
@@ -71,7 +71,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Rick Owens",
     piece: "cashmere knit jumpsuit, Sphinx, 2015",
     group: "rick_sphinx_jumpsuit",
-    modes: ["avant-garde", "luxury"],
+    modes: ["avant-garde"],
   },
   {
     id: "rick_owens_04",
@@ -79,7 +79,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Rick Owens",
     piece: "Cargo Basket sneaker boots",
     group: "rick_cargo_basket",
-    modes: ["luxury"],
+    modes: ["avant-garde"],
   },
   {
     id: "rick_owens_05",
@@ -111,7 +111,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Rick Owens",
     piece: "Dunk high sneakers",
     group: "rick_dunks",
-    modes: ["luxury", "everyday"],
+    modes: ["avant-garde"],
   },
 
 
@@ -154,7 +154,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Raf Simons",
     piece: "Spiderweb sweater, AW 1998",
     group: "raf_spiderweb",
-    modes: ["avant-garde", "everyday"],
+    modes: ["avant-garde"],
   },
   {
     id: "raf_simons_04",
@@ -162,7 +162,7 @@ export const SAMPLE_ITEMS: Item[] = [
     brand: "Raf Simons",
     piece: "Spiderweb sweater, AW 1998",
     group: "raf_spiderweb",
-    modes: ["avant-garde", "everyday"],
+    modes: ["avant-garde"],
   },
 
   // --- Added from Wikimedia Commons (museum and owner photos) ---
@@ -558,5 +558,671 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "quilted cotton jacket",
     group: "barbour_01",
     modes: ["everyday"],
+  },
+
+
+  // --- Mode rework: everyday basics (one photo per brand) ---
+
+
+  // Carhartt
+  {
+    id: "carhartt_01",
+    image: "/images/test/carhartt_01.webp",
+    brand: "Carhartt",
+    piece: "hooded duck jacket",
+    group: "carhartt_01",
+    modes: ["everyday"],
+  },
+
+
+  // Dickies
+  {
+    id: "dickies_01",
+    image: "/images/test/dickies_01.webp",
+    brand: "Dickies",
+    piece: "brown carpenter jeans",
+    group: "dickies_01",
+    modes: ["everyday"],
+  },
+
+
+  // Wrangler
+  {
+    id: "wrangler_01",
+    image: "/images/test/wrangler_01.webp",
+    brand: "Wrangler",
+    piece: "rigid denim jeans",
+    group: "wrangler_01",
+    modes: ["everyday"],
+  },
+
+
+  // Converse
+  {
+    id: "converse_01",
+    image: "/images/test/converse_01.webp",
+    brand: "Converse",
+    piece: "grey low-top sneakers",
+    group: "converse_01",
+    modes: ["everyday"],
+  },
+
+
+  // Dr. Martens
+  {
+    id: "dr_martens_01",
+    image: "/images/test/dr_martens_01.webp",
+    brand: "Dr. Martens",
+    piece: "oxblood lace-up boots",
+    group: "dr_martens_01",
+    modes: ["everyday"],
+  },
+
+
+  // Red Wing
+  {
+    id: "red_wing_01",
+    image: "/images/test/red_wing_01.webp",
+    brand: "Red Wing",
+    piece: "Iron Ranger boots",
+    group: "red_wing_01",
+    modes: ["everyday"],
+  },
+
+
+  // Vans
+  {
+    id: "vans_01",
+    image: "/images/test/vans_01.webp",
+    brand: "Vans",
+    piece: "flame-print skate shoes",
+    group: "vans_01",
+    modes: ["everyday"],
+  },
+
+
+  // L.L.Bean
+  {
+    id: "ll_bean_01",
+    image: "/images/test/ll_bean_01.webp",
+    brand: "L.L.Bean",
+    piece: "duck boots",
+    group: "ll_bean_01",
+    modes: ["everyday"],
+  },
+
+
+  // Lee
+  {
+    id: "lee_01",
+    image: "/images/test/lee_01.webp",
+    brand: "Lee",
+    piece: "light blue jeans",
+    group: "lee_01",
+    modes: ["everyday"],
+  },
+
+
+  // Schott
+  {
+    id: "schott_01",
+    image: "/images/test/schott_01.webp",
+    brand: "Schott",
+    piece: "Perfecto leather biker jacket",
+    group: "schott_01",
+    modes: ["everyday"],
+  },
+
+
+  // Clarks
+  {
+    id: "clarks_01",
+    image: "/images/test/clarks_01.webp",
+    brand: "Clarks",
+    piece: "suede Desert Trek shoes",
+    group: "clarks_01",
+    modes: ["everyday"],
+  },
+
+
+  // Ralph Lauren
+  {
+    id: "ralph_lauren_01",
+    image: "/images/test/ralph_lauren_01.webp",
+    brand: "Ralph Lauren",
+    piece: "striped button-down shirt",
+    group: "ralph_lauren_01",
+    modes: ["everyday"],
+  },
+
+
+  // Lacoste
+  {
+    id: "lacoste_01",
+    image: "/images/test/lacoste_01.webp",
+    brand: "Lacoste",
+    piece: "mint polo shirt",
+    group: "lacoste_01",
+    modes: ["everyday"],
+  },
+
+
+  // The North Face
+  {
+    id: "the_north_face_01",
+    image: "/images/test/the_north_face_01.webp",
+    brand: "The North Face",
+    piece: "down parka",
+    group: "the_north_face_01",
+    modes: ["everyday"],
+  },
+
+
+  // Birkenstock
+  {
+    id: "birkenstock_01",
+    image: "/images/test/birkenstock_01.webp",
+    brand: "Birkenstock",
+    piece: "two-strap sandals",
+    group: "birkenstock_01",
+    modes: ["everyday"],
+  },
+
+
+  // Timberland
+  {
+    id: "timberland_01",
+    image: "/images/test/timberland_01.webp",
+    brand: "Timberland",
+    piece: "wheat nubuck work boots",
+    group: "timberland_01",
+    modes: ["everyday"],
+  },
+
+
+  // New Balance
+  {
+    id: "new_balance_01",
+    image: "/images/test/new_balance_01.webp",
+    brand: "New Balance",
+    piece: "grey suede running sneakers",
+    group: "new_balance_01",
+    modes: ["everyday"],
+  },
+
+
+  // Adidas
+  {
+    id: "adidas_01",
+    image: "/images/test/adidas_01.webp",
+    brand: "Adidas",
+    piece: "black indoor football sneakers",
+    group: "adidas_01",
+    modes: ["everyday"],
+  },
+
+
+  // Patagonia
+  {
+    id: "patagonia_01",
+    image: "/images/test/patagonia_01.webp",
+    brand: "Patagonia",
+    piece: "orange quilted puffer jacket",
+    group: "patagonia_01",
+    modes: ["everyday"],
+  },
+
+
+  // Columbia
+  {
+    id: "columbia_01",
+    image: "/images/test/columbia_01.webp",
+    brand: "Columbia",
+    piece: "blue ski jacket",
+    group: "columbia_01",
+    modes: ["everyday"],
+  },
+
+
+  // --- Mode rework: luxury houses (one photo per brand) ---
+
+
+  // Chanel
+  {
+    id: "chanel_01",
+    image: "/images/test/chanel_01.webp",
+    brand: "Chanel",
+    piece: "bouclé suit, Fall-Winter 1972-73",
+    group: "chanel_01",
+    modes: ["luxury"],
+  },
+
+
+  // Dior
+  {
+    id: "dior_01",
+    image: "/images/test/dior_01.webp",
+    brand: "Dior",
+    piece: "pink silk dress, Spring 1948",
+    group: "dior_01",
+    modes: ["luxury"],
+  },
+
+
+  // Yves Saint Laurent
+  {
+    id: "yves_saint_laurent_01",
+    image: "/images/test/yves_saint_laurent_01.webp",
+    brand: "Yves Saint Laurent",
+    piece: "velvet and taffeta evening dress",
+    group: "yves_saint_laurent_01",
+    modes: ["luxury"],
+  },
+
+
+  // Givenchy
+  {
+    id: "givenchy_01",
+    image: "/images/test/givenchy_01.webp",
+    brand: "Givenchy",
+    piece: "sequin and net evening dress, Fall 1982",
+    group: "givenchy_01",
+    modes: ["luxury"],
+  },
+
+
+  // Gucci
+  {
+    id: "gucci_01",
+    image: "/images/test/gucci_01.webp",
+    brand: "Gucci",
+    piece: "evening ensemble, Fall 2004",
+    group: "gucci_01",
+    modes: ["luxury"],
+  },
+
+
+  // Versace
+  {
+    id: "versace_01",
+    image: "/images/test/versace_01.webp",
+    brand: "Versace",
+    piece: "printed evening dress",
+    group: "versace_01",
+    modes: ["luxury"],
+  },
+
+
+  // Valentino
+  {
+    id: "valentino_01",
+    image: "/images/test/valentino_01.webp",
+    brand: "Valentino",
+    piece: "red evening gown",
+    group: "valentino_01",
+    modes: ["luxury"],
+  },
+
+
+  // Pierre Cardin
+  {
+    id: "pierre_cardin_01",
+    image: "/images/test/pierre_cardin_01.webp",
+    brand: "Pierre Cardin",
+    piece: "pink heat-moulded dress, 1968",
+    group: "pierre_cardin_01",
+    modes: ["luxury"],
+  },
+
+
+  // Christian Lacroix
+  {
+    id: "christian_lacroix_01",
+    image: "/images/test/christian_lacroix_01.webp",
+    brand: "Christian Lacroix",
+    piece: "strapless rose-print dress, Spring-Summer 1988",
+    group: "christian_lacroix_01",
+    modes: ["luxury"],
+  },
+
+
+  // Mugler
+  {
+    id: "mugler_01",
+    image: "/images/test/mugler_01.webp",
+    brand: "Mugler",
+    piece: "black sculpted evening dress",
+    group: "mugler_01",
+    modes: ["luxury"],
+  },
+
+
+  // Lanvin
+  {
+    id: "lanvin_01",
+    image: "/images/test/lanvin_01.webp",
+    brand: "Lanvin",
+    piece: "striped silk day dress, 1928",
+    group: "lanvin_01",
+    modes: ["luxury"],
+  },
+
+
+  // Schiaparelli
+  {
+    id: "schiaparelli_01",
+    image: "/images/test/schiaparelli_01.webp",
+    brand: "Schiaparelli",
+    piece: "embroidered purple dress, Summer 1939",
+    group: "schiaparelli_01",
+    modes: ["luxury"],
+  },
+
+
+  // Halston
+  {
+    id: "halston_01",
+    image: "/images/test/halston_01.webp",
+    brand: "Halston",
+    piece: "tan ultrasuede shirt dress, 1972",
+    group: "halston_01",
+    modes: ["luxury"],
+  },
+
+
+  // Alaïa
+  {
+    id: "alaia_01",
+    image: "/images/test/alaia_01.webp",
+    brand: "Alaïa",
+    piece: "black fitted gown",
+    group: "alaia_01",
+    modes: ["luxury"],
+  },
+
+
+  // Emilio Pucci
+  {
+    id: "emilio_pucci_01",
+    image: "/images/test/emilio_pucci_01.webp",
+    brand: "Emilio Pucci",
+    piece: "printed silk cocktail dress, 1970s",
+    group: "emilio_pucci_01",
+    modes: ["luxury"],
+  },
+
+
+  // Oscar de la Renta
+  {
+    id: "oscar_de_la_renta_01",
+    image: "/images/test/oscar_de_la_renta_01.webp",
+    brand: "Oscar de la Renta",
+    piece: "one-shoulder cocktail dress, 1966",
+    group: "oscar_de_la_renta_01",
+    modes: ["luxury"],
+  },
+
+
+  // Fendi
+  {
+    id: "fendi_01",
+    image: "/images/test/fendi_01.webp",
+    brand: "Fendi",
+    piece: "floral silk tie",
+    group: "fendi_01",
+    modes: ["luxury"],
+  },
+
+
+  // Prada
+  {
+    id: "prada_01",
+    image: "/images/test/prada_01.webp",
+    brand: "Prada",
+    piece: "silver leather wedges, 2005",
+    group: "prada_01",
+    modes: ["luxury"],
+  },
+
+
+  // Hermès
+  {
+    id: "hermes_01",
+    image: "/images/test/hermes_01.webp",
+    brand: "Hermès",
+    piece: "ostrich leather handbag",
+    group: "hermes_01",
+    modes: ["luxury"],
+  },
+
+
+  // Burberry
+  {
+    id: "burberry_01",
+    image: "/images/test/burberry_01.webp",
+    brand: "Burberry",
+    piece: "cotton gabardine trench coat",
+    group: "burberry_01",
+    modes: ["luxury"],
+  },
+
+
+  // --- Mode rework: more avant-garde designers (one photo per brand) ---
+
+
+  // Junya Watanabe
+  {
+    id: "junya_watanabe_01",
+    image: "/images/test/junya_watanabe_01.webp",
+    brand: "Junya Watanabe",
+    piece: "patchwork denim jacket, 2002",
+    group: "junya_watanabe_01",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "junya_watanabe_02",
+    image: "/images/test/junya_watanabe_02.webp",
+    brand: "Junya Watanabe",
+    piece: "printed cotton ensemble, 2009",
+    group: "junya_watanabe_02",
+    modes: ["avant-garde"],
+  },
+
+
+  // Undercover
+  {
+    id: "undercover_01",
+    image: "/images/test/undercover_01.webp",
+    brand: "Undercover",
+    piece: "satin dress with organza roses, SS 2024",
+    group: "undercover_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Hussein Chalayan
+  {
+    id: "hussein_chalayan_01",
+    image: "/images/test/hussein_chalayan_01.webp",
+    brand: "Hussein Chalayan",
+    piece: "Airmail dress, 1993",
+    group: "hussein_chalayan_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Iris van Herpen
+  {
+    id: "iris_van_herpen_01",
+    image: "/images/test/iris_van_herpen_01.webp",
+    brand: "Iris van Herpen",
+    piece: "3D-printed shell ensemble, AW 2011-12",
+    group: "iris_van_herpen_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Walter Van Beirendonck
+  {
+    id: "walter_van_beirendonck_01",
+    image: "/images/test/walter_van_beirendonck_01.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "padded satin jacket, 2017",
+    group: "walter_van_beirendonck_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Viktor & Rolf
+  {
+    id: "viktor_rolf_01",
+    image: "/images/test/viktor_rolf_01.webp",
+    brand: "Viktor & Rolf",
+    piece: "\"Smoking\" suit, 1998",
+    group: "viktor_rolf_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Gareth Pugh
+  {
+    id: "gareth_pugh_01",
+    image: "/images/test/gareth_pugh_01.webp",
+    brand: "Gareth Pugh",
+    piece: "inflatable look, SS 2007",
+    group: "gareth_pugh_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Thom Browne
+  {
+    id: "thom_browne_01",
+    image: "/images/test/thom_browne_01.webp",
+    brand: "Thom Browne",
+    piece: "wool twill coat, Fall-Winter 2017",
+    group: "thom_browne_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Courrèges
+  {
+    id: "courreges_01",
+    image: "/images/test/courreges_01.webp",
+    brand: "Courrèges",
+    piece: "yellow wool dress, 1967",
+    group: "courreges_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Romeo Gigli
+  {
+    id: "romeo_gigli_01",
+    image: "/images/test/romeo_gigli_01.webp",
+    brand: "Romeo Gigli",
+    piece: "knit dress and shrug, 1990s",
+    group: "romeo_gigli_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Dirk Bikkembergs
+  {
+    id: "dirk_bikkembergs_01",
+    image: "/images/test/dirk_bikkembergs_01.webp",
+    brand: "Dirk Bikkembergs",
+    piece: "striped men's jacket, c. 1997",
+    group: "dirk_bikkembergs_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Sacai
+  {
+    id: "sacai_01",
+    image: "/images/test/sacai_01.webp",
+    brand: "Sacai",
+    piece: "pleated camouflage two-piece dress, FW 2017",
+    group: "sacai_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Bernhard Willhelm
+  {
+    id: "bernhard_willhelm_01",
+    image: "/images/test/bernhard_willhelm_01.webp",
+    brand: "Bernhard Willhelm",
+    piece: "pleated dress, SS 2013",
+    group: "bernhard_willhelm_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Marine Serre
+  {
+    id: "marine_serre_01",
+    image: "/images/test/marine_serre_01.webp",
+    brand: "Marine Serre",
+    piece: "cage look, SS 2021",
+    group: "marine_serre_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Kansai Yamamoto
+  {
+    id: "kansai_yamamoto_01",
+    image: "/images/test/kansai_yamamoto_01.webp",
+    brand: "Kansai Yamamoto",
+    piece: "striped jumpsuit made for David Bowie, 1973",
+    group: "kansai_yamamoto_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Mihara Yasuhiro
+  {
+    id: "mihara_yasuhiro_01",
+    image: "/images/test/mihara_yasuhiro_01.webp",
+    brand: "Mihara Yasuhiro",
+    piece: "denim sneakers with melted soles",
+    group: "mihara_yasuhiro_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Paco Rabanne
+  {
+    id: "paco_rabanne_01",
+    image: "/images/test/paco_rabanne_01.webp",
+    brand: "Paco Rabanne",
+    piece: "metal-plate tunic, 1967",
+    group: "paco_rabanne_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Mitsuhiro Matsuda
+  {
+    id: "mitsuhiro_matsuda_01",
+    image: "/images/test/mitsuhiro_matsuda_01.webp",
+    brand: "Mitsuhiro Matsuda",
+    piece: "men's suit, c. 1986",
+    group: "mitsuhiro_matsuda_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Yoshiki Hishinuma
+  {
+    id: "yoshiki_hishinuma_01",
+    image: "/images/test/yoshiki_hishinuma_01.webp",
+    brand: "Yoshiki Hishinuma",
+    piece: "Leaf ensemble, 2001",
+    group: "yoshiki_hishinuma_01",
+    modes: ["avant-garde"],
   },
 ];

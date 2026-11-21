@@ -33,6 +33,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
   - Only the server (secret key) inserts submissions and uploads photos. Status changes only through review_submission() (admins). Max 10 pending per player.
   - No public read of submissions (approved rows contain the answer); the server serves the game pool.
 - Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side.
+- Built (supabase/migrations/20261121200000_mode_rework_brands.sql): syncs brands with src/data/brands.ts (89 brands). A brand's modes = the modes of its photos; brands without photos keep their brands.ts section; streetwear is in no mode.
 - Planned:
 - rounds: which submission is shown on which date
 - answers: user, round, chosen brand, correct?
@@ -57,12 +58,14 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 
 ## Backlog (added 2026-11-21)
 
-1. **Rework game modes so photos and brands match each mode's style.**
-   - Define each mode clearly: avant-garde, luxury, everyday.
-   - Re-sort the current photos (src/data/sample_items.ts) and brand lists (MODE_BRANDS in src/data/brands.ts, brands.modes in the database).
-   - Known problem: everyday has 8 photos, and 3 are clearly not everyday (CDG sequined tee, Rick Owens Dunks, Raf Simons Spiderweb sweater x2).
-2. **More brands and photos per mode.**
-   - Now: avant-garde 42 photos / 8 brands with photos, luxury 20 / 5, everyday 8 / 5.
+1. **Rework game modes so photos and brands match each mode's style.** Done 2026-11-21.
+   - avant-garde = experimental designers; luxury = big fashion houses; everyday = plain, wearable basics (workwear, denim, boots, sneakers, outdoor). No loud designer names in everyday.
+   - Answer options are no longer a hand-written list: a mode's options are the brands with at least one photo in that mode (mode_brands() in src/lib/game/make_game.ts), so every option can also be the answer.
+   - Mode thumbnails: avant-garde unchanged, luxury = Chanel suit, everyday = worn Levi's 501s.
+2. **More brands and photos per mode.** First pass done 2026-11-21 (60 CC-licensed Wikimedia Commons photos, logos and labels blurred).
+   - Now: avant-garde 64 photos / 27 brands, luxury 36 / 24, everyday 24 / 22.
+   - Most new brands have one photo each. Next: more photos per brand.
+   - No open-licensed photos found yet for: Ann Demeulemeester, Helmut Lang, Number (N)ine, CCP, BBS, Miu Miu, Dior Homme, Fred Perry, Champion, and the streetwear brands.
    - Main source: player uploads (step 3). Until then: more CC-licensed photos and the admin's own pieces.
 3. **"No name" pieces.** A piece that looks designer but is an unbranded or no-name brand. Makes rounds harder and more fun.
    - Open questions:

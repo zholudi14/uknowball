@@ -461,3 +461,422 @@ yohji_yamamoto_05.webp
   Source:   https://commons.wikimedia.org/wiki/File:Youji_yamamoto,_completo_di_giacca_e_gonna_in_lana_e_seta,_a-i_2003-2004.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
+carhartt_01.webp
+  Title:    Carhartt Hooded Jacket (9808828856)
+  Author:   Eli Duke from Portland, OR, USA
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Carhartt_Hooded_Jacket_(9808828856).jpg
+  Modified: yes - cropped to the piece, padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+dickies_01.webp
+  Title:    Image of Brown Dickies Carpenter Jeans
+  Author:   Clothingphotoguy
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Image_of_Brown_Dickies_Carpenter_Jeans.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+wrangler_01.webp
+  Title:    Wrangler-13MWZ IMG 20260121 213130
+  Author:   Nord794ub
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Wrangler-13MWZ_IMG_20260121_213130.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+converse_01.webp
+  Title:    Converse shoes (2103034120)
+  Author:   -l.i.l.l.i.a.n-
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Converse_shoes_(2103034120).jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+dr_martens_01.webp
+  Title:    Pair of brown Dr Martens 1460 boots
+  Author:   Nick-D
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Pair_of_brown_Dr_Martens_1460_boots.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+red_wing_01.webp
+  Title:    Red Wing Iron Rangers
+  Author:   User:Steven Walling
+  License:  CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+  Source:   https://commons.wikimedia.org/wiki/File:Red_Wing_Iron_Rangers.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+vans_01.webp
+  Title:    Vans Shoe
+  Author:   William Mucci
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Vans_Shoe.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+ll_bean_01.webp
+  Title:    BeanBoots
+  Author:   Tom Fish · geo.fish · Fish Eye
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:BeanBoots.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+lee_01.webp
+  Title:    Lichtblauwe spijkerbroek, “Lee”, objectnr 73061(1)
+  Author:   Lee
+  License:  CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+  Source:   https://commons.wikimedia.org/wiki/File:Lichtblauwe_spijkerbroek,_%E2%80%9CLee%E2%80%9D,_objectnr_73061(1).JPG
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+schott_01.webp
+  Title:    New-613-Schott Perfecto-cut-out-and-shaded
+  Author:   Rundvald
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:New-613-Schott_Perfecto-cut-out-and-shaded.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+clarks_01.webp
+  Title:    A Pink Desert Trek Sand Suede
+  Author:   Peachyeung316
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:A_Pink_Desert_Trek_Sand_Suede.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+ralph_lauren_01.webp
+  Title:    Multi Color Polo Ralph Lauren Shirt
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Multi_Color_Polo_Ralph_Lauren_Shirt.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+lacoste_01.webp
+  Title:    Vintage 90's Lacoste Polo Shirt
+  Author:   Quercus acuta
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Vintage_90%27s_Lacoste_Polo_Shirt.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+the_north_face_01.webp
+  Title:    The North Face Arctic Swirl Down Parka
+  Author:   Adenosine Triphosphate
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:The_North_Face_Arctic_Swirl_Down_Parka.jpg
+  Modified: yes - cropped to the piece, cropped to 3:4, resized, converted to WebP, shown in black and white
+
+birkenstock_01.webp
+  Title:    Birkenstock Arizona
+  Author:   Elmschrat
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Birkenstock_Arizona.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+timberland_01.webp
+  Title:    Timberland 6 inch boots
+  Author:   Dough4872
+  License:  Public domain
+  Source:   https://commons.wikimedia.org/wiki/File:Timberland_6_inch_boots.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+new_balance_01.webp
+  Title:    New Balance 574
+  Author:   LeDroider
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:New_Balance_574.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+adidas_01.webp
+  Title:    Adidas Sambas
+  Author:   Notjake13
+  License:  Public domain
+  Source:   https://commons.wikimedia.org/wiki/File:Adidas_Sambas.JPG
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+patagonia_01.webp
+  Title:    Patagonia Nano-Puff Jacket (51011161655)
+  Author:   ajay_suresh
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Patagonia_Nano-Puff_Jacket_(51011161655).jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+columbia_01.webp
+  Title:    Columbia Sportswear Jacket
+  Author:   US CPSC
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Columbia_Sportswear_Jacket.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+chanel_01.webp
+  Title:    Chanel suit designed by Gaston Berthelet for Chanel, Fall-Winter 1972-3
+  Author:   Laura Blanchard
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Chanel_suit_designed_by_Gaston_Berthelet_for_Chanel,_Fall-Winter_1972-3.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+dior_01.webp
+  Title:    Pink silk dress by Christian Dior, Paris, Spring 1948
+  Author:   Laura Blanchard from Philadelphia, USA
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Pink_silk_dress_by_Christian_Dior,_Paris,_Spring_1948.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+yves_saint_laurent_01.webp
+  Title:    Yves Saint Laurent evening dress
+  Author:   Museum at FIT
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Yves_Saint_Laurent_evening_dress.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+givenchy_01.webp
+  Title:    Givenchy evening dress, Fall 1982. White sequins and black net
+  Author:   Laura Blanchard
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Givenchy_evening_dress,_Fall_1982._White_sequins_and_black_net.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+gucci_01.webp
+  Title:    Gucci ensemble (24177p)
+  Author:   Rhododendrites
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Gucci_ensemble_(24177p).jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+versace_01.webp
+  Title:    Gianni Versace evening dress vintage
+  Author:   ellenm1
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Gianni_Versace_evening_dress_vintage.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+valentino_01.webp
+  Title:    Valentino's Dress in the textile museum
+  Author:   3aiclil1
+  License:  CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0
+  Source:   https://commons.wikimedia.org/wiki/File:Valentino%27s_Dress_in_the_textile_museum.JPG
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+pierre_cardin_01.webp
+  Title:    1968 Pierre Cardin dress, pink heat moulded Dynel
+  Author:   Museum at FIT from USA
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:1968_Pierre_Cardin_dress,_pink_heat_moulded_Dynel.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+christian_lacroix_01.webp
+  Title:    Strapless dress by Christian Lacroix, Paris, Spring-Summer 1988
+  Author:   Laura Blanchard
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Strapless_dress_by_Christian_Lacroix,_Paris,_Spring-Summer_1988.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+mugler_01.webp
+  Title:    Thierry mugler dress
+  Author:   ellenm1
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Thierry_mugler_dress.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+lanvin_01.webp
+  Title:    1928 Jeanne Lanvin day dress, purple and cream striped silk 02
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:1928_Jeanne_Lanvin_day_dress,_purple_and_cream_striped_silk_02.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+schiaparelli_01.webp
+  Title:    Summer 1939 Schiaparelli dress
+  Author:   Mabalu (photograph), Elsa Schiaparelli (dress).
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Summer_1939_Schiaparelli_dress.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+halston_01.webp
+  Title:    Halston shirt dress
+  Author:   Museum at FIT
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Halston_shirt_dress.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+alaia_01.webp
+  Title:    Robe Azzedine Alaia
+  Author:   TheStandard
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Robe_Azzedine_Alaia.png
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+emilio_pucci_01.webp
+  Title:    Emilio Pucci silk cocktail dress, 1970s
+  Author:   Joe Mabel
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Emilio_Pucci_silk_cocktail_dress,_1970s.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+oscar_de_la_renta_01.webp
+  Title:    1966 Oscar de la Renta cocktail dress designed for Elizabeth Arden
+  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:1966_Oscar_de_la_Renta_cocktail_dress_designed_for_Elizabeth_Arden.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+fendi_01.webp
+  Title:    Fendi tie (2)
+  Author:   Toxophilus
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Fendi_tie_(2).jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+prada_01.webp
+  Title:    Pair of shoes, silver leather wedges, Prada, Italy, 2005
+  Author:   Prada, photo: Victoria and Albert Museum
+  License:  CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Pair_of_shoes,_silver_leather_wedges,_Prada,_Italy,_2005.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+hermes_01.webp
+  Title:    Kelly Bag
+  Author:   Wen-Cheng Liu
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Kelly_Bag.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+burberry_01.webp
+  Title:    Burberrys Trenchcoat
+  Author:   MB-one
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Burberrys_Trenchcoat.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+junya_watanabe_01.webp
+  Title:    2002 Junya Watanabe for Comme des Garçons jacket, blue denim jeans patchwork 01
+  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:2002_Junya_Watanabe_for_Comme_des_Gar%C3%A7ons_jacket,_blue_denim_jeans_patchwork_01.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+junya_watanabe_02.webp
+  Title:    2009 Junya Watanabe for Comme des Garcons ensemble, printed cotton 01
+  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:2009_Junya_Watanabe_for_Comme_des_Garcons_ensemble,_printed_cotton_01.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+undercover_01.webp
+  Title:    Jun Takahashi dress for Undercover (51493)
+  Author:   Rhododendrites
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Jun_Takahashi_dress_for_Undercover_(51493).jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+hussein_chalayan_01.webp
+  Title:    Hussein Chalayan AIrmail Dress, designed 1993
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Hussein_Chalayan_AIrmail_Dress,_designed_1993.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+iris_van_herpen_01.webp
+  Title:    Iris van Herpen ensemble (51582)
+  Author:   Rhododendrites
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Iris_van_Herpen_ensemble_(51582).jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+walter_van_beirendonck_01.webp
+  Title:    2017 Walter van Beirendonck man's jacket 01
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:2017_Walter_van_Beirendonck_man%27s_jacket_01.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+viktor_rolf_01.webp
+  Title:    1998 Viktor & Rolf 'Smoking' suit
+  Author:   FaceMePLS
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:1998_Viktor_%26_Rolf_%27Smoking%27_suit.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+gareth_pugh_01.webp
+  Title:    Gareth Pugh inflatable look, Spring-Summer 2007
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Gareth_Pugh_inflatable_look,_Spring-Summer_2007.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+thom_browne_01.webp
+  Title:    2017 Thom Browne man's coat, wool twill with multiple buttons, Fall-Winter 04
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:2017_Thom_Browne_man%27s_coat,_wool_twill_with_multiple_buttons,_Fall-Winter_04.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+courreges_01.webp
+  Title:    1967 yellow wool Courreges dress
+  Author:   Mabalu
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:1967_yellow_wool_Courreges_dress.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+romeo_gigli_01.webp
+  Title:    Romeo Gigli knit dress and shrug, 1990s 01
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:Romeo_Gigli_knit_dress_and_shrug,_1990s_01.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+dirk_bikkembergs_01.webp
+  Title:    Dirk Bikkembergs Hommes circa 1997
+  Author:   Tek monde
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Dirk_Bikkembergs_Hommes_circa_1997.jpg
+  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+sacai_01.webp
+  Title:    2017 Chitose Abe for Sacai two-piece dress, Fall-Winter collection. 04
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:2017_Chitose_Abe_for_Sacai_two-piece_dress,_Fall-Winter_collection._04.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+bernhard_willhelm_01.webp
+  Title:    Dress by Bernhard Willhelm, Spring-Summer 2013
+  Author:   Laura Blanchard
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:Dress_by_Bernhard_Willhelm,_Spring-Summer_2013.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+marine_serre_01.webp
+  Title:    Marine Serre - Awakened Icon - Amor Fati SS 2021
+  Author:   Premeditated Chaos
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Marine_Serre_-_Awakened_Icon_-_Amor_Fati_SS_2021.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+kansai_yamamoto_01.webp
+  Title:    David Bowie was in Groningen (26250532410)
+  Author:   FaceMePLS from The Hague, The Netherlands
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
+  Source:   https://commons.wikimedia.org/wiki/File:David_Bowie_was_in_Groningen_(26250532410).jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+mihara_yasuhiro_01.webp
+  Title:    Maison MIHARA YASUHIRO blue shoes in Hong Kong
+  Author:   Peachyeung316
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
+  Source:   https://commons.wikimedia.org/wiki/File:Maison_MIHARA_YASUHIRO_blue_shoes_in_Hong_Kong.jpg
+  Modified: yes - cropped to the piece, padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
+
+paco_rabanne_01.webp
+  Title:    Paco Rabanne tunic 1967
+  Author:   Sargoth
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:Paco_Rabanne_tunic_1967.JPG
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+mitsuhiro_matsuda_01.webp
+  Title:    Mitsuhiro Matsuda suit, c.1986 01
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:Mitsuhiro_Matsuda_suit,_c.1986_01.jpg
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+yoshiki_hishinuma_01.webp
+  Title:    2001 Yoshiki Hishinuma Leaf Ensemble 02
+  Author:   Staff photographer, Rhode Island School of Design Museum of Art
+  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  Source:   https://commons.wikimedia.org/wiki/File:2001_Yoshiki_Hishinuma_Leaf_Ensemble_02.jpg
+  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
