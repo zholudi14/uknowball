@@ -13,6 +13,9 @@ export type Profile = {
   best_streak: number;
   last_played_on: string | null;
 
+  // Set by hand in Supabase (see the uploads migration). Opens /admin.
+  is_admin?: boolean;
+
   created_at: string;
 };
 

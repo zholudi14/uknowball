@@ -20,6 +20,7 @@ export function Header() {
     { href: "/#how", label: t.nav_how },
     { href: "/leaderboard", label: t.nav_leaderboard },
     { href: "/upload", label: t.nav_upload },
+    ...(profile?.is_admin ? [{ href: "/admin", label: t.nav_admin }] : []),
   ];
 
 

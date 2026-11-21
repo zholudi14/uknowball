@@ -60,7 +60,13 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Positions are fractions of the photo. process_photo.ts bakes them in with Sharp (blur via a dest-in mask, patches via one SVG overlay).
      - A blur box was chosen over a free-hand blur brush: simpler, and the same on screen and on the server.
    - Profile shows the upload count (all submissions, plus how many are in the game).
-   - Next: admin review page, approved photos in the game, text detection.
+   - Done 2026-11-22: admin review page (/admin, src/components/admin_view.tsx).
+     - Tabs: waiting / in the game / rejected / removed, with counts. The waiting tab is oldest first.
+     - Each card shows the photo (click for full size), brand, era, @uploader, dates, terms version and the "readable text found" flag.
+     - The admin can change brand and mode, add a note, then approve or reject. Approved photos can be saved or removed from the game; rejected or removed ones can be approved again.
+     - Runs with the admin's own login: RLS + review_submission() do the checks, no secret key needed. A header "Admin" link shows for admins only.
+     - Make someone an admin: `update public.profiles set is_admin = true where username = '...';`
+   - Next: approved photos in the game (with "photo by @username"), report button + reports tab, text detection.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

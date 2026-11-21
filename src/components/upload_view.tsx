@@ -24,6 +24,7 @@ import { MODES, type Mode } from "@/lib/game/types";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
+import { photo_url } from "@/lib/uploads/photo_url";
 import { shrink_photo } from "@/lib/uploads/shrink_photo";
 import type { Sticker } from "@/lib/uploads/stickers";
 import { MIN_SIDE, type MySubmission, type SubmissionStatus, type UploadErrorCode } from "@/lib/uploads/types";
@@ -498,11 +499,6 @@ function MyUploads({ user_id }: { user_id: string }) {
       )}
     </section>
   );
-}
-
-
-function photo_url(path: string): string {
-  return create_client().storage.from("photos").getPublicUrl(path).data.publicUrl;
 }
 
 
