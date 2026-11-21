@@ -3,7 +3,7 @@
 // Player profile: change username, see score and streaks, log out.
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { SecondaryButton } from "@/components/secondary_button";
 import { useAuth } from "@/lib/auth/auth_provider";
@@ -18,6 +18,7 @@ type SaveState = "idle" | "saving" | "saved" | "taken" | "invalid";
 export function ProfileView() {
   const { t } = useLanguage();
   const { loading, user, profile, set_profile, sign_out } = useAuth();
+  const uploads = useUploadCounts(user?.id);
 
 
   if (loading) {
@@ -61,7 +62,29 @@ export function ProfileView() {
               <dd className="mt-1 font-display font-light text-4xl">{stat.value}</dd>
             </div>
           ))}
+
+          {/* Uploads: every photo sent, with how many made it into the game. */}
+          <div className="col-span-2 border-t border-blood pt-3">
+            <dt className="text-sm uppercase tracking-[0.2em] font-light">{t.profile_uploads}</dt>
+
+            <dd className="mt-1 flex items-baseline gap-3">
+              <span className="font-display font-light text-4xl">{uploads ? uploads.total : "–"}</span>
+
+              {uploads && (
+                <span className="font-light opacity-70">
+                  {uploads.approved} {t.profile_uploads_in_game}
+                </span>
+              )}
+            </dd>
+          </div>
         </dl>
+
+        <Link
+          href="/upload"
+          className="mt-6 self-start font-light underline underline-offset-4 decoration-1 hover:decoration-2"
+        >
+          {t.profile_upload_link}
+        </Link>
 
 
         <button
@@ -155,6 +178,43 @@ function UsernameForm({ profile, on_saved }: UsernameFormProps) {
       <p aria-live="polite" className="text-sm font-light">{message}</p>
     </form>
   );
+}
+
+
+// How many photos this player has sent, and how many are approved.
+// Row level security only lets players count their own submissions.
+function useUploadCounts(user_id: string | undefined) {
+  const [counts, set_counts] = useState<{ total: number; approved: number } | null>(null);
+
+
+  useEffect(() => {
+    if (!user_id) {
+      return;
+    }
+
+    const supabase = create_client();
+
+    const count = (status?: string) => {
+      let query = supabase
+        .from("submissions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user_id);
+
+      if (status) {
+        query = query.eq("status", status);
+      }
+
+      return query;
+    };
+
+
+    Promise.all([count(), count("approved")]).then(([total, approved]) => {
+      set_counts({ total: total.count ?? 0, approved: approved.count ?? 0 });
+    });
+  }, [user_id]);
+
+
+  return counts;
 }
 
 

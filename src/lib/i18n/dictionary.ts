@@ -92,6 +92,9 @@ const en = {
   profile_days: "days",
   profile_logout: "Log out",
   profile_login_needed: "Log in to see your profile.",
+  profile_uploads: "Uploads",
+  profile_uploads_in_game: "in the game",
+  profile_upload_link: "Upload a piece",
 
   leaderboard_title: "Leaderboard",
   leaderboard_text: "Each mode has its own ranking, by total score in that mode.",
@@ -236,6 +239,9 @@ const ru: Dictionary = {
   profile_days: "дн.",
   profile_logout: "Выйти",
   profile_login_needed: "Войди, чтобы увидеть профиль.",
+  profile_uploads: "Загрузки",
+  profile_uploads_in_game: "в игре",
+  profile_upload_link: "Загрузить вещь",
 
   leaderboard_title: "Рейтинг",
   leaderboard_text: "У каждого режима свой рейтинг: по общему счёту в этом режиме.",
