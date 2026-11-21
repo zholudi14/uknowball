@@ -1,9 +1,10 @@
 // POST /api/uploads: a logged-in player sends one photo for review.
 //
 // Form fields: photo (file), brand_id, mode, era (optional), permission ("yes"),
-// terms_version, turnstile (anti-spam token).
+// terms_version, turnstile (anti-spam token), stickers (JSON, see stickers.ts).
 //
-// The server re-encodes the photo with Sharp (no EXIF/GPS), stores it in the
+// The server bakes the stickers in and re-encodes the photo with Sharp
+// (no EXIF/GPS), stores only that covered version in the
 // "photos" bucket under a random name and adds a "pending" submission.
 // Errors come back as { error: code }; the upload page shows the message.
 
@@ -14,6 +15,7 @@ import { is_mode } from "@/lib/game/types";
 import { ADMIN_CONFIGURED, create_admin_client } from "@/lib/supabase/admin";
 import { create_client } from "@/lib/supabase/server";
 import { PhotoError, process_photo } from "@/lib/uploads/process_photo";
+import { parse_stickers } from "@/lib/uploads/stickers";
 import { verify_turnstile } from "@/lib/uploads/turnstile";
 import { MAX_PENDING, MAX_UPLOAD_BYTES, type UploadErrorCode } from "@/lib/uploads/types";
 
@@ -88,6 +90,19 @@ export async function POST(request: Request) {
   }
 
 
+  let stickers;
+
+  try {
+    stickers = parse_stickers(JSON.parse(read_text(form, "stickers") || "[]"));
+  } catch {
+    stickers = null;
+  }
+
+  if (!stickers) {
+    return fail("stickers", 400);
+  }
+
+
   const admin = create_admin_client();
 
 
@@ -117,7 +132,7 @@ export async function POST(request: Request) {
   let processed;
 
   try {
-    processed = await process_photo(Buffer.from(await photo.arrayBuffer()));
+    processed = await process_photo(Buffer.from(await photo.arrayBuffer()), stickers);
   } catch (error) {
     if (error instanceof PhotoError) {
       return fail(error.code, 400);

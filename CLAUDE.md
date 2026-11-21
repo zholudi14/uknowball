@@ -54,7 +54,13 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Sharp then auto-rotates, fits the photo inside 1200x1600 and saves WebP with no metadata. The file gets a random name in the "photos" bucket and the row is "pending".
      - The page also lists the player's own uploads with their status.
      - Needs SUPABASE_SECRET_KEY in .env.local and in Vercel. Without it the route answers "unavailable".
-   - Next: sticker editor, admin review page, approved photos in the game.
+   - Done 2026-11-22: sticker editor (src/components/sticker_editor.tsx, plain pointer events, no canvas library).
+     - Bone patch, blood patch (public/images/stickers, 2:1) and blur boxes. Drag to move, corner square to resize, top square to rotate, plus keyboard controls.
+     - Limits in src/lib/uploads/stickers.ts: max 8 stickers, 15% of the photo each, 35% in total. The server checks them again.
+     - Positions are fractions of the photo. process_photo.ts bakes them in with Sharp (blur via a dest-in mask, patches via one SVG overlay).
+     - A blur box was chosen over a free-hand blur brush: simpler, and the same on screen and on the server.
+   - Profile shows the upload count (all submissions, plus how many are in the game).
+   - Next: admin review page, approved photos in the game, text detection.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

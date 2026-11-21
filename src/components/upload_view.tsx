@@ -4,8 +4,9 @@
 // (brand, mode, optional era, terms checkbox), then sees their uploads and
 // where each one is in review.
 //
-// The photo is shrunk in the browser first (shrink_photo.ts), then
-// /api/uploads re-encodes it with Sharp and saves it as "pending".
+// The photo is shrunk in the browser first (shrink_photo.ts), the player
+// covers tags and logos in the sticker editor, then /api/uploads bakes the
+// stickers in with Sharp and saves it as "pending".
 
 /* eslint-disable @next/next/no-img-element -- previews are local blob URLs
    and Supabase Storage URLs, which next/image can't optimise without extra config. */
@@ -14,6 +15,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { SecondaryButton } from "@/components/secondary_button";
+import { StickerEditor } from "@/components/sticker_editor";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/turnstile";
 import { TERMS_VERSION } from "@/data/legal";
 import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
@@ -23,12 +25,13 @@ import type { Dictionary } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
 import { shrink_photo } from "@/lib/uploads/shrink_photo";
+import type { Sticker } from "@/lib/uploads/stickers";
 import { MIN_SIDE, type MySubmission, type SubmissionStatus, type UploadErrorCode } from "@/lib/uploads/types";
 
 
 type BrandOption = { id: number; name: string };
 
-type Photo = { blob: Blob; url: string };
+type Photo = { blob: Blob; url: string; width: number; height: number };
 
 type FormState = "idle" | "preparing" | "sending" | "sent" | UploadErrorCode;
 
@@ -97,6 +100,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
 
   const [brands, set_brands] = useState<BrandOption[]>([]);
   const [photo, set_photo] = useState<Photo | null>(null);
+  const [stickers, set_stickers] = useState<Sticker[]>([]);
   const [brand_id, set_brand_id] = useState("");
   const [mode, set_mode] = useState<Mode | "">("");
   const [era, set_era] = useState("");
@@ -149,7 +153,8 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
         return;
       }
 
-      set_photo({ blob: shrunk.blob, url: URL.createObjectURL(shrunk.blob) });
+      set_photo({ ...shrunk, url: URL.createObjectURL(shrunk.blob) });
+      set_stickers([]);
       set_state("idle");
     } catch {
       set_photo(null);
@@ -188,12 +193,16 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
     body.append("terms_version", TERMS_VERSION);
     body.append("turnstile", token ?? "");
 
+    // Only what the server needs: kind, position, size, rotation.
+    body.append("stickers", JSON.stringify(stickers.map(({ kind, x, y, w, h, rotation }) => ({ kind, x, y, w, h, rotation }))));
+
 
     try {
       const response = await fetch("/api/uploads", { method: "POST", body });
 
       if (response.ok) {
         set_photo(null);
+        set_stickers([]);
         set_brand_id("");
         set_mode("");
         set_era("");
@@ -230,14 +239,6 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
       <div className="flex flex-col gap-3">
         <span className={LABEL}>{t.upload_photo}</span>
 
-        {photo && (
-          <img
-            src={photo.url}
-            alt=""
-            className="max-h-[28rem] w-full border border-blood bg-blood/5 object-contain"
-          />
-        )}
-
         <label
           className="
             flex cursor-pointer items-center justify-center border border-dashed border-blood
@@ -258,6 +259,25 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
           {state === "preparing" ? t.upload_preparing : photo ? t.upload_change : t.upload_choose}
         </label>
       </div>
+
+
+      {/* Stickers over tags and logos */}
+      {photo && (
+        <div className="flex flex-col gap-3">
+          <span className={LABEL}>{t.sticker_title}</span>
+
+          <p className="font-light">{t.sticker_text}</p>
+
+          <StickerEditor
+            t={t}
+            src={photo.url}
+            width={photo.width}
+            height={photo.height}
+            stickers={stickers}
+            on_change={set_stickers}
+          />
+        </div>
+      )}
 
 
       {/* Brand */}
@@ -397,6 +417,7 @@ function form_message(t: Dictionary, state: FormState): string {
     small: t.upload_error_small,
     brand: t.upload_error_brand,
     mode: t.upload_error_mode,
+    stickers: t.upload_error_stickers,
     permission: t.upload_error_permission,
     terms: t.upload_error_terms,
     too_many: t.upload_error_too_many,

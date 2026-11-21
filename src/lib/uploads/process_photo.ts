@@ -2,11 +2,17 @@
 //
 // 1. Turns it the right way up (phones save rotation as EXIF).
 // 2. Shrinks it to fit inside 1200 x 1600 px.
-// 3. Saves it as WebP. Sharp drops all metadata (EXIF, GPS, camera)
+// 3. Bakes in the player's stickers: blur patches first, then logo patches.
+//    Only this covered version is stored, so the original never leaks.
+// 4. Saves it as WebP. Sharp drops all metadata (EXIF, GPS, camera)
 //    unless asked to keep it, so the stored file has none.
 
-import sharp, { type Metadata } from "sharp";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
+import sharp, { type Metadata, type OverlayOptions } from "sharp";
+
+import { BLUR_STRENGTH, STICKER_FILES, type Sticker } from "@/lib/uploads/stickers";
 import { MIN_SIDE } from "@/lib/uploads/types";
 
 
@@ -33,7 +39,7 @@ export class PhotoError extends Error {
 }
 
 
-export async function process_photo(input: Buffer): Promise<ProcessedPhoto> {
+export async function process_photo(input: Buffer, stickers: Sticker[] = []): Promise<ProcessedPhoto> {
   let metadata: Metadata;
 
   try {
@@ -57,12 +63,96 @@ export async function process_photo(input: Buffer): Promise<ProcessedPhoto> {
   }
 
 
-  const { data, info } = await sharp(input, { limitInputPixels: 50_000_000 })
+  // Upright and resized, kept lossless until the final save.
+  const { data: base, info } = await sharp(input, { limitInputPixels: 50_000_000 })
     .rotate()
     .resize({ width: MAX_WIDTH, height: MAX_HEIGHT, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82 })
+    .png({ compressionLevel: 0 })
     .toBuffer({ resolveWithObject: true });
 
+  const size = { width: info.width, height: info.height };
 
-  return { data, width: info.width, height: info.height };
+
+  const layers: OverlayOptions[] = [];
+
+  const blurs = stickers.filter((sticker) => sticker.kind === "blur");
+  const patches = stickers.filter((sticker) => sticker.kind !== "blur");
+
+
+  // Blur: blur the whole photo, keep only the parts under the blur stickers
+  // ("dest-in" with a mask of white boxes), lay that over the photo.
+  if (blurs.length > 0) {
+    const sigma = Math.max(4, BLUR_STRENGTH * size.width);
+
+    const mask = svg(size, blurs.map((sticker) => {
+      const box = sticker_box(sticker, size);
+
+      return `<rect x="${-box.w / 2}" y="${-box.h / 2}" width="${box.w}" height="${box.h}" fill="#fff" transform="${box.transform}"/>`;
+    }));
+
+    const blurred = await sharp(base)
+      .blur(sigma)
+      .composite([{ input: mask, blend: "dest-in" }])
+      .png()
+      .toBuffer();
+
+    layers.push({ input: blurred });
+  }
+
+
+  // Logo patches: one SVG with the patch images placed, sized and rotated.
+  if (patches.length > 0) {
+    layers.push({
+      input: svg(size, patches.map((sticker) => {
+        const box = sticker_box(sticker, size);
+        const href = `data:image/png;base64,${patch_image(sticker.kind as "bone" | "blood")}`;
+
+        return `<image xlink:href="${href}" x="${-box.w / 2}" y="${-box.h / 2}" width="${box.w}" height="${box.h}" preserveAspectRatio="none" transform="${box.transform}"/>`;
+      })),
+    });
+  }
+
+
+  const data = await sharp(base)
+    .composite(layers)
+    .webp({ quality: 82 })
+    .toBuffer();
+
+
+  return { data, width: size.width, height: size.height };
+}
+
+
+type Size = { width: number; height: number };
+
+
+// A sticker in pixels: its size and the transform that moves it to its
+// centre and rotates it.
+function sticker_box(sticker: Sticker, size: Size) {
+  const cx = sticker.x * size.width;
+  const cy = sticker.y * size.height;
+
+  return {
+    w: sticker.w * size.width,
+    h: sticker.h * size.height,
+    transform: `translate(${cx} ${cy}) rotate(${sticker.rotation})`,
+  };
+}
+
+
+function svg(size: Size, shapes: string[]): Buffer {
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size.width}" height="${size.height}">${shapes.join("")}</svg>`,
+  );
+}
+
+
+// The patch PNGs from public/images/stickers, read once per server instance
+// (next.config.ts includes them in the upload route's bundle).
+const patch_cache: Partial<Record<"bone" | "blood", string>> = {};
+
+function patch_image(kind: "bone" | "blood"): string {
+  patch_cache[kind] ??= readFileSync(path.join(process.cwd(), "public", STICKER_FILES[kind])).toString("base64");
+
+  return patch_cache[kind];
 }

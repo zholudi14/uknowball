@@ -11,6 +11,7 @@ export type UploadErrorCode =
   | "small"         // shorter side under MIN_SIDE
   | "brand"
   | "mode"
+  | "stickers"      // sticker list broken or covers too much
   | "permission"    // terms box not ticked
   | "terms"         // terms changed since the page loaded
   | "too_many"      // MAX_PENDING photos already waiting
