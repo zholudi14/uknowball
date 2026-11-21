@@ -48,6 +48,13 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 1. Game only: playable rounds with ~30 sample items, score, share result
 2. Accounts: login, streaks, leaderboard
 3. Uploads + moderation: upload form, review queue, admin page
+   - Done 2026-11-22: upload page (/upload) and POST /api/uploads.
+     - The browser shrinks the photo to max 2000px JPEG (Vercel's 4.5 MB body limit). Drawing it on a canvas also drops EXIF and GPS.
+     - The server checks login, Turnstile (only when TURNSTILE_SECRET_KEY is set), brand, mode, terms version and the pending limit.
+     - Sharp then auto-rotates, fits the photo inside 1200x1600 and saves WebP with no metadata. The file gets a random name in the "photos" bucket and the row is "pending".
+     - The page also lists the player's own uploads with their status.
+     - Needs SUPABASE_SECRET_KEY in .env.local and in Vercel. Without it the route answers "unavailable".
+   - Next: sticker editor, admin review page, approved photos in the game.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

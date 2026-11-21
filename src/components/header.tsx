@@ -19,6 +19,7 @@ export function Header() {
     { href: "/#modes", label: t.nav_modes },
     { href: "/#how", label: t.nav_how },
     { href: "/leaderboard", label: t.nav_leaderboard },
+    { href: "/upload", label: t.nav_upload },
   ];
 
 
