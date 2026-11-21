@@ -66,7 +66,13 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - The admin can change brand and mode, add a note, then approve or reject. Approved photos can be saved or removed from the game; rejected or removed ones can be approved again.
      - Runs with the admin's own login: RLS + review_submission() do the checks, no secret key needed. A header "Admin" link shows for admins only.
      - Make someone an admin: `update public.profiles set is_admin = true where username = '...';`
-   - Next: approved photos in the game (with "photo by @username"), report button + reports tab, text detection.
+   - Done 2026-11-22: approved photos are in the game.
+     - GET /api/pool?mode=... returns approved uploads for a mode as game items: image URL, brand, era as the description, uploader as the credit. It uses the secret key and is cached for 60s at the edge.
+     - game_session.tsx loads the pool, then make_game(mode, uploads) mixes it with the sample items. Up to PLAYER_ROUNDS (2) rounds per game are player photos, so uploads get seen.
+     - Upload brands also become answer options for that mode. "Photo by @username" shows under the photo after answering.
+     - Photos are shown with object-contain (uploads can be any shape). next.config allows next/image to load from Supabase Storage.
+     - Known limit: answers reach the browser (same as the sample items). The daily challenge / fair leaderboards will need answers checked on the server.
+   - Next: report button in the game + reports tab on /admin, text detection.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

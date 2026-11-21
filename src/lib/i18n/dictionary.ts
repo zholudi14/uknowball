@@ -52,6 +52,7 @@ const en = {
   game_next: "Next round",
   game_finish: "See result",
   game_loading: "Laying out the pieces…",
+  game_photo_by: "Photo by",
 
   result_title: "Your result",
   result_text: "pieces named correctly",
@@ -235,6 +236,7 @@ const ru: Dictionary = {
   game_next: "Следующий раунд",
   game_finish: "Результат",
   game_loading: "Раскладываем вещи…",
+  game_photo_by: "Фото:",
 
   result_title: "Твой результат",
   result_text: "вещей угадано",

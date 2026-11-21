@@ -28,8 +28,18 @@ export type Item = {
 };
 
 
+// An item as the game uses it: a sample item, or an approved player upload
+// (served by /api/pool). Upload brands come from the brands table, so any name.
+export type GameItem = Omit<Item, "brand"> & {
+  brand: string;
+
+  // Uploader's username, shown as "Photo by @username". Sample items have none.
+  credit?: string;
+};
+
+
 export type Round = {
-  item: Item;
+  item: GameItem;
 
   // 4 brand names in random order, one of them is item.brand.
   options: string[];

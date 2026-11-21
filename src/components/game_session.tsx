@@ -4,6 +4,9 @@
 // Each round shows a photo and 4 brands. After answering, the right brand
 // is revealed with a short description of the piece.
 // Keyboard: 1-4 to answer, Enter for the next round.
+//
+// Approved player uploads for the mode are fetched first (/api/pool) and
+// mixed into the rounds; their uploader is credited after answering.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +17,7 @@ import { useAuth } from "@/lib/auth/auth_provider";
 import type { Profile } from "@/lib/auth/types";
 import { create_client } from "@/lib/supabase/client";
 import { make_game } from "@/lib/game/make_game";
-import type { Mode, Round } from "@/lib/game/types";
+import type { GameItem, Mode, Round } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -39,19 +42,31 @@ export function GameSession({ mode }: GameSessionProps) {
   const [index, set_index] = useState(0);
   const [answers, set_answers] = useState<string[]>([]);
 
+  // Player uploads for this mode, loaded once and reused for "Play again".
+  const uploads = useRef<GameItem[]>([]);
+
 
   const start_game = useCallback(() => {
-    set_rounds(make_game(mode));
+    set_rounds(make_game(mode, uploads.current));
     set_index(0);
     set_answers([]);
   }, [mode]);
 
 
   useEffect(() => {
-    const frame = requestAnimationFrame(start_game);
+    let cancelled = false;
 
-    return () => cancelAnimationFrame(frame);
-  }, [start_game]);
+    load_uploads(mode).then((items) => {
+      if (!cancelled) {
+        uploads.current = items;
+        start_game();
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, start_game]);
 
 
   const finished = rounds !== null && index >= rounds.length;
@@ -166,8 +181,15 @@ export function GameSession({ mode }: GameSessionProps) {
             fill
             preload
             sizes="(min-width: 768px) 352px, 90vw"
-            className="object-cover animate-[photo-in_500ms_ease-out_both]"
+            className="object-contain animate-[photo-in_500ms_ease-out_both]"
           />
+
+          {/* Credit for player photos, shown once the answer is out. */}
+          {answered && round!.item.credit && (
+            <p className="absolute top-full -right-2 mt-4 text-sm font-light text-blood">
+              {t.game_photo_by} @{round!.item.credit}
+            </p>
+          )}
         </div>
 
 
@@ -215,6 +237,24 @@ export function GameSession({ mode }: GameSessionProps) {
       </div>
     </main>
   );
+}
+
+
+// Approved uploads for a mode. Any problem just means a game of sample photos.
+async function load_uploads(mode: Mode): Promise<GameItem[]> {
+  try {
+    const response = await fetch(`/api/pool?mode=${mode}`, { signal: AbortSignal.timeout(5000) });
+
+    if (!response.ok) {
+      return [];
+    }
+
+    const { items } = (await response.json()) as { items?: GameItem[] };
+
+    return items ?? [];
+  } catch {
+    return [];
+  }
 }
 
 
