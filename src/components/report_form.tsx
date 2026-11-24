@@ -156,17 +156,29 @@ export function ReportForm({ t, submission_id }: { t: Dictionary; submission_id:
         <label className="flex flex-col gap-2">
           <span className={LABEL}>{t.report_suggest}</span>
 
-          <select
-            value={brand_id}
-            onChange={(event) => set_brand_id(event.target.value)}
-            className={`${FIELD} cursor-pointer`}
-          >
-            <option value="">–</option>
+          <span className="relative">
+            <select
+              value={brand_id}
+              onChange={(event) => set_brand_id(event.target.value)}
+              className={`${FIELD} w-full cursor-pointer appearance-none pr-10`}
+            >
+              <option value="">–</option>
 
-            {brands.map((brand) => (
-              <option key={brand.id} value={brand.id}>{brand.name}</option>
-            ))}
-          </select>
+              {brands.map((brand) => (
+                <option key={brand.id} value={brand.id}>{brand.name}</option>
+              ))}
+            </select>
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
+            >
+              <path d="M3 6l5 5 5-5" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </span>
         </label>
       )}
 
