@@ -1,11 +1,16 @@
 "use client";
 
 // Login with Google or an email magic link (no passwords).
-// Both come back through /auth/callback, which finishes the login.
+//
+// Google: Google's own button on this page (google_button.tsx), so Google's
+// pop-up names this site, not <project>.supabase.co. Without the client ID
+// it falls back to the redirect through Supabase.
+// Email links (and the Google fallback) come back through /auth/callback.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { GOOGLE_BUTTON_ENABLED, GoogleButton } from "@/components/google_button";
 import { SecondaryButton } from "@/components/secondary_button";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { useLanguage } from "@/lib/i18n/language_provider";
@@ -55,6 +60,7 @@ export function LoginForm() {
   }, [user]);
 
 
+  // Fallback when the Google button isn't set up.
   async function login_with_google() {
     const { error } = await create_client().auth.signInWithOAuth({
       provider: "google",
@@ -100,9 +106,13 @@ export function LoginForm() {
 
         {configured && status !== "sent" && (
           <div className="mt-8 flex flex-col gap-4">
-            <SecondaryButton className="w-full" onClick={login_with_google}>
-              {t.login_google}
-            </SecondaryButton>
+            {GOOGLE_BUTTON_ENABLED ? (
+              <GoogleButton on_error={() => set_status("error")} />
+            ) : (
+              <SecondaryButton className="w-full" onClick={login_with_google}>
+                {t.login_google}
+              </SecondaryButton>
+            )}
 
             <p className="flex items-center gap-4 text-sm uppercase tracking-[0.3em] font-light">
               <span className="h-px flex-1 bg-blood/40" />

@@ -85,6 +85,14 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - /admin has a "Reports" tab (src/components/admin_reports.tsx) with open reports grouped by photo, most reported first. Actions: save brand and close (prefilled with the suggestion), remove from game, dismiss. Closed reports become resolved or dismissed.
      - Game keyboard shortcuts ignore typing in form fields, so the report note doesn't trigger 1-4 or Enter.
    - Next: text detection on uploads, real contact email, privacy policy update for uploads, Turnstile keys.
+
+## Login with Google (2026-11-24)
+- The login page uses Google's own "Sign in with Google" button (src/components/google_button.tsx, Google Identity Services) plus supabase.auth.signInWithIdToken with a nonce. Login happens on our site, so Google's pop-up names our domain instead of <project>.supabase.co.
+- Needs NEXT_PUBLIC_GOOGLE_CLIENT_ID (the same Web client ID as in Supabase -> Auth -> Google). Without it, the old signInWithOAuth redirect is used.
+- The site's origins must be listed under Authorized JavaScript origins in Google Cloud (live URL, http://localhost:3000, http://localhost).
+- The button is drawn by Google, so it doesn't follow the gothic button style (Google's branding rules).
+- Its language follows the site language when the page loads.
+- To show "uknowball" + logo instead of the domain: Google Cloud -> Branding + brand verification (easier with an own domain).
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

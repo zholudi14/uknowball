@@ -13,6 +13,10 @@ const STORAGE_KEY = "uknowball_language";
 
 type LanguageContextValue = {
   language: Language;
+
+  // True once the saved language has been read (first frame in the browser).
+  ready: boolean;
+
   set_language: (language: Language) => void;
   t: Dictionary;
 };
@@ -28,6 +32,7 @@ function is_language(value: string | null): value is Language {
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, set_language_state] = useState<Language>("en");
+  const [ready, set_ready] = useState(false);
 
 
   // Load the saved language once, in the browser.
@@ -42,6 +47,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Storage blocked (private mode etc.): stay on English.
       }
+
+      set_ready(true);
     });
 
     return () => cancelAnimationFrame(frame);
@@ -66,7 +73,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 
   return (
-    <LanguageContext.Provider value={{ language, set_language, t: DICTIONARY[language] }}>
+    <LanguageContext.Provider value={{ language, ready, set_language, t: DICTIONARY[language] }}>
       {children}
     </LanguageContext.Provider>
   );
