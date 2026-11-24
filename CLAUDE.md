@@ -79,7 +79,12 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - wrong_options() in make_game.ts picks, best first: brands in the mode that make that category, then brands from other modes that make it, then any brand in the mode. Every sample photo fills all 3 options from its own mode.
      - Uploads: the uploader picks "What is it?" and the admin can change it. submissions.category was added in supabase/migrations/20261124000000_categories.sql, which also gives review_submission() a p_category parameter. Uploads from before have none, and any brand is allowed for them.
      - When adding a brand to brands.ts, also add it to BRAND_CATEGORIES (TypeScript enforces this).
-   - Next: report button in the game + reports tab on /admin, text detection.
+   - Done 2026-11-24: reports.
+     - After answering, player photos show "Report this photo" (src/components/report_form.tsx). Reasons: wrong brand (with an optional suggested brand), brand visible, stolen photo, inappropriate, other, plus an optional note.
+     - Players must be logged in. Reports are inserted straight into public.reports; RLS allows reporting only as yourself, once per photo and reason.
+     - /admin has a "Reports" tab (src/components/admin_reports.tsx) with open reports grouped by photo, most reported first. Actions: save brand and close (prefilled with the suggestion), remove from game, dismiss. Closed reports become resolved or dismissed.
+     - Game keyboard shortcuts ignore typing in form fields, so the report note doesn't trigger 1-4 or Enter.
+   - Next: text detection on uploads, real contact email, privacy policy update for uploads, Turnstile keys.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.
    - Store only the stickered version, never the original (the answer can't leak).

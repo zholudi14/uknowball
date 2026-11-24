@@ -64,6 +64,7 @@ export async function GET(request: Request) {
       group: `upload_${row.id}`,
       modes: [mode],
       credit: row.uploader?.username,
+      submission_id: row.id,
     }));
 
 

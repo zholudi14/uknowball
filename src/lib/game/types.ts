@@ -41,8 +41,10 @@ export type GameItem = Omit<Item, "brand" | "category"> & {
   // Uploads approved before categories existed have none.
   category: Category | null;
 
-  // Uploader's username, shown as "Photo by @username". Sample items have none.
+  // Player uploads only: uploader's username ("Photo by @username") and the
+  // submission id, so the photo can be reported. Sample items have neither.
   credit?: string;
+  submission_id?: string;
 };
 
 

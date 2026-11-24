@@ -12,6 +12,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
+import { ReportsList } from "@/components/admin_reports";
 import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
@@ -22,7 +23,7 @@ import { photo_url } from "@/lib/uploads/photo_url";
 import type { SubmissionStatus } from "@/lib/uploads/types";
 
 
-type BrandOption = { id: number; name: string };
+export type BrandOption = { id: number; name: string };
 
 
 export type AdminSubmission = {
@@ -45,6 +46,9 @@ export type AdminSubmission = {
 
 
 const TABS: SubmissionStatus[] = ["pending", "approved", "rejected", "removed"];
+
+// The four submission tabs, plus open reports from players.
+type Tab = SubmissionStatus | "reports";
 
 const PAGE_SIZE = 30;
 
@@ -97,25 +101,35 @@ export function AdminView() {
 function ReviewQueue() {
   const { t } = useLanguage();
 
-  const [tab, set_tab] = useState<SubmissionStatus>("pending");
+  const [tab, set_tab] = useState<Tab>("pending");
   const [rows, set_rows] = useState<AdminSubmission[] | null>(null);
-  const [counts, set_counts] = useState<Partial<Record<SubmissionStatus, number>>>({});
+  const [counts, set_counts] = useState<Partial<Record<Tab, number>>>({});
   const [brands, set_brands] = useState<BrandOption[]>([]);
 
 
   const load_counts = useCallback(async () => {
     const supabase = create_client();
 
-    const results = await Promise.all(
-      TABS.map((status) =>
-        supabase
-          .from("submissions")
-          .select("id", { count: "exact", head: true })
-          .eq("status", status),
+    const [results, reports] = await Promise.all([
+      Promise.all(
+        TABS.map((status) =>
+          supabase
+            .from("submissions")
+            .select("id", { count: "exact", head: true })
+            .eq("status", status),
+        ),
       ),
-    );
 
-    set_counts(Object.fromEntries(TABS.map((status, i) => [status, results[i].count ?? 0])));
+      supabase
+        .from("reports")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "open"),
+    ]);
+
+    set_counts({
+      ...Object.fromEntries(TABS.map((status, i) => [status, results[i].count ?? 0])),
+      reports: reports.count ?? 0,
+    });
   }, []);
 
 
@@ -148,8 +162,10 @@ function ReviewQueue() {
 
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- loading data when the tab changes
-    load_rows(tab);
+    if (tab !== "reports") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- loading data when the tab changes
+      load_rows(tab);
+    }
   }, [tab, load_rows]);
 
 
@@ -169,11 +185,12 @@ function ReviewQueue() {
   }
 
 
-  const tab_label: Record<SubmissionStatus, string> = {
+  const tab_label: Record<Tab, string> = {
     pending: t.admin_tab_pending,
     approved: t.admin_tab_approved,
     rejected: t.admin_tab_rejected,
     removed: t.admin_tab_removed,
+    reports: t.admin_tab_reports,
   };
 
 
@@ -184,7 +201,7 @@ function ReviewQueue() {
 
 
         <div role="tablist" className="flex flex-wrap gap-2">
-          {TABS.map((status) => (
+          {[...TABS, "reports" as const].map((status) => (
             <button
               key={status}
               type="button"
@@ -207,13 +224,19 @@ function ReviewQueue() {
         </div>
 
 
-        {rows === null && <p className="font-light">{t.loading}</p>}
+        {tab === "reports" && <ReportsList brands={brands} on_change={load_counts} />}
 
-        {rows?.length === 0 && <p className="font-light">{t.admin_empty}</p>}
+        {tab !== "reports" && (
+          <>
+            {rows === null && <p className="font-light">{t.loading}</p>}
 
-        {rows?.map((row) => (
-          <ReviewCard key={row.id} row={row} brands={brands} on_reviewed={on_reviewed} />
-        ))}
+            {rows?.length === 0 && <p className="font-light">{t.admin_empty}</p>}
+
+            {rows?.map((row) => (
+              <ReviewCard key={row.id} row={row} brands={brands} on_reviewed={on_reviewed} />
+            ))}
+          </>
+        )}
       </div>
     </main>
   );

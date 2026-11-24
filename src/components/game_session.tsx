@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { ReportForm } from "@/components/report_form";
 import { SecondaryButton } from "@/components/secondary_button";
 import { useAuth } from "@/lib/auth/auth_provider";
 import type { Profile } from "@/lib/auth/types";
@@ -101,6 +102,18 @@ export function GameSession({ mode }: GameSessionProps) {
   useEffect(() => {
     function on_key(event: KeyboardEvent) {
       if (!round) {
+        return;
+      }
+
+      // Typing in a form field (e.g. the report note) isn't a game shortcut,
+      // and a focused button already handles its own Enter.
+      const target = event.target as HTMLElement | null;
+
+      if (target?.closest("input, textarea, select")) {
+        return;
+      }
+
+      if (event.key === "Enter" && target?.closest("button, a")) {
         return;
       }
 
@@ -230,6 +243,11 @@ export function GameSession({ mode }: GameSessionProps) {
                 <SecondaryButton onClick={next} autoFocus>
                   {index + 1 < rounds.length ? t.game_next : t.game_finish}
                 </SecondaryButton>
+
+                {/* Player photos can be reported (wrong brand, tag visible, ...). */}
+                {round!.item.submission_id && (
+                  <ReportForm key={round!.item.id} t={t} submission_id={round!.item.submission_id} />
+                )}
               </div>
             )}
           </div>
