@@ -34,6 +34,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
   - No public read of submissions (approved rows contain the answer); the server serves the game pool.
 - Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side.
 - Built (supabase/migrations/20261121200000_mode_rework_brands.sql): syncs brands with src/data/brands.ts (89 brands). A brand's modes = the modes of its photos; brands without photos keep their brands.ts section; streetwear is in no mode.
+- Built (supabase/migrations/20261124000000_categories.sql): submissions.category (kind of piece) + review_submission(..., p_category).
 - Planned:
 - rounds: which submission is shown on which date
 - answers: user, round, chosen brand, correct?
@@ -72,6 +73,12 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Upload brands also become answer options for that mode. "Photo by @username" shows under the photo after answering.
      - Photos are shown with object-contain (uploads can be any shape). next.config allows next/image to load from Supabase Storage.
      - Known limit: answers reach the browser (same as the sample items). The daily challenge / fair leaderboards will need answers checked on the server.
+   - Done 2026-11-24: answer options match the kind of piece.
+     - Every photo has a category (src/lib/game/categories.ts): tops, bottoms, outerwear, dress (incl. full looks), tailoring, footwear, bags, accessories.
+     - BRAND_CATEGORIES in src/data/brands.ts lists what each brand is known for (not every licensed product): Lacoste = tops, Timberland = footwear, Levi's = tops/bottoms/outerwear...
+     - wrong_options() in make_game.ts picks, best first: brands in the mode that make that category, then brands from other modes that make it, then any brand in the mode. Every sample photo fills all 3 options from its own mode.
+     - Uploads: the uploader picks "What is it?" and the admin can change it. submissions.category was added in supabase/migrations/20261124000000_categories.sql, which also gives review_submission() a p_category parameter. Uploads from before have none, and any brand is allowed for them.
+     - When adding a brand to brands.ts, also add it to BRAND_CATEGORIES (TypeScript enforces this).
    - Next: report button in the game + reports tab on /admin, text detection.
    - Tag-cover stickers: before submitting, the player can drag, resize and rotate uknowball logo stickers (and a blur brush) over tags/logos (e.g. react-konva).
    - The browser sends the photo + sticker positions; the server bakes them in with Sharp, so the editor can't be bypassed.

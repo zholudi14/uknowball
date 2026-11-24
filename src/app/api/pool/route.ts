@@ -5,6 +5,7 @@
 // secret key and returns only what a round needs.
 // Cached for a minute at the edge: approving a photo shows up within ~1 minute.
 
+import { is_category } from "@/lib/game/categories";
 import { is_mode, type GameItem } from "@/lib/game/types";
 import { ADMIN_CONFIGURED, create_admin_client } from "@/lib/supabase/admin";
 
@@ -17,6 +18,7 @@ type PoolRow = {
   id: string;
   image_path: string;
   era: string | null;
+  category: string | null;
   brand: { name: string } | null;
   uploader: { username: string } | null;
 };
@@ -39,7 +41,7 @@ export async function GET(request: Request) {
 
   const { data, error } = await admin
     .from("submissions")
-    .select("id, image_path, era, brand:brands(name), uploader:profiles!user_id(username)")
+    .select("id, image_path, era, category, brand:brands(name), uploader:profiles!user_id(username)")
     .eq("status", "approved")
     .eq("mode", mode)
     .order("reviewed_at", { ascending: false })
@@ -58,6 +60,7 @@ export async function GET(request: Request) {
       image: admin.storage.from("photos").getPublicUrl(row.image_path).data.publicUrl,
       brand: row.brand!.name,
       piece: row.era ?? "",
+      category: row.category && is_category(row.category) ? row.category : null,
       group: `upload_${row.id}`,
       modes: [mode],
       credit: row.uploader?.username,

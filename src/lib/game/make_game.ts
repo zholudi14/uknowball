@@ -1,9 +1,14 @@
 // Builds one game: a set of rounds for a mode, each with 4 brand options.
 //
+// Wrong options make sense for the photo: they come from brands in the same
+// mode that make the same kind of piece (sneakers -> brands that make
+// footwear, jeans -> brands that make trousers). See wrong_options().
+//
 // The pool is the sample items plus approved player uploads for the mode
 // (fetched from /api/pool). Up to PLAYER_ROUNDS rounds per game are player
 // photos, so new uploads get seen even while the sample set is much bigger.
 
+import { brand_makes } from "@/data/brands";
 import { SAMPLE_ITEMS } from "@/data/sample_items";
 
 import type { GameItem, Mode, Round } from "./types";
@@ -41,6 +46,46 @@ export function mode_brands(mode: Mode, uploads: GameItem[] = []): string[] {
 }
 
 
+// Brands with a photo in any mode.
+function all_brands(uploads: GameItem[]): string[] {
+  return [...new Set([...SAMPLE_ITEMS, ...uploads].map((item) => item.brand))];
+}
+
+
+// The 3 wrong options for a photo, best fit first:
+//   1. brands in this mode that make this kind of piece,
+//   2. if that's not enough: brands from other modes that make it,
+//   3. last resort: any brand in this mode.
+export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = []): string[] {
+  const others = (brands: string[]) => brands.filter((brand) => brand !== item.brand);
+  const makes_it = (brand: string) => brand_makes(brand, item.category);
+
+  const in_mode = others(mode_brands(mode, uploads));
+
+  const tiers = [
+    in_mode.filter(makes_it),
+    others(all_brands(uploads)).filter(makes_it),
+    in_mode,
+  ];
+
+  const picked: string[] = [];
+
+  for (const tier of tiers) {
+    for (const brand of shuffle(tier)) {
+      if (picked.length === OPTIONS_PER_ROUND - 1) {
+        return picked;
+      }
+
+      if (!picked.includes(brand)) {
+        picked.push(brand);
+      }
+    }
+  }
+
+  return picked;
+}
+
+
 function pick_items(mode: Mode, uploads: GameItem[], count: number): GameItem[] {
   const used_groups = new Set<string>();
   const picked: GameItem[] = [];
@@ -75,15 +120,8 @@ function pick_items(mode: Mode, uploads: GameItem[], count: number): GameItem[] 
 
 
 export function make_game(mode: Mode, uploads: GameItem[] = []): Round[] {
-  const brands = mode_brands(mode, uploads);
-
-  return pick_items(mode, uploads, ROUNDS_PER_GAME).map((item) => {
-    const wrong = shuffle(brands.filter((brand) => brand !== item.brand))
-      .slice(0, OPTIONS_PER_ROUND - 1);
-
-    return {
-      item,
-      options: shuffle([item.brand, ...wrong]),
-    };
-  });
+  return pick_items(mode, uploads, ROUNDS_PER_GAME).map((item) => ({
+    item,
+    options: shuffle([item.brand, ...wrong_options(item, mode, uploads)]),
+  }));
 }

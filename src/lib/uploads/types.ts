@@ -10,6 +10,7 @@ export type UploadErrorCode =
   | "invalid"       // not a readable JPEG / PNG / WebP / AVIF, or too big
   | "small"         // shorter side under MIN_SIDE
   | "brand"
+  | "category"
   | "mode"
   | "stickers"      // sticker list broken or covers too much
   | "permission"    // terms box not ticked

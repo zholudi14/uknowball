@@ -1,7 +1,7 @@
 "use client";
 
 // Upload page: a logged-in player sends a photo of a piece they own
-// (brand, mode, optional era, terms checkbox), then sees their uploads and
+// (brand, kind of piece, mode, optional era, terms checkbox), then sees their uploads and
 // where each one is in review.
 //
 // The photo is shrunk in the browser first (shrink_photo.ts), the player
@@ -20,6 +20,7 @@ import { Turnstile, TURNSTILE_ENABLED } from "@/components/turnstile";
 import { TERMS_VERSION } from "@/data/legal";
 import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
+import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
 import { MODES, type Mode } from "@/lib/game/types";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/lib/i18n/language_provider";
@@ -103,6 +104,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
   const [photo, set_photo] = useState<Photo | null>(null);
   const [stickers, set_stickers] = useState<Sticker[]>([]);
   const [brand_id, set_brand_id] = useState("");
+  const [category, set_category] = useState<Category | "">("");
   const [mode, set_mode] = useState<Mode | "">("");
   const [era, set_era] = useState("");
   const [permission, set_permission] = useState(false);
@@ -171,6 +173,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
     const problem: UploadErrorCode | null =
       !photo ? "photo"
       : !brand_id ? "brand"
+      : !category ? "category"
       : !mode ? "mode"
       : !permission ? "permission"
       : TURNSTILE_ENABLED && !token ? "turnstile"
@@ -188,6 +191,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
 
     body.append("photo", new File([photo!.blob], "photo.jpg", { type: "image/jpeg" }));
     body.append("brand_id", brand_id);
+    body.append("category", category);
     body.append("mode", mode);
     body.append("era", era);
     body.append("permission", "yes");
@@ -205,6 +209,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
         set_photo(null);
         set_stickers([]);
         set_brand_id("");
+        set_category("");
         set_mode("");
         set_era("");
         set_permission(false);
@@ -300,6 +305,37 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
           </select>
 
           {/* Thin arrow (the native one is hidden by appearance-none). */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2"
+          >
+            <path d="M3 6l5 5 5-5" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+      </div>
+
+
+      {/* Kind of piece: picks believable answer options in the game. */}
+      <div className="flex flex-col gap-3">
+        <label htmlFor="upload_category" className={LABEL}>{t.upload_category}</label>
+
+        <div className="relative">
+          <select
+            id="upload_category"
+            value={category}
+            onChange={(event) => set_category(event.target.value as Category | "")}
+            className={`${FIELD} cursor-pointer appearance-none pr-12`}
+          >
+            <option value="">{t.upload_category_pick}</option>
+
+            {CATEGORIES.map((value) => (
+              <option key={value} value={value}>{category_name(t, value)}</option>
+            ))}
+          </select>
+
           <svg
             aria-hidden="true"
             viewBox="0 0 16 16"
@@ -417,6 +453,7 @@ function form_message(t: Dictionary, state: FormState): string {
     invalid: t.upload_error_invalid,
     small: t.upload_error_small,
     brand: t.upload_error_brand,
+    category: t.upload_error_category,
     mode: t.upload_error_mode,
     stickers: t.upload_error_stickers,
     permission: t.upload_error_permission,

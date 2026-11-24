@@ -2,6 +2,8 @@
 
 import type { Brand } from "@/data/brands";
 
+import type { Category } from "./categories";
+
 
 export const MODES = ["avant-garde", "luxury", "everyday"] as const;
 
@@ -20,6 +22,9 @@ export type Item = {
   // Short description, shown after answering, e.g. "jumper dress, 1983-84".
   piece: string;
 
+  // What kind of piece it is. Answer options only come from brands that make it.
+  category: Category;
+
   // Several photos of the same garment share a group,
   // so one game never shows the same piece twice.
   group: string;
@@ -30,8 +35,11 @@ export type Item = {
 
 // An item as the game uses it: a sample item, or an approved player upload
 // (served by /api/pool). Upload brands come from the brands table, so any name.
-export type GameItem = Omit<Item, "brand"> & {
+export type GameItem = Omit<Item, "brand" | "category"> & {
   brand: string;
+
+  // Uploads approved before categories existed have none.
+  category: Category | null;
 
   // Uploader's username, shown as "Photo by @username". Sample items have none.
   credit?: string;

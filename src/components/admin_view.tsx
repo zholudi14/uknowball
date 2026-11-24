@@ -1,7 +1,7 @@
 "use client";
 
-// Admin review page: approve or reject uploaded photos, fix their brand or
-// mode, and take approved photos back out of the game.
+// Admin review page: approve or reject uploaded photos, fix their brand,
+// kind of piece or mode, and take approved photos back out of the game.
 //
 // Runs with the admin's own login. The database does the real checks:
 // only admins can read other players' submissions (row level security),
@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
+import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
 import { MODES, type Mode } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
@@ -31,6 +32,7 @@ export type AdminSubmission = {
   height: number | null;
   status: SubmissionStatus;
   mode: Mode | null;
+  category: Category | null;
   era: string | null;
   text_detected: boolean | null;
   terms_version: string;
@@ -49,7 +51,7 @@ const PAGE_SIZE = 30;
 
 // Two links to profiles (uploader, reviewer), so the uploader one is named.
 const COLUMNS = `
-  id, image_path, width, height, status, mode, era, text_detected,
+  id, image_path, width, height, status, mode, category, era, text_detected,
   terms_version, review_note, reviewed_at, created_at,
   brand:brands(id, name),
   uploader:profiles!user_id(username)
@@ -222,7 +224,7 @@ function ReviewQueue() {
 // One submission
 // ---------------------------------------------------------------------------
 
-type CardState = "idle" | "busy" | "saved" | "mode" | "error";
+type CardState = "idle" | "busy" | "saved" | "mode" | "category" | "error";
 
 
 function ReviewCard({ row, brands, on_reviewed }: {
@@ -234,14 +236,21 @@ function ReviewCard({ row, brands, on_reviewed }: {
 
   const [brand_id, set_brand_id] = useState(row.brand ? String(row.brand.id) : "");
   const [mode, set_mode] = useState<Mode | "">(row.mode ?? "");
+  const [category, set_category] = useState<Category | "">(row.category ?? "");
   const [note, set_note] = useState(row.review_note ?? "");
   const [state, set_state] = useState<CardState>("idle");
 
 
   async function review(status: SubmissionStatus) {
-    // A photo in the game needs a mode (the database checks this too).
+    // A photo in the game needs a mode (the database checks this too)
+    // and a kind of piece (picks its answer options).
     if (status === "approved" && !mode) {
       set_state("mode");
+      return;
+    }
+
+    if (status === "approved" && !category) {
+      set_state("category");
       return;
     }
 
@@ -253,6 +262,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
       p_mode: mode || null,
       p_brand_id: brand_id ? Number(brand_id) : null,
       p_note: note.trim() || null,
+      p_category: category || null,
     });
 
     if (error || !data) {
@@ -292,6 +302,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
     busy: "",
     saved: t.admin_saved,
     mode: t.admin_mode_needed,
+    category: t.admin_category_needed,
     error: t.admin_error,
   }[state];
 
@@ -348,6 +359,35 @@ function ReviewCard({ row, brands, on_reviewed }: {
             >
               {brands.map((brand) => (
                 <option key={brand.id} value={brand.id}>{brand.name}</option>
+              ))}
+            </select>
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
+            >
+              <path d="M3 6l5 5 5-5" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </span>
+        </label>
+
+
+        <label className="flex flex-col gap-2">
+          <span className="text-sm uppercase tracking-[0.2em] font-light">{t.upload_category}</span>
+
+          <span className="relative">
+            <select
+              value={category}
+              onChange={(event) => set_category(event.target.value as Category | "")}
+              className="w-full cursor-pointer appearance-none border border-blood bg-bone py-2 pr-10 pl-3 font-light outline-none focus:outline-2 focus:outline-blood"
+            >
+              <option value="">{t.upload_category_pick}</option>
+
+              {CATEGORIES.map((value) => (
+                <option key={value} value={value}>{category_name(t, value)}</option>
               ))}
             </select>
 

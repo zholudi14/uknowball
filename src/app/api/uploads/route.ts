@@ -1,6 +1,6 @@
 // POST /api/uploads: a logged-in player sends one photo for review.
 //
-// Form fields: photo (file), brand_id, mode, era (optional), permission ("yes"),
+// Form fields: photo (file), brand_id, category, mode, era (optional), permission ("yes"),
 // terms_version, turnstile (anti-spam token), stickers (JSON, see stickers.ts).
 //
 // The server bakes the stickers in and re-encodes the photo with Sharp
@@ -11,6 +11,7 @@
 import { randomUUID } from "node:crypto";
 
 import { TERMS_VERSION } from "@/data/legal";
+import { is_category } from "@/lib/game/categories";
 import { is_mode } from "@/lib/game/types";
 import { ADMIN_CONFIGURED, create_admin_client } from "@/lib/supabase/admin";
 import { create_client } from "@/lib/supabase/server";
@@ -71,6 +72,12 @@ export async function POST(request: Request) {
 
   if (!Number.isInteger(brand_id) || brand_id <= 0) {
     return fail("brand", 400);
+  }
+
+  const category = read_text(form, "category") ?? "";
+
+  if (!is_category(category)) {
+    return fail("category", 400);
   }
 
   const mode = read_text(form, "mode") ?? "";
@@ -161,6 +168,7 @@ export async function POST(request: Request) {
     .insert({
       user_id: user.id,
       brand_id,
+      category,
       era,
       mode,
       image_path,
