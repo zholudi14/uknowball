@@ -1,6 +1,6 @@
 "use client";
 
-// Home page widget (first screen, next to the hero card): a frame that shows
+// Home page widget (second screen, under the game modes): a frame that shows
 // one game mode's leaderboard at a time and slides to the next mode every 5 seconds.
 //
 // - Frame looks like the header: see-through silver with blur, blood border.

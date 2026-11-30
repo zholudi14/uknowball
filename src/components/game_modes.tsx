@@ -1,11 +1,13 @@
 "use client";
 
-// The three game modes. Fades in as the hero fades out.
+// Second screen of the home page: the three game modes and, under them,
+// the rotating leaderboard widget. Fades in as the hero fades out.
 // Choosing a mode opens its game page without reloading the site.
 
 import { useRouter } from "next/navigation";
 
 import { GameModeCard } from "@/components/game_mode_card";
+import { LeaderboardCarousel } from "@/components/leaderboard_carousel";
 import { useLanguage } from "@/lib/i18n/language_provider";
 
 
@@ -47,6 +49,9 @@ export function GameModes() {
           />
         ))}
       </div>
+
+
+      <LeaderboardCarousel />
     </section>
   );
 }
