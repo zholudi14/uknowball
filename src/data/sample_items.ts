@@ -701,18 +701,6 @@ export const SAMPLE_ITEMS: Item[] = [
   },
 
 
-  // Vans
-  {
-    id: "vans_01",
-    image: "/images/test/vans_01.webp",
-    brand: "Vans",
-    piece: "flame-print skate shoes",
-    category: "footwear",
-    group: "vans_01",
-    modes: ["everyday"],
-  },
-
-
   // L.L.Bean
   {
     id: "ll_bean_01",
@@ -805,42 +793,6 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "two-strap sandals",
     category: "footwear",
     group: "birkenstock_01",
-    modes: ["everyday"],
-  },
-
-
-  // Timberland
-  {
-    id: "timberland_01",
-    image: "/images/test/timberland_01.webp",
-    brand: "Timberland",
-    piece: "wheat nubuck work boots",
-    category: "footwear",
-    group: "timberland_01",
-    modes: ["everyday"],
-  },
-
-
-  // New Balance
-  {
-    id: "new_balance_01",
-    image: "/images/test/new_balance_01.webp",
-    brand: "New Balance",
-    piece: "grey suede running sneakers",
-    category: "footwear",
-    group: "new_balance_01",
-    modes: ["everyday"],
-  },
-
-
-  // Adidas
-  {
-    id: "adidas_01",
-    image: "/images/test/adidas_01.webp",
-    brand: "Adidas",
-    piece: "black indoor football sneakers",
-    category: "footwear",
-    group: "adidas_01",
     modes: ["everyday"],
   },
 

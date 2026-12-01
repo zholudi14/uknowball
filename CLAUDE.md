@@ -5,6 +5,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 ## Image sourcing (decided)
 - NO runway, lookbook, editorial or other copyrighted photos.
 - NO scraping Vinted, Depop, Google Images, etc. Listing photos belong to the sellers, and scraping breaks those platforms' terms.
+- NO pieces where the design itself is the logo, i.e. the logo can't be blurred without blurring most of the piece (Vans side stripe, Adidas three stripes, New Balance "N", Timberland boot with tree logo). Also no photos where any logo or brand text is still readable after blurring.
 - Chosen approach: **player submissions**. Players upload photos of pieces they own, state the brand, and tick a checkbox giving uknowball permission to use the photo. This also builds the community.
 - Possible later extras: eBay Browse API listings (official API, affiliate links via eBay Partner Network) and photos from resellers who give permission.
 
@@ -108,7 +109,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
    - Answer options are no longer a hand-written list: a mode's options are the brands with at least one photo in that mode (mode_brands() in src/lib/game/make_game.ts), so every option can also be the answer.
    - Mode thumbnails: avant-garde unchanged, luxury = Chanel suit, everyday = worn Levi's 501s.
 2. **More brands and photos per mode.** First pass done 2026-11-21 (60 CC-licensed Wikimedia Commons photos, logos and labels blurred).
-   - Now: avant-garde 64 photos / 27 brands, luxury 36 / 24, everyday 24 / 22.
+   - Now: avant-garde 64 photos / 27 brands, luxury 36 / 24, everyday 20 / 18 (Vans, Adidas, New Balance and Timberland removed 2026-12-01: logo is the design).
    - Most new brands have one photo each. Next: more photos per brand.
    - No open-licensed photos found yet for: Ann Demeulemeester, Helmut Lang, Number (N)ine, CCP, BBS, Miu Miu, Dior Homme, Fred Perry, Champion, and the streetwear brands.
    - Main source: player uploads (step 3). Until then: more CC-licensed photos and the admin's own pieces.

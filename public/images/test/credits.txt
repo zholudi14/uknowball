@@ -503,13 +503,6 @@ red_wing_01.webp
   Source:   https://commons.wikimedia.org/wiki/File:Red_Wing_Iron_Rangers.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
-vans_01.webp
-  Title:    Vans Shoe
-  Author:   William Mucci
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
-  Source:   https://commons.wikimedia.org/wiki/File:Vans_Shoe.jpg
-  Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
-
 ll_bean_01.webp
   Title:    BeanBoots
   Author:   Tom Fish · geo.fish · Fish Eye
@@ -564,27 +557,6 @@ birkenstock_01.webp
   Author:   Elmschrat
   License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
   Source:   https://commons.wikimedia.org/wiki/File:Birkenstock_Arizona.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-timberland_01.webp
-  Title:    Timberland 6 inch boots
-  Author:   Dough4872
-  License:  Public domain
-  Source:   https://commons.wikimedia.org/wiki/File:Timberland_6_inch_boots.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
-
-new_balance_01.webp
-  Title:    New Balance 574
-  Author:   LeDroider
-  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
-  Source:   https://commons.wikimedia.org/wiki/File:New_Balance_574.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
-
-adidas_01.webp
-  Title:    Adidas Sambas
-  Author:   Notjake13
-  License:  Public domain
-  Source:   https://commons.wikimedia.org/wiki/File:Adidas_Sambas.JPG
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
 patagonia_01.webp
