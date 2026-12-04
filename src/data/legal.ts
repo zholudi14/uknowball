@@ -1,8 +1,8 @@
 // Shared values for the privacy policy, upload terms and takedown contact.
 
 
-// TODO before launch: replace with a real address you check.
-export const CONTACT_EMAIL = "privacy@uknowball.example";
+// Contact for privacy requests, takedowns and stolen photos.
+export const CONTACT_EMAIL = "uknowball.contact@gmail.com";
 
 
 // Bump this when the upload terms change. Each submission stores the
