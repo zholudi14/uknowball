@@ -21,6 +21,7 @@ Live: https://uknowball-henna.vercel.app
   - `/admin` page with the review queue (approve, reject, fix the brand, mode and kind of piece).
   - Player reports (wrong brand, brand visible, stolen photo, ...).
   - Cloudflare Turnstile against bots.
+  - Google Cloud Vision checks every upload for readable text, brand logos and unsafe content, and warns the admin. It never blocks an upload.
 - **Two languages:** English and Russian.
 
 
@@ -33,6 +34,7 @@ Live: https://uknowball-henna.vercel.app
 | Database, auth, photo storage | Supabase (Postgres + RLS, Auth, Storage) |
 | Image processing | Sharp |
 | Anti-bot | Cloudflare Turnstile |
+| Automatic photo check | Google Cloud Vision (EU endpoint) |
 | Hosting | Vercel (deploys every push to `main`) |
 
 
@@ -69,17 +71,19 @@ Put them in `.env.local` for local work. **Add every one to Vercel too** (Projec
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google sign-in button | Google Cloud → APIs & Services → Credentials (the Web client ID also set in Supabase) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Anti-bot check on uploads | Cloudflare → Turnstile |
 | `TURNSTILE_SECRET_KEY` | Anti-bot check on uploads (server only) | Same widget |
+| `GOOGLE_VISION_API_KEY` | Automatic photo check (server only) | Google Cloud → APIs & Services → Credentials → API key, restricted to the Cloud Vision API |
 
 **What happens without a key:**
 - **No Google client ID:** login falls back to Supabase's redirect.
 - **No Turnstile keys:** the anti-bot check is skipped.
 - **No secret key:** `/api/uploads` answers "unavailable".
+- **No Vision key:** uploads still work, but show as "not checked" in `/admin`.
 
 For local work you can use Cloudflare's test keys, which always pass:
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA`
 - `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA`
 
-`.env.example` also lists `SIGHTENGINE_*` and `RESEND_API_KEY`. Nothing uses them yet.
+`.env.example` also lists `RESEND_API_KEY`. Nothing uses it yet.
 
 
 ## Supabase setup
@@ -95,6 +99,7 @@ For local work you can use Cloudflare's test keys, which always pass:
    | `20261121200000_mode_rework_brands.sql` | Syncs brands with `src/data/brands.ts` |
    | `20261124000000_categories.sql` | Kind of piece on submissions |
    | `20261204000000_collabs.sql` | Collab brands, Kiko Kostadinov, Asics |
+   | `20261205000000_moderation.sql` | Results of the automatic photo check |
 
 3. Set up login under **Authentication**:
    - **URL Configuration:** set the Site URL to the live URL, and add `http://localhost:3000/auth/callback` and `<live URL>/auth/callback` as redirect URLs.

@@ -36,6 +36,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 - Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side.
 - Built (supabase/migrations/20261121200000_mode_rework_brands.sql): syncs brands with src/data/brands.ts (89 brands). A brand's modes = the modes of its photos; brands without photos keep their brands.ts section; streetwear is in no mode.
 - Built (supabase/migrations/20261124000000_categories.sql): submissions.category (kind of piece) + review_submission(..., p_category).
+- Built (supabase/migrations/20261205000000_moderation.sql): submissions.moderation (jsonb: text, logos, unsafe) from the automatic check; text_detected = text or logo found.
 - Built (supabase/migrations/20261204000000_collabs.sql): submissions.collab_brand_ids (up to 2 extra brands for a collaboration, checked by a trigger), review_submission(..., p_collab_brand_ids), and the brands Kiko Kostadinov and Asics.
 - Planned:
 - rounds: which submission is shown on which date
@@ -93,7 +94,11 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
    - Done 2026-12-04: contact email is uknowball.contact@gmail.com (src/data/legal.ts). Turnstile keys are in .env.local and Vercel.
    - Done 2026-12-04: privacy policy covers uploads, reports, Turnstile, the Google sign-in script, legal bases, retention and US transfers (src/components/privacy_view.tsx). Update it whenever the site starts collecting something new (e.g. text detection, email).
      - It promises that deleting an account also deletes the uploaded photo files. Deleting a profile cascades to submissions and reports, but NOT to files: on an account deletion request, also delete the user's files in Supabase -> Storage -> photos (the image_path of each submission) before deleting the profile.
-   - Next: text detection on uploads.
+   - Done 2026-12-04: automatic photo check with Google Cloud Vision (src/lib/uploads/vision.ts), chosen over AWS Rekognition and Sightengine because it also finds logos without text, its free tier doesn't expire and the Google Cloud project already existed.
+     - Runs in /api/uploads at the same time as the storage upload: TEXT_DETECTION, LOGO_DETECTION, SAFE_SEARCH_DETECTION on the EU endpoint (eu-vision.googleapis.com). 3 units per photo, 1,000 free per check per month.
+     - It checks a copy with the logo patches drawn as plain colour blocks (process_photo returns `check`), because the patches say "uknowball". The copy is never stored.
+     - Never blocks an upload. Without GOOGLE_VISION_API_KEY, or on an error/timeout (8s), moderation stays null ("not checked").
+     - The admin card shows the text found, logos with scores, and adult/racy/violence warnings.
 
 ## Login with Google (2026-11-24)
 - The login page uses Google's own "Sign in with Google" button (src/components/google_button.tsx, Google Identity Services) plus supabase.auth.signInWithIdToken with a nonce. Login happens on our site, so Google's pop-up names our domain instead of <project>.supabase.co.

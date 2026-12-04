@@ -18,10 +18,12 @@ import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
 import { MODES, type Mode } from "@/lib/game/types";
+import type { Dictionary } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
 import { photo_url } from "@/lib/uploads/photo_url";
 import { collab_name, type SubmissionStatus } from "@/lib/uploads/types";
+import type { Moderation } from "@/lib/uploads/vision";
 
 
 export type { BrandOption };
@@ -37,6 +39,7 @@ export type AdminSubmission = {
   category: Category | null;
   era: string | null;
   text_detected: boolean | null;
+  moderation: Moderation | null;
   terms_version: string;
   review_note: string | null;
   reviewed_at: string | null;
@@ -57,7 +60,7 @@ const PAGE_SIZE = 30;
 
 // Two links to profiles (uploader, reviewer), so the uploader one is named.
 const COLUMNS = `
-  id, image_path, width, height, status, mode, category, era, text_detected,
+  id, image_path, width, height, status, mode, category, era, text_detected, moderation,
   terms_version, review_note, reviewed_at, created_at, collab_brand_ids,
   brand:brands(id, name),
   uploader:profiles!user_id(username)
@@ -378,9 +381,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
         </div>
 
 
-        {row.text_detected && (
-          <p className="border border-blood bg-blood px-4 py-3 font-light text-bone">{t.admin_text_found}</p>
-        )}
+        <CheckResult t={t} moderation={row.moderation} />
 
 
         <div className="flex flex-col gap-2">
@@ -506,3 +507,51 @@ function Centered({ children }: { children: React.ReactNode }) {
   );
 }
 
+
+// What the automatic check (Google Cloud Vision) found. Red boxes for
+// anything the admin should look at, a quiet line otherwise.
+function CheckResult({ t, moderation }: { t: Dictionary; moderation: Moderation | null }) {
+  if (!moderation) {
+    return <p className="text-sm font-light opacity-70">{t.admin_check_none}</p>;
+  }
+
+  const branding = moderation.text !== null || moderation.logos.length > 0;
+  const unsafe = moderation.unsafe.length > 0;
+
+  if (!branding && !unsafe) {
+    return <p className="text-sm font-light opacity-70">{t.admin_check_clean}</p>;
+  }
+
+
+  const unsafe_name: Record<string, string> = {
+    adult: t.admin_unsafe_adult,
+    racy: t.admin_unsafe_racy,
+    violence: t.admin_unsafe_violence,
+  };
+
+
+  return (
+    <div className="flex flex-col gap-2 border border-blood bg-blood px-4 py-3 font-light text-bone">
+      {branding && <p>{t.admin_text_found}</p>}
+
+      {moderation.text && (
+        <p className="text-sm">
+          {t.admin_check_text}: <span className="italic">&ldquo;{moderation.text}&rdquo;</span>
+        </p>
+      )}
+
+      {moderation.logos.length > 0 && (
+        <p className="text-sm">
+          {t.admin_check_logos}:{" "}
+          {moderation.logos.map((logo) => `${logo.name} (${Math.round(logo.score * 100)}%)`).join(", ")}
+        </p>
+      )}
+
+      {unsafe && (
+        <p>
+          {t.admin_check_unsafe} {moderation.unsafe.map((kind) => unsafe_name[kind] ?? kind).join(", ")}
+        </p>
+      )}
+    </div>
+  );
+}

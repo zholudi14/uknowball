@@ -48,6 +48,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
         text: [
           "The photo, after you cover tags and logos with stickers. Your browser removes location (GPS) and camera data before sending it, and our server removes anything left. We never store your original file.",
           "What you tell us about the piece: brand or brands, kind of piece, game mode and era, plus the date you agreed to the upload terms and which version.",
+          "An automatic check of the photo by Google Cloud Vision: readable text, brand logos, and whether it looks inappropriate. It only helps the admin decide and never rejects a photo by itself.",
           "The review result (waiting, approved, rejected or removed) and an optional note from the admin who checked it.",
           "Approved photos are public: everyone playing can see them, credited as \"Photo by @username\". Photo files get random names that say nothing about you.",
           "You must be at least 16 years old to upload.",
@@ -83,6 +84,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Supabase stores accounts, scores, uploads and photos in the EU.",
           "Vercel hosts the website and keeps short technical logs (such as IP addresses) to run it securely.",
           "Google handles the login if you choose \"Sign in with Google\". The login page loads Google's sign-in button, so Google can see that you opened that page.",
+          "Google Cloud Vision checks uploaded photos for text, logos and inappropriate content. The check runs in the EU, and the version it sees has your stickers as plain blocks.",
           "Cloudflare Turnstile checks that uploads come from a person, not a bot. It looks at technical signals from your browser and your IP address, only on the upload page, and not for ads.",
           "Some of these companies are based in the US. Transfers are covered by the EU-US Data Privacy Framework or the EU's standard contractual clauses.",
           "We don't sell your data and there are no ads or ad trackers.",
@@ -133,6 +135,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
         text: [
           "Само фото, после того как ты закрыл бирки и логотипы стикерами. Браузер удаляет геолокацию (GPS) и данные камеры до отправки, а сервер удаляет всё, что осталось. Оригинальный файл мы никогда не храним.",
           "Что ты указал о вещи: бренд или бренды, тип вещи, режим игры и эпоху, а также дату согласия с правилами загрузки и их версию.",
+          "Автоматическая проверка фото через Google Cloud Vision: читаемый текст, логотипы брендов и не выглядит ли фото неприемлемым. Она только помогает администратору и никогда сама не отклоняет фото.",
           "Результат проверки (ждёт, одобрено, отклонено или удалено) и необязательная заметка администратора, который проверял фото.",
           "Одобренные фото публичны: их видят все игроки, с подписью «Фото: @username». Файлы получают случайные имена, которые ничего о тебе не говорят.",
           "Загружать фото можно с 16 лет.",
@@ -168,6 +171,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Supabase хранит аккаунты, результаты, загрузки и фото в ЕС.",
           "Vercel размещает сайт и ведёт короткие технические логи (например, IP-адреса) для безопасной работы.",
           "Google обрабатывает вход, если ты выбираешь «Войти через Google». Страница входа загружает кнопку Google, поэтому Google видит, что ты открыл эту страницу.",
+          "Google Cloud Vision проверяет загруженные фото на текст, логотипы и неприемлемое содержание. Проверка проходит в ЕС, а стикеры в проверяемой версии — просто цветные блоки.",
           "Cloudflare Turnstile проверяет, что фото загружает человек, а не бот. Он смотрит на технические данные браузера и IP-адрес, только на странице загрузки и не для рекламы.",
           "Некоторые из этих компаний находятся в США. Передача данных защищена EU-US Data Privacy Framework или стандартными договорными условиями ЕС.",
           "Мы не продаём данные, рекламы и рекламных трекеров нет.",

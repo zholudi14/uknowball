@@ -6,6 +6,10 @@
 //    Only this covered version is stored, so the original never leaks.
 // 4. Saves it as WebP. Sharp drops all metadata (EXIF, GPS, camera)
 //    unless asked to keep it, so the stored file has none.
+// 5. Also makes a "check" copy for the automatic check (vision.ts): the same
+//    photo, but with the logo patches as plain colour blocks. The patches say
+//    "uknowball", which would otherwise be found as text on every photo.
+//    The check copy is never stored.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -24,6 +28,10 @@ const ALLOWED_FORMATS = ["jpeg", "png", "webp", "avif"];
 
 export type ProcessedPhoto = {
   data: Buffer;
+
+  // JPEG for the automatic check, patches drawn plain. Not stored.
+  check: Buffer;
+
   width: number;
   height: number;
 };
@@ -101,8 +109,12 @@ export async function process_photo(input: Buffer, stickers: Sticker[] = []): Pr
 
 
   // Logo patches: one SVG with the patch images placed, sized and rotated.
+  // The check copy gets the same boxes as plain colour blocks.
+  const patch_layer: OverlayOptions[] = [];
+  const plain_layer: OverlayOptions[] = [];
+
   if (patches.length > 0) {
-    layers.push({
+    patch_layer.push({
       input: svg(size, patches.map((sticker) => {
         const box = sticker_box(sticker, size);
         const href = `data:image/png;base64,${patch_image(sticker.kind as "bone" | "blood")}`;
@@ -110,16 +122,25 @@ export async function process_photo(input: Buffer, stickers: Sticker[] = []): Pr
         return `<image xlink:href="${href}" x="${-box.w / 2}" y="${-box.h / 2}" width="${box.w}" height="${box.h}" preserveAspectRatio="none" transform="${box.transform}"/>`;
       })),
     });
+
+    plain_layer.push({
+      input: svg(size, patches.map((sticker) => {
+        const box = sticker_box(sticker, size);
+        const fill = sticker.kind === "blood" ? "#380606" : "#f2e9e9";
+
+        return `<rect x="${-box.w / 2}" y="${-box.h / 2}" width="${box.w}" height="${box.h}" fill="${fill}" transform="${box.transform}"/>`;
+      })),
+    });
   }
 
 
-  const data = await sharp(base)
-    .composite(layers)
-    .webp({ quality: 82 })
-    .toBuffer();
+  const [data, check] = await Promise.all([
+    sharp(base).composite([...layers, ...patch_layer]).webp({ quality: 82 }).toBuffer(),
+    sharp(base).composite([...layers, ...plain_layer]).jpeg({ quality: 85 }).toBuffer(),
+  ]);
 
 
-  return { data, width: size.width, height: size.height };
+  return { data, check, width: size.width, height: size.height };
 }
 
 

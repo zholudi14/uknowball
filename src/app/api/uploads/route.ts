@@ -7,6 +7,8 @@
 // The server bakes the stickers in and re-encodes the photo with Sharp
 // (no EXIF/GPS), stores only that covered version in the
 // "photos" bucket under a random name and adds a "pending" submission.
+// Google Cloud Vision checks the photo for text, logos and unsafe content at
+// the same time (vision.ts); the result is a hint for the admin, never a block.
 // Errors come back as { error: code }; the upload page shows the message.
 
 import { randomUUID } from "node:crypto";
@@ -19,6 +21,7 @@ import { create_client } from "@/lib/supabase/server";
 import { PhotoError, process_photo } from "@/lib/uploads/process_photo";
 import { parse_stickers } from "@/lib/uploads/stickers";
 import { verify_turnstile } from "@/lib/uploads/turnstile";
+import { branding_found, check_photo } from "@/lib/uploads/vision";
 import { MAX_COLLAB_BRANDS, MAX_PENDING, MAX_UPLOAD_BYTES, type UploadErrorCode } from "@/lib/uploads/types";
 
 
@@ -160,9 +163,11 @@ export async function POST(request: Request) {
   // Random file name: says nothing about the uploader or the brand.
   const image_path = `${randomUUID()}.webp`;
 
-  const { error: storage_error } = await admin.storage
-    .from("photos")
-    .upload(image_path, processed.data, { contentType: "image/webp" });
+  // Store the photo and run the automatic check at the same time.
+  const [{ error: storage_error }, moderation] = await Promise.all([
+    admin.storage.from("photos").upload(image_path, processed.data, { contentType: "image/webp" }),
+    check_photo(processed.check),
+  ]);
 
   if (storage_error) {
     console.error("upload: storage failed", storage_error);
@@ -184,6 +189,8 @@ export async function POST(request: Request) {
       height: processed.height,
       permission_granted: true,
       terms_version: TERMS_VERSION,
+      text_detected: branding_found(moderation),
+      moderation,
     })
     .select("id")
     .single();
