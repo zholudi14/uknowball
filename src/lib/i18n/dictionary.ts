@@ -16,6 +16,7 @@ const en = {
   nav_how: "How to play",
   nav_credits: "Credits",
   language: "Language",
+  menu: "Menu",
 
   hero_kicker: "an archive fashion guessing game",
   hero_title: "Name the house.",
@@ -235,6 +236,7 @@ const ru: Dictionary = {
   nav_how: "Как играть",
   nav_credits: "Авторы фото",
   language: "Язык",
+  menu: "Меню",
 
   hero_kicker: "игра-угадайка об архивной моде",
   hero_title: "Назови бренд.",
