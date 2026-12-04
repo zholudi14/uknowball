@@ -91,7 +91,9 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - In the game a collab round's right option reads "Main × Other" (Round.answer). The wrong options are made-up pairs of other brands, so the "×" doesn't give it away. The real collab brands never appear in a wrong option.
      - /api/uploads checks the collab list (whole ids, no repeats, not the main brand, all exist). /api/pool sends collab names as GameItem.collab.
    - Done 2026-12-04: contact email is uknowball.contact@gmail.com (src/data/legal.ts). Turnstile keys are in .env.local and Vercel.
-   - Next: text detection on uploads, privacy policy update for uploads.
+   - Done 2026-12-04: privacy policy covers uploads, reports, Turnstile, the Google sign-in script, legal bases, retention and US transfers (src/components/privacy_view.tsx). Update it whenever the site starts collecting something new (e.g. text detection, email).
+     - It promises that deleting an account also deletes the uploaded photo files. Deleting a profile cascades to submissions and reports, but NOT to files: on an account deletion request, also delete the user's files in Supabase -> Storage -> photos (the image_path of each submission) before deleting the profile.
+   - Next: text detection on uploads.
 
 ## Login with Google (2026-11-24)
 - The login page uses Google's own "Sign in with Google" button (src/components/google_button.tsx, Google Identity Services) plus supabase.auth.signInWithIdToken with a nonce. Login happens on our site, so Google's pop-up names our domain instead of <project>.supabase.co.
