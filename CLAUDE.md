@@ -85,7 +85,8 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Players must be logged in. Reports are inserted straight into public.reports; RLS allows reporting only as yourself, once per photo and reason.
      - /admin has a "Reports" tab (src/components/admin_reports.tsx) with open reports grouped by photo, most reported first. Actions: save brand and close (prefilled with the suggestion), remove from game, dismiss. Closed reports become resolved or dismissed.
      - Game keyboard shortcuts ignore typing in form fields, so the report note doesn't trigger 1-4 or Enter.
-   - Next: text detection on uploads, real contact email, privacy policy update for uploads, Turnstile keys.
+   - Done 2026-12-04: contact email is uknowball.contact@gmail.com (src/data/legal.ts). Turnstile keys are in .env.local and Vercel.
+   - Next: text detection on uploads, privacy policy update for uploads.
 
 ## Login with Google (2026-11-24)
 - The login page uses Google's own "Sign in with Google" button (src/components/google_button.tsx, Google Identity Services) plus supabase.auth.signInWithIdToken with a nonce. Login happens on our site, so Google's pop-up names our domain instead of <project>.supabase.co.
