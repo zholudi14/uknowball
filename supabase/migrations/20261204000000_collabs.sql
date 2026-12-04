@@ -1,5 +1,5 @@
 -- Collaborations: a photo can name more than one brand (e.g. Junya Watanabe x Levi's).
--- Also adds Kiko Kostadinov.
+-- Also adds Kiko Kostadinov and Asics (e.g. Kiko Kostadinov × Asics).
 --
 -- Run this once in Supabase: Dashboard -> SQL Editor -> paste -> Run.
 -- Needs 20261124000000_categories.sql to have run first.
@@ -7,15 +7,18 @@
 -- How it works:
 --   - submissions.brand_id stays the main brand. It is the right answer in the game.
 --   - submissions.collab_brand_ids holds the other brands (at most 2).
---     The game never offers them as wrong options and shows "A × B" after answering.
+--     In the game the right option reads "A × B", and the wrong options are
+--     made-up pairs of other brands, so the "×" doesn't give the answer away.
 
 
 -- ---------------------------------------------------------------------------
--- New brand
+-- New brands
 -- ---------------------------------------------------------------------------
 
 insert into public.brands (name, modes)
-values ('Kiko Kostadinov', array['avant-garde']::text[])
+values
+  ('Kiko Kostadinov', array['avant-garde']::text[]),
+  ('Asics', array['everyday']::text[])
 on conflict (name) do nothing;
 
 

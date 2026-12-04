@@ -46,8 +46,9 @@ export type GameItem = Omit<Item, "brand" | "category"> & {
   credit?: string;
   submission_id?: string;
 
-  // Collaborations: the other brands (brand is the main one and the answer).
-  // Never offered as wrong options; shown as "brand × collab" after answering.
+  // Collaborations: the other brands (brand is the main one).
+  // The round's options then read "brand × collab", and these brands are
+  // never part of a wrong option.
   collab?: string[];
 };
 
@@ -55,8 +56,12 @@ export type GameItem = Omit<Item, "brand" | "category"> & {
 export type Round = {
   item: GameItem;
 
-  // 4 brand names in random order, one of them is item.brand.
+  // 4 options in random order, one of them is `answer`.
+  // A collab round's options are all "A × B" pairs (see make_game.ts).
   options: string[];
+
+  // The right option: item.brand, or "brand × collab" for a collab piece.
+  answer: string;
 };
 
 

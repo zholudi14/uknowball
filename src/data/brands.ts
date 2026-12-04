@@ -73,6 +73,7 @@ export const BRANDS = [
 
   // Everyday
   "Adidas",
+  "Asics",
   "Barbour",
   "Birkenstock",
   "Carhartt",
@@ -188,6 +189,7 @@ export const BRAND_CATEGORIES: Record<Brand, Category[]> = {
 
   // Everyday
   "Adidas": ["tops", "footwear"],
+  "Asics": ["footwear"],
   "Barbour": ["outerwear"],
   "Birkenstock": ["footwear"],
   "Carhartt": ["tops", "bottoms", "outerwear"],

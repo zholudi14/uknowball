@@ -10,6 +10,7 @@
 
 import { brand_makes } from "@/data/brands";
 import { SAMPLE_ITEMS } from "@/data/sample_items";
+import { collab_name } from "@/lib/uploads/types";
 
 import type { GameItem, Mode, Round } from "./types";
 
@@ -52,11 +53,11 @@ function all_brands(uploads: GameItem[]): string[] {
 }
 
 
-// The 3 wrong options for a photo, best fit first:
+// `count` wrong brands for a photo (3 for a normal round), best fit first:
 //   1. brands in this mode that make this kind of piece,
 //   2. if that's not enough: brands from other modes that make it,
 //   3. last resort: any brand in this mode.
-export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = []): string[] {
+export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = [], count = OPTIONS_PER_ROUND - 1): string[] {
   // Collab brands also made this piece, so they can't be wrong options.
   const answers = new Set([item.brand, ...(item.collab ?? [])]);
   const others = (brands: string[]) => brands.filter((brand) => !answers.has(brand));
@@ -74,7 +75,7 @@ export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = 
 
   for (const tier of tiers) {
     for (const brand of shuffle(tier)) {
-      if (picked.length === OPTIONS_PER_ROUND - 1) {
+      if (picked.length === count) {
         return picked;
       }
 
@@ -121,9 +122,26 @@ function pick_items(mode: Mode, uploads: GameItem[], count: number): GameItem[] 
 }
 
 
+// One round's options. A normal piece gets 3 wrong brands.
+// A collab of n brands gets 3 made-up collabs of n other brands each,
+// so every option reads "A × B" and the format doesn't give the answer away.
+function make_round(item: GameItem, mode: Mode, uploads: GameItem[]): Round {
+  const size = 1 + (item.collab?.length ?? 0);
+  const answer = collab_name(item.brand, item.collab);
+
+  const brands = wrong_options(item, mode, uploads, (OPTIONS_PER_ROUND - 1) * size);
+  const wrong: string[] = [];
+
+  for (let i = 0; i + size <= brands.length; i += size) {
+    const [main, ...rest] = brands.slice(i, i + size);
+
+    wrong.push(collab_name(main, rest));
+  }
+
+  return { item, answer, options: shuffle([answer, ...wrong]) };
+}
+
+
 export function make_game(mode: Mode, uploads: GameItem[] = []): Round[] {
-  return pick_items(mode, uploads, ROUNDS_PER_GAME).map((item) => ({
-    item,
-    options: shuffle([item.brand, ...wrong_options(item, mode, uploads)]),
-  }));
+  return pick_items(mode, uploads, ROUNDS_PER_GAME).map((item) => make_round(item, mode, uploads));
 }

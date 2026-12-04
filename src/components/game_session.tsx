@@ -21,7 +21,6 @@ import { make_game } from "@/lib/game/make_game";
 import type { GameItem, Mode, Round } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import { collab_name } from "@/lib/uploads/types";
 
 
 type GameSessionProps = {
@@ -77,7 +76,7 @@ export function GameSession({ mode }: GameSessionProps) {
   const answered = chosen !== undefined;
 
   const results = rounds
-    ? answers.map((answer, i) => answer === rounds[i].item.brand)
+    ? answers.map((answer, i) => answer === rounds[i].answer)
     : [];
 
   const score = results.filter(Boolean).length;
@@ -220,7 +219,7 @@ export function GameSession({ mode }: GameSessionProps) {
                   brand={brand}
                   number={i + 1}
                   answered={answered}
-                  is_correct={brand === round!.item.brand}
+                  is_correct={brand === round!.answer}
                   is_chosen={brand === chosen}
                   on_choose={() => answer(brand)}
                 />
@@ -234,14 +233,9 @@ export function GameSession({ mode }: GameSessionProps) {
             {answered && (
               <div className="flex flex-col items-start gap-4 animate-[photo-in_300ms_ease-out_both]">
                 <p className="font-light leading-relaxed">
-                  {chosen === round!.item.brand
+                  {chosen === round!.answer
                     ? t.game_correct
-                    : `${t.game_wrong} ${collab_name(round!.item.brand, round!.item.collab)}.`}
-
-                  {/* A collab gets its full name even when guessed right. */}
-                  {chosen === round!.item.brand && round!.item.collab?.length
-                    ? ` ${collab_name(round!.item.brand, round!.item.collab)}.`
-                    : ""}
+                    : `${t.game_wrong} ${round!.answer}.`}
                   {" "}
                   <span className="italic">{round!.item.piece}</span>
                 </p>
