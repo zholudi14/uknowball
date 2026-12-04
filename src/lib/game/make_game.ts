@@ -57,7 +57,9 @@ function all_brands(uploads: GameItem[]): string[] {
 //   2. if that's not enough: brands from other modes that make it,
 //   3. last resort: any brand in this mode.
 export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = []): string[] {
-  const others = (brands: string[]) => brands.filter((brand) => brand !== item.brand);
+  // Collab brands also made this piece, so they can't be wrong options.
+  const answers = new Set([item.brand, ...(item.collab ?? [])]);
+  const others = (brands: string[]) => brands.filter((brand) => !answers.has(brand));
   const makes_it = (brand: string) => brand_makes(brand, item.category);
 
   const in_mode = others(mode_brands(mode, uploads));

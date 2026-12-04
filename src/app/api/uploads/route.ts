@@ -1,6 +1,7 @@
 // POST /api/uploads: a logged-in player sends one photo for review.
 //
-// Form fields: photo (file), brand_id, category, mode, era (optional), permission ("yes"),
+// Form fields: photo (file), brand_id (main brand), collab_brand_ids (JSON list of
+// other brand ids for a collaboration, may be empty), category, mode, era (optional), permission ("yes"),
 // terms_version, turnstile (anti-spam token), stickers (JSON, see stickers.ts).
 //
 // The server bakes the stickers in and re-encodes the photo with Sharp
@@ -18,7 +19,7 @@ import { create_client } from "@/lib/supabase/server";
 import { PhotoError, process_photo } from "@/lib/uploads/process_photo";
 import { parse_stickers } from "@/lib/uploads/stickers";
 import { verify_turnstile } from "@/lib/uploads/turnstile";
-import { MAX_PENDING, MAX_UPLOAD_BYTES, type UploadErrorCode } from "@/lib/uploads/types";
+import { MAX_COLLAB_BRANDS, MAX_PENDING, MAX_UPLOAD_BYTES, type UploadErrorCode } from "@/lib/uploads/types";
 
 
 function fail(error: UploadErrorCode, status: number) {
@@ -70,7 +71,13 @@ export async function POST(request: Request) {
 
   const brand_id = Number(read_text(form, "brand_id"));
 
-  if (!Number.isInteger(brand_id) || brand_id <= 0) {
+  if (!is_id(brand_id)) {
+    return fail("brand", 400);
+  }
+
+  const collab_brand_ids = parse_collab(read_text(form, "collab_brand_ids"), brand_id);
+
+  if (!collab_brand_ids) {
     return fail("brand", 400);
   }
 
@@ -113,13 +120,13 @@ export async function POST(request: Request) {
   const admin = create_admin_client();
 
 
-  const { data: brand } = await admin
+  // Every brand (main + collab) must exist.
+  const { data: found } = await admin
     .from("brands")
     .select("id")
-    .eq("id", brand_id)
-    .maybeSingle();
+    .in("id", [brand_id, ...collab_brand_ids]);
 
-  if (!brand) {
+  if ((found?.length ?? 0) !== 1 + collab_brand_ids.length) {
     return fail("brand", 400);
   }
 
@@ -168,6 +175,7 @@ export async function POST(request: Request) {
     .insert({
       user_id: user.id,
       brand_id,
+      collab_brand_ids,
       category,
       era,
       mode,
@@ -194,6 +202,34 @@ export async function POST(request: Request) {
 
 
   return Response.json({ id: submission.id }, { status: 201 });
+}
+
+
+function is_id(value: unknown): value is number {
+  return Number.isInteger(value) && (value as number) > 0;
+}
+
+
+// The collab brand list: whole ids, none twice, not the main brand,
+// at most MAX_COLLAB_BRANDS. Missing field = no collab. null = broken.
+function parse_collab(text: string | null, brand_id: number): number[] | null {
+  let list: unknown;
+
+  try {
+    list = JSON.parse(text || "[]");
+  } catch {
+    return null;
+  }
+
+  if (!Array.isArray(list) || list.length > MAX_COLLAB_BRANDS || !list.every(is_id)) {
+    return null;
+  }
+
+  if (new Set([brand_id, ...list]).size !== 1 + list.length) {
+    return null;
+  }
+
+  return list;
 }
 
 

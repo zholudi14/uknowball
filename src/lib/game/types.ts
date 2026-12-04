@@ -45,6 +45,10 @@ export type GameItem = Omit<Item, "brand" | "category"> & {
   // submission id, so the photo can be reported. Sample items have neither.
   credit?: string;
   submission_id?: string;
+
+  // Collaborations: the other brands (brand is the main one and the answer).
+  // Never offered as wrong options; shown as "brand × collab" after answering.
+  collab?: string[];
 };
 
 

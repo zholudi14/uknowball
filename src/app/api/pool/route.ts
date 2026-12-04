@@ -19,6 +19,7 @@ type PoolRow = {
   image_path: string;
   era: string | null;
   category: string | null;
+  collab_brand_ids: number[];
   brand: { name: string } | null;
   uploader: { username: string } | null;
 };
@@ -41,7 +42,7 @@ export async function GET(request: Request) {
 
   const { data, error } = await admin
     .from("submissions")
-    .select("id, image_path, era, category, brand:brands(name), uploader:profiles!user_id(username)")
+    .select("id, image_path, era, category, collab_brand_ids, brand:brands(name), uploader:profiles!user_id(username)")
     .eq("status", "approved")
     .eq("mode", mode)
     .order("reviewed_at", { ascending: false })
@@ -53,7 +54,23 @@ export async function GET(request: Request) {
   }
 
 
-  const items: GameItem[] = (data as unknown as PoolRow[])
+  const rows = data as unknown as PoolRow[];
+
+
+  // Names of collab brands (an id list has no join, so look them up once).
+  const collab_ids = [...new Set(rows.flatMap((row) => row.collab_brand_ids ?? []))];
+  const brand_name = new Map<number, string>();
+
+  if (collab_ids.length > 0) {
+    const { data: brands } = await admin.from("brands").select("id, name").in("id", collab_ids);
+
+    for (const brand of brands ?? []) {
+      brand_name.set(brand.id, brand.name);
+    }
+  }
+
+
+  const items: GameItem[] = rows
     .filter((row) => row.brand)
     .map((row) => ({
       id: `upload_${row.id}`,
@@ -65,6 +82,7 @@ export async function GET(request: Request) {
       modes: [mode],
       credit: row.uploader?.username,
       submission_id: row.id,
+      collab: (row.collab_brand_ids ?? []).flatMap((id) => brand_name.get(id) ?? []),
     }));
 
 

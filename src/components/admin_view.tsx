@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { ReportsList } from "@/components/admin_reports";
+import { BrandPicker, split_brands, type BrandOption } from "@/components/brand_picker";
 import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
@@ -20,10 +21,10 @@ import { MODES, type Mode } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
 import { photo_url } from "@/lib/uploads/photo_url";
-import type { SubmissionStatus } from "@/lib/uploads/types";
+import { collab_name, type SubmissionStatus } from "@/lib/uploads/types";
 
 
-export type BrandOption = { id: number; name: string };
+export type { BrandOption };
 
 
 export type AdminSubmission = {
@@ -40,6 +41,7 @@ export type AdminSubmission = {
   review_note: string | null;
   reviewed_at: string | null;
   created_at: string;
+  collab_brand_ids: number[];
   brand: BrandOption | null;
   uploader: { username: string } | null;
 };
@@ -56,7 +58,7 @@ const PAGE_SIZE = 30;
 // Two links to profiles (uploader, reviewer), so the uploader one is named.
 const COLUMNS = `
   id, image_path, width, height, status, mode, category, era, text_detected,
-  terms_version, review_note, reviewed_at, created_at,
+  terms_version, review_note, reviewed_at, created_at, collab_brand_ids,
   brand:brands(id, name),
   uploader:profiles!user_id(username)
 `;
@@ -257,7 +259,11 @@ function ReviewCard({ row, brands, on_reviewed }: {
 }) {
   const { t, language } = useLanguage();
 
-  const [brand_id, set_brand_id] = useState(row.brand ? String(row.brand.id) : "");
+  // Main brand first, then collab brands.
+  const [brand_ids, set_brand_ids] = useState<string[]>([
+    row.brand ? String(row.brand.id) : "",
+    ...(row.collab_brand_ids ?? []).map(String),
+  ]);
   const [mode, set_mode] = useState<Mode | "">(row.mode ?? "");
   const [category, set_category] = useState<Category | "">(row.category ?? "");
   const [note, set_note] = useState(row.review_note ?? "");
@@ -279,6 +285,8 @@ function ReviewCard({ row, brands, on_reviewed }: {
 
     set_state("busy");
 
+    const { main: brand_id, collab } = split_brands(brand_ids);
+
     const { data, error } = await create_client().rpc("review_submission", {
       p_id: row.id,
       p_status: status,
@@ -286,6 +294,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
       p_brand_id: brand_id ? Number(brand_id) : null,
       p_note: note.trim() || null,
       p_category: category || null,
+      p_collab_brand_ids: brand_id ? collab : null,
     });
 
     if (error || !data) {
@@ -350,7 +359,10 @@ function ReviewCard({ row, brands, on_reviewed }: {
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-1 font-light">
           <p className="font-display text-3xl">
-            {row.brand?.name ?? "?"}
+            {collab_name(
+              row.brand?.name ?? "?",
+              (row.collab_brand_ids ?? []).map((id) => brands.find((brand) => brand.id === id)?.name ?? "?"),
+            )}
             {row.era && <span className="opacity-70">, {row.era}</span>}
           </p>
 
@@ -371,31 +383,20 @@ function ReviewCard({ row, brands, on_reviewed }: {
         )}
 
 
-        <label className="flex flex-col gap-2">
-          <span className="text-sm uppercase tracking-[0.2em] font-light">{t.upload_brand}</span>
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`brand_${row.id}`} className="text-sm uppercase tracking-[0.2em] font-light">
+            {t.upload_brand}
+          </label>
 
-          <span className="relative">
-            <select
-              value={brand_id}
-              onChange={(event) => set_brand_id(event.target.value)}
-              className="w-full cursor-pointer appearance-none border border-blood bg-bone py-2 pr-10 pl-3 font-light outline-none focus:outline-2 focus:outline-blood"
-            >
-              {brands.map((brand) => (
-                <option key={brand.id} value={brand.id}>{brand.name}</option>
-              ))}
-            </select>
-
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
-            >
-              <path d="M3 6l5 5 5-5" vectorEffect="non-scaling-stroke" />
-            </svg>
-          </span>
-        </label>
+          <BrandPicker
+            t={t}
+            id={`brand_${row.id}`}
+            brands={brands}
+            value={brand_ids}
+            on_change={set_brand_ids}
+            field_class="border border-blood bg-bone py-2 pl-3 font-light outline-none focus:outline-2 focus:outline-blood"
+          />
+        </div>
 
 
         <label className="flex flex-col gap-2">

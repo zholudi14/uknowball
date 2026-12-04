@@ -28,6 +28,17 @@ export const MAX_PENDING = 10;
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 
+// Collaborations: besides the main brand, a photo can name up to this many
+// other brands. Same limit as supabase/migrations/20261204000000_collabs.sql.
+export const MAX_COLLAB_BRANDS = 2;
+
+
+// "Junya Watanabe × Levi's": main brand first.
+export function collab_name(brand: string, collab: readonly string[] = []): string {
+  return [brand, ...collab].join(" × ");
+}
+
+
 // Shorter side of a photo, in px. Smaller photos are too blurry to play.
 export const MIN_SIDE = 600;
 
@@ -41,5 +52,6 @@ export type MySubmission = {
   status: SubmissionStatus;
   era: string | null;
   created_at: string;
+  collab_brand_ids: number[];
   brands: { name: string } | null;
 };

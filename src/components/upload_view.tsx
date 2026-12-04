@@ -14,6 +14,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { BrandPicker, split_brands, type BrandOption } from "@/components/brand_picker";
 import { SecondaryButton } from "@/components/secondary_button";
 import { StickerEditor } from "@/components/sticker_editor";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/turnstile";
@@ -28,10 +29,8 @@ import { create_client } from "@/lib/supabase/client";
 import { photo_url } from "@/lib/uploads/photo_url";
 import { shrink_photo } from "@/lib/uploads/shrink_photo";
 import type { Sticker } from "@/lib/uploads/stickers";
-import { MIN_SIDE, type MySubmission, type SubmissionStatus, type UploadErrorCode } from "@/lib/uploads/types";
+import { collab_name, MIN_SIDE, type MySubmission, type SubmissionStatus, type UploadErrorCode } from "@/lib/uploads/types";
 
-
-type BrandOption = { id: number; name: string };
 
 type Photo = { blob: Blob; url: string; width: number; height: number };
 
@@ -52,6 +51,21 @@ export function UploadView() {
 
   // Bumped after each successful upload, so "Your uploads" reloads.
   const [uploads_key, set_uploads_key] = useState(0);
+
+  // Brand list for the picker and for naming collabs (readable by everyone).
+  const [brands, set_brands] = useState<BrandOption[]>([]);
+
+
+  useEffect(() => {
+    create_client()
+      .from("brands")
+      .select("id, name")
+      .then(({ data }) => {
+        const list = (data as BrandOption[] | null) ?? [];
+
+        set_brands(list.sort((a, b) => a.name.localeCompare(b.name)));
+      });
+  }, []);
 
 
   if (!configured) {
@@ -83,11 +97,11 @@ export function UploadView() {
         <p className="mt-2 font-light opacity-70">{t.upload_rules}</p>
 
 
-        <UploadForm on_uploaded={() => set_uploads_key((key) => key + 1)} />
+        <UploadForm brands={brands} on_uploaded={() => set_uploads_key((key) => key + 1)} />
       </div>
 
 
-      <MyUploads key={uploads_key} user_id={user.id} />
+      <MyUploads key={uploads_key} user_id={user.id} brands={brands} />
     </main>
   );
 }
@@ -97,13 +111,13 @@ export function UploadView() {
 // The form
 // ---------------------------------------------------------------------------
 
-function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
+function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploaded: () => void }) {
   const { t } = useLanguage();
 
-  const [brands, set_brands] = useState<BrandOption[]>([]);
   const [photo, set_photo] = useState<Photo | null>(null);
   const [stickers, set_stickers] = useState<Sticker[]>([]);
-  const [brand_id, set_brand_id] = useState("");
+  // Main brand first, then collab brands ("" = dropdown not picked yet).
+  const [brand_ids, set_brand_ids] = useState<string[]>([""]);
   const [category, set_category] = useState<Category | "">("");
   const [mode, set_mode] = useState<Mode | "">("");
   const [era, set_era] = useState("");
@@ -115,19 +129,6 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
   const [state, set_state] = useState<FormState>("idle");
 
   const file_input = useRef<HTMLInputElement>(null);
-
-
-  // Brand list for the picker (readable by everyone).
-  useEffect(() => {
-    create_client()
-      .from("brands")
-      .select("id, name")
-      .then(({ data }) => {
-        const list = (data as BrandOption[] | null) ?? [];
-
-        set_brands(list.sort((a, b) => a.name.localeCompare(b.name)));
-      });
-  }, []);
 
 
   // Free the preview's memory when it's replaced or the page closes.
@@ -169,6 +170,8 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
 
+    const { main: brand_id, collab } = split_brands(brand_ids);
+
     // Same checks as the server, so most mistakes show up instantly.
     const problem: UploadErrorCode | null =
       !photo ? "photo"
@@ -191,6 +194,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
 
     body.append("photo", new File([photo!.blob], "photo.jpg", { type: "image/jpeg" }));
     body.append("brand_id", brand_id);
+    body.append("collab_brand_ids", JSON.stringify(collab));
     body.append("category", category);
     body.append("mode", mode);
     body.append("era", era);
@@ -208,7 +212,7 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
       if (response.ok) {
         set_photo(null);
         set_stickers([]);
-        set_brand_id("");
+        set_brand_ids([""]);
         set_category("");
         set_mode("");
         set_era("");
@@ -286,35 +290,19 @@ function UploadForm({ on_uploaded }: { on_uploaded: () => void }) {
       )}
 
 
-      {/* Brand */}
+      {/* Brand, plus more for a collab */}
       <div className="flex flex-col gap-3">
         <label htmlFor="upload_brand" className={LABEL}>{t.upload_brand}</label>
 
-        <div className="relative">
-          <select
-            id="upload_brand"
-            value={brand_id}
-            onChange={(event) => set_brand_id(event.target.value)}
-            className={`${FIELD} cursor-pointer appearance-none pr-12`}
-          >
-            <option value="">{t.upload_brand_pick}</option>
-
-            {brands.map((brand) => (
-              <option key={brand.id} value={brand.id}>{brand.name}</option>
-            ))}
-          </select>
-
-          {/* Thin arrow (the native one is hidden by appearance-none). */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2"
-          >
-            <path d="M3 6l5 5 5-5" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </div>
+        <BrandPicker
+          t={t}
+          id="upload_brand"
+          brands={brands}
+          value={brand_ids}
+          on_change={set_brand_ids}
+          field_class={FIELD}
+          with_placeholder
+        />
       </div>
 
 
@@ -470,7 +458,7 @@ function form_message(t: Dictionary, state: FormState): string {
 // The player's own uploads (row level security only returns their rows)
 // ---------------------------------------------------------------------------
 
-function MyUploads({ user_id }: { user_id: string }) {
+function MyUploads({ user_id, brands }: { user_id: string; brands: BrandOption[] }) {
   const { t } = useLanguage();
   const [rows, set_rows] = useState<MySubmission[] | null>(null);
 
@@ -478,7 +466,7 @@ function MyUploads({ user_id }: { user_id: string }) {
   const load = useCallback(async () => {
     const { data } = await create_client()
       .from("submissions")
-      .select("id, image_path, status, era, created_at, brands(name)")
+      .select("id, image_path, status, era, created_at, collab_brand_ids, brands(name)")
       .eq("user_id", user_id)
       .order("created_at", { ascending: false })
       .limit(30);
@@ -496,6 +484,15 @@ function MyUploads({ user_id }: { user_id: string }) {
   if (rows === null) {
     return null;
   }
+
+
+  const brand_name = new Map(brands.map((brand) => [brand.id, brand.name]));
+
+  const names = (row: MySubmission) =>
+    collab_name(
+      row.brands?.name ?? "",
+      (row.collab_brand_ids ?? []).map((id) => brand_name.get(id) ?? "?"),
+    );
 
 
   const status_label: Record<SubmissionStatus, string> = {
@@ -524,7 +521,7 @@ function MyUploads({ user_id }: { user_id: string }) {
               />
 
               <div className="text-sm font-light">
-                <p className="truncate">{row.brands?.name}{row.era ? `, ${row.era}` : ""}</p>
+                <p className="truncate">{names(row)}{row.era ? `, ${row.era}` : ""}</p>
 
                 <p className={`uppercase tracking-[0.15em] text-xs ${row.status === "approved" ? "" : "opacity-70"}`}>
                   {status_label[row.status]}

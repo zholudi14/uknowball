@@ -36,6 +36,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 - Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side.
 - Built (supabase/migrations/20261121200000_mode_rework_brands.sql): syncs brands with src/data/brands.ts (89 brands). A brand's modes = the modes of its photos; brands without photos keep their brands.ts section; streetwear is in no mode.
 - Built (supabase/migrations/20261124000000_categories.sql): submissions.category (kind of piece) + review_submission(..., p_category).
+- Built (supabase/migrations/20261204000000_collabs.sql): submissions.collab_brand_ids (up to 2 extra brands for a collaboration, checked by a trigger), review_submission(..., p_collab_brand_ids), and the brand Kiko Kostadinov.
 - Planned:
 - rounds: which submission is shown on which date
 - answers: user, round, chosen brand, correct?
@@ -85,6 +86,10 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Players must be logged in. Reports are inserted straight into public.reports; RLS allows reporting only as yourself, once per photo and reason.
      - /admin has a "Reports" tab (src/components/admin_reports.tsx) with open reports grouped by photo, most reported first. Actions: save brand and close (prefilled with the suggestion), remove from game, dismiss. Closed reports become resolved or dismissed.
      - Game keyboard shortcuts ignore typing in form fields, so the report note doesn't trigger 1-4 or Enter.
+   - Done 2026-12-04: collaboration pieces.
+     - The brand picker (src/components/brand_picker.tsx) has a "+" button that adds up to 2 more brands. Used on /upload and in the admin review cards.
+     - The first brand is the main one and the answer in the game. The collab brands are never wrong options, and the reveal shows "A × B".
+     - /api/uploads checks the collab list (whole ids, no repeats, not the main brand, all exist). /api/pool sends collab names as GameItem.collab.
    - Done 2026-12-04: contact email is uknowball.contact@gmail.com (src/data/legal.ts). Turnstile keys are in .env.local and Vercel.
    - Next: text detection on uploads, privacy policy update for uploads.
 
