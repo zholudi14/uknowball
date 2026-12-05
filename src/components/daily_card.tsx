@@ -34,6 +34,7 @@ export function DailyCard({ images }: { images: string[] }) {
 
   // Random photos after the page loads, so the server and browser render the same.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- random pick must wait for the browser
     set_photos(shuffle(images).slice(0, PHOTOS));
   }, [images]);
 

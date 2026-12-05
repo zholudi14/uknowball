@@ -15,11 +15,15 @@ export function Countdown({ until, className = "" }: { until: string; className?
 
   // Starts after the page loads, so the server and browser render the same.
   useEffect(() => {
-    set_now(Date.now());
+    const tick = () => set_now(Date.now());
 
-    const timer = setInterval(() => set_now(Date.now()), 1000);
+    const first = setTimeout(tick, 0);
+    const timer = setInterval(tick, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+    };
   }, []);
 
 
