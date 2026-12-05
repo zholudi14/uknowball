@@ -13,7 +13,7 @@ export type Mode = (typeof MODES)[number];
 export type Item = {
   id: string;
 
-  // Path inside /public, e.g. "/images/test/cdg_03.webp".
+  // Path inside /public, e.g. "/images/test/p_3f9a1c2b7d.webp" (random name, so it never hints at the brand).
   image: string;
 
   // One of the names in src/data/brands.ts.

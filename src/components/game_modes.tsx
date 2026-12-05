@@ -17,9 +17,9 @@ export function GameModes() {
 
   // The photo that represents each style. Modes without a game yet are disabled.
   const modes = [
-    { number: "I", slug: "avant-garde", name: t.mode_avant_garde, description: t.mode_avant_garde_text, image: "/images/test/cdg_09.webp", ready: true },
-    { number: "II", slug: "luxury", name: t.mode_luxury, description: t.mode_luxury_text, image: "/images/test/chanel_01.webp", ready: true },
-    { number: "III", slug: "everyday", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/levi_s_03.webp", ready: true },
+    { number: "I", slug: "avant-garde", name: t.mode_avant_garde, description: t.mode_avant_garde_text, image: "/images/test/p_2857272022.webp", ready: true },
+    { number: "II", slug: "luxury", name: t.mode_luxury, description: t.mode_luxury_text, image: "/images/test/p_03407f0ea5.webp", ready: true },
+    { number: "III", slug: "everyday", name: t.mode_everyday, description: t.mode_everyday_text, image: "/images/test/p_b8abbf690a.webp", ready: true },
   ];
 
 

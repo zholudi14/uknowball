@@ -9,7 +9,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Comme des Garçons
   {
     id: "cdg_03",
-    image: "/images/test/cdg_03.webp",
+    image: "/images/test/p_11f3f261bb.webp",
     brand: "Comme des Garçons",
     piece: "dress in red, white and blue",
     category: "dress",
@@ -18,7 +18,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "cdg_04",
-    image: "/images/test/cdg_04.webp",
+    image: "/images/test/p_409f2fccf9.webp",
     brand: "Comme des Garçons",
     piece: "jumper dress, 1983-84",
     category: "dress",
@@ -27,7 +27,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "cdg_06",
-    image: "/images/test/cdg_06.webp",
+    image: "/images/test/p_370e0e37cb.webp",
     brand: "Comme des Garçons",
     piece: "white ruffled dress, 1997",
     category: "dress",
@@ -36,7 +36,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "cdg_07",
-    image: "/images/test/cdg_07.webp",
+    image: "/images/test/p_4cf1977a71.webp",
     brand: "Comme des Garçons",
     piece: "\"Lumps and Bumps\" gingham look, SS 1997",
     category: "dress",
@@ -45,7 +45,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "cdg_09",
-    image: "/images/test/cdg_09.webp",
+    image: "/images/test/p_2857272022.webp",
     brand: "Comme des Garçons",
     piece: "cage dresses, Met exhibition",
     category: "dress",
@@ -54,7 +54,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "cdg_11",
-    image: "/images/test/cdg_11.webp",
+    image: "/images/test/p_db4344ea32.webp",
     brand: "Comme des Garçons",
     piece: "printed tee with sequined sleeves, 2008",
     category: "tops",
@@ -66,7 +66,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Rick Owens
   {
     id: "rick_owens_01",
-    image: "/images/test/rick_owens_01.webp",
+    image: "/images/test/p_bf2bcf6b56.webp",
     brand: "Rick Owens",
     piece: "woman's leather jacket, 2008",
     category: "outerwear",
@@ -75,7 +75,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_02",
-    image: "/images/test/rick_owens_02.webp",
+    image: "/images/test/p_9445076c45.webp",
     brand: "Rick Owens",
     piece: "cashmere knit jumpsuit, Sphinx, 2015",
     category: "dress",
@@ -84,7 +84,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_04",
-    image: "/images/test/rick_owens_04.webp",
+    image: "/images/test/p_36fbd99f28.webp",
     brand: "Rick Owens",
     piece: "Cargo Basket sneaker boots",
     category: "footwear",
@@ -93,7 +93,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_05",
-    image: "/images/test/rick_owens_05.webp",
+    image: "/images/test/p_7ab120e7d3.webp",
     brand: "Rick Owens",
     piece: "hooded down coat",
     category: "outerwear",
@@ -102,7 +102,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_06",
-    image: "/images/test/rick_owens_06.webp",
+    image: "/images/test/p_257a7aac12.webp",
     brand: "Rick Owens",
     piece: "sculptural puffer",
     category: "outerwear",
@@ -111,7 +111,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_07",
-    image: "/images/test/rick_owens_07.webp",
+    image: "/images/test/p_5093caba79.webp",
     brand: "Rick Owens",
     piece: "quilted cocoon cape",
     category: "outerwear",
@@ -120,7 +120,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "rick_owens_08",
-    image: "/images/test/rick_owens_08.webp",
+    image: "/images/test/p_2a8d6f726d.webp",
     brand: "Rick Owens",
     piece: "Dunk high sneakers",
     category: "footwear",
@@ -132,7 +132,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Raf Simons
   {
     id: "raf_simons_01",
-    image: "/images/test/raf_simons_01.webp",
+    image: "/images/test/p_97ef0acc5c.webp",
     brand: "Raf Simons",
     piece: "black cotton cape, AW 1999-2000",
     category: "outerwear",
@@ -141,7 +141,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "raf_simons_05",
-    image: "/images/test/raf_simons_05.webp",
+    image: "/images/test/p_bd6493ae49.webp",
     brand: "Raf Simons",
     piece: "black cotton cape, AW 1999-2000",
     category: "outerwear",
@@ -150,7 +150,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "raf_simons_02",
-    image: "/images/test/raf_simons_02.webp",
+    image: "/images/test/p_d502df964a.webp",
     brand: "Raf Simons",
     piece: "Bodysnatcher trousers, AW 2004-05",
     category: "bottoms",
@@ -159,7 +159,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "raf_simons_06",
-    image: "/images/test/raf_simons_06.webp",
+    image: "/images/test/p_67fa9d784c.webp",
     brand: "Raf Simons",
     piece: "Bodysnatcher trousers, AW 2004-05",
     category: "bottoms",
@@ -168,7 +168,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "raf_simons_03",
-    image: "/images/test/raf_simons_03.webp",
+    image: "/images/test/p_3b82a2dc75.webp",
     brand: "Raf Simons",
     piece: "Spiderweb sweater, AW 1998",
     category: "tops",
@@ -177,7 +177,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "raf_simons_04",
-    image: "/images/test/raf_simons_04.webp",
+    image: "/images/test/p_c2b737deea.webp",
     brand: "Raf Simons",
     piece: "Spiderweb sweater, AW 1998",
     category: "tops",
@@ -191,7 +191,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Dries Van Noten
   {
     id: "dries_van_noten_01",
-    image: "/images/test/dries_van_noten_01.webp",
+    image: "/images/test/p_11e09a5476.webp",
     brand: "Dries Van Noten",
     piece: "printed silk coat, 2008",
     category: "outerwear",
@@ -200,7 +200,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "dries_van_noten_02",
-    image: "/images/test/dries_van_noten_02.webp",
+    image: "/images/test/p_6f2ea15102.webp",
     brand: "Dries Van Noten",
     piece: "printed silk dress, 2008",
     category: "dress",
@@ -209,7 +209,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "dries_van_noten_03",
-    image: "/images/test/dries_van_noten_03.webp",
+    image: "/images/test/p_ca3c365727.webp",
     brand: "Dries Van Noten",
     piece: "tulip-print coat",
     category: "outerwear",
@@ -218,7 +218,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "dries_van_noten_04",
-    image: "/images/test/dries_van_noten_04.webp",
+    image: "/images/test/p_16a61e9e63.webp",
     brand: "Dries Van Noten",
     piece: "layered ensemble",
     category: "dress",
@@ -227,7 +227,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "dries_van_noten_05",
-    image: "/images/test/dries_van_noten_05.webp",
+    image: "/images/test/p_e909959862.webp",
     brand: "Dries Van Noten",
     piece: "jacquard ensemble",
     category: "dress",
@@ -239,7 +239,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Maison Margiela
   {
     id: "maison_margiela_01",
-    image: "/images/test/maison_margiela_01.webp",
+    image: "/images/test/p_16f4c035c6.webp",
     brand: "Maison Margiela",
     piece: "red coat over white dress, AW 1997-98",
     category: "outerwear",
@@ -248,7 +248,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "maison_margiela_02",
-    image: "/images/test/maison_margiela_02.webp",
+    image: "/images/test/p_2f1dd4cfee.webp",
     brand: "Maison Margiela",
     piece: "top made from white cotton gloves, 2001",
     category: "tops",
@@ -257,7 +257,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "maison_margiela_03",
-    image: "/images/test/maison_margiela_03.webp",
+    image: "/images/test/p_6acfae659e.webp",
     brand: "Maison Margiela",
     piece: "Artisanal top made from nylon stockings, AW 2005",
     category: "tops",
@@ -266,7 +266,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "maison_margiela_04",
-    image: "/images/test/maison_margiela_04.webp",
+    image: "/images/test/p_a4021b69f0.webp",
     brand: "Maison Margiela",
     piece: "fringed dress, 2009",
     category: "dress",
@@ -275,7 +275,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "maison_margiela_05",
-    image: "/images/test/maison_margiela_05.webp",
+    image: "/images/test/p_3d3fe5ea0f.webp",
     brand: "Maison Margiela",
     piece: "sequin and fringe evening dress, SS 2012",
     category: "dress",
@@ -287,7 +287,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Issey Miyake
   {
     id: "issey_miyake_01",
-    image: "/images/test/issey_miyake_01.webp",
+    image: "/images/test/p_9a10b1096f.webp",
     brand: "Issey Miyake",
     piece: "black pleated polyester ensemble, 2004",
     category: "dress",
@@ -296,7 +296,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "issey_miyake_02",
-    image: "/images/test/issey_miyake_02.webp",
+    image: "/images/test/p_4fbb601f2c.webp",
     brand: "Issey Miyake",
     piece: "Gunpowder dress with Cai Guo-Qiang, 1998",
     category: "dress",
@@ -305,7 +305,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "issey_miyake_03",
-    image: "/images/test/issey_miyake_03.webp",
+    image: "/images/test/p_866f437561.webp",
     brand: "Issey Miyake",
     piece: "sheer layered gown",
     category: "dress",
@@ -314,7 +314,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "issey_miyake_04",
-    image: "/images/test/issey_miyake_04.webp",
+    image: "/images/test/p_7174f29fa2.webp",
     brand: "Issey Miyake",
     piece: "indigo batik dress, Summer 1984",
     category: "dress",
@@ -323,7 +323,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "issey_miyake_05",
-    image: "/images/test/issey_miyake_05.webp",
+    image: "/images/test/p_f89caa0e47.webp",
     brand: "Issey Miyake",
     piece: "two pleated polyester outfits, 1995",
     category: "dress",
@@ -335,7 +335,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Jean Paul Gaultier
   {
     id: "jean_paul_gaultier_01",
-    image: "/images/test/jean_paul_gaultier_01.webp",
+    image: "/images/test/p_2800574c40.webp",
     brand: "Jean Paul Gaultier",
     piece: "optical-stripe pantsuit, SS 1996",
     category: "tailoring",
@@ -344,7 +344,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "jean_paul_gaultier_02",
-    image: "/images/test/jean_paul_gaultier_02.webp",
+    image: "/images/test/p_f534963f8f.webp",
     brand: "Jean Paul Gaultier",
     piece: "cone-bra dress",
     category: "dress",
@@ -353,7 +353,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "jean_paul_gaultier_03",
-    image: "/images/test/jean_paul_gaultier_03.webp",
+    image: "/images/test/p_7e52c693ad.webp",
     brand: "Jean Paul Gaultier",
     piece: "cage corset",
     category: "tops",
@@ -362,7 +362,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "jean_paul_gaultier_04",
-    image: "/images/test/jean_paul_gaultier_04.webp",
+    image: "/images/test/p_a6293d765f.webp",
     brand: "Jean Paul Gaultier",
     piece: "striped sailor sweater and wide trousers",
     category: "dress",
@@ -371,7 +371,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "jean_paul_gaultier_05",
-    image: "/images/test/jean_paul_gaultier_05.webp",
+    image: "/images/test/p_354d45c894.webp",
     brand: "Jean Paul Gaultier",
     piece: "double-breasted navy coat dress",
     category: "dress",
@@ -383,7 +383,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Yohji Yamamoto
   {
     id: "yohji_yamamoto_01",
-    image: "/images/test/yohji_yamamoto_01.webp",
+    image: "/images/test/p_da3cfd3a2c.webp",
     brand: "Yohji Yamamoto",
     piece: "wooden-slat top and skirt, AW 1991-92",
     category: "dress",
@@ -392,7 +392,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "yohji_yamamoto_02",
-    image: "/images/test/yohji_yamamoto_02.webp",
+    image: "/images/test/p_136eaad973.webp",
     brand: "Yohji Yamamoto",
     piece: "printed dress",
     category: "dress",
@@ -401,7 +401,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "yohji_yamamoto_03",
-    image: "/images/test/yohji_yamamoto_03.webp",
+    image: "/images/test/p_463dff2d1c.webp",
     brand: "Yohji Yamamoto",
     piece: "polyester gown, 1998",
     category: "dress",
@@ -410,7 +410,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "yohji_yamamoto_04",
-    image: "/images/test/yohji_yamamoto_04.webp",
+    image: "/images/test/p_20168a1b52.webp",
     brand: "Yohji Yamamoto",
     piece: "men's jacket in homage to Miró, AW 1991-92",
     category: "outerwear",
@@ -419,7 +419,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "yohji_yamamoto_05",
-    image: "/images/test/yohji_yamamoto_05.webp",
+    image: "/images/test/p_0f94361680.webp",
     brand: "Yohji Yamamoto",
     piece: "wool and silk jacket and skirt, AW 2003-04",
     category: "tailoring",
@@ -431,7 +431,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Alexander McQueen
   {
     id: "alexander_mcqueen_01",
-    image: "/images/test/alexander_mcqueen_01.webp",
+    image: "/images/test/p_b4651b32af.webp",
     brand: "Alexander McQueen",
     piece: "gilded feather coat, Savage Beauty",
     category: "outerwear",
@@ -440,7 +440,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "alexander_mcqueen_02",
-    image: "/images/test/alexander_mcqueen_02.webp",
+    image: "/images/test/p_085a390849.webp",
     brand: "Alexander McQueen",
     piece: "open-back tailored dress",
     category: "dress",
@@ -449,7 +449,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "alexander_mcqueen_03",
-    image: "/images/test/alexander_mcqueen_03.webp",
+    image: "/images/test/p_8cac3aa175.webp",
     brand: "Alexander McQueen",
     piece: "embroidered silk dress",
     category: "dress",
@@ -458,7 +458,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "alexander_mcqueen_04",
-    image: "/images/test/alexander_mcqueen_04.webp",
+    image: "/images/test/p_01a6d30c9f.webp",
     brand: "Alexander McQueen",
     piece: "printed panel dress",
     category: "dress",
@@ -470,7 +470,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Vivienne Westwood
   {
     id: "vivienne_westwood_01",
-    image: "/images/test/vivienne_westwood_01.webp",
+    image: "/images/test/p_9841388d3c.webp",
     brand: "Vivienne Westwood",
     piece: "Pirates dress and sash, 1981",
     category: "dress",
@@ -479,7 +479,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "vivienne_westwood_02",
-    image: "/images/test/vivienne_westwood_02.webp",
+    image: "/images/test/p_c940635489.webp",
     brand: "Vivienne Westwood",
     piece: "evening dress inspired by Elizabeth I, 1997",
     category: "dress",
@@ -488,7 +488,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "vivienne_westwood_03",
-    image: "/images/test/vivienne_westwood_03.webp",
+    image: "/images/test/p_cf62bed10a.webp",
     brand: "Vivienne Westwood",
     piece: "Watteau evening dress, 1996",
     category: "dress",
@@ -497,7 +497,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "vivienne_westwood_04",
-    image: "/images/test/vivienne_westwood_04.webp",
+    image: "/images/test/p_a871fee54d.webp",
     brand: "Vivienne Westwood",
     piece: "Anglomania check dress",
     category: "dress",
@@ -506,7 +506,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "vivienne_westwood_05",
-    image: "/images/test/vivienne_westwood_05.webp",
+    image: "/images/test/p_c22314baf9.webp",
     brand: "Vivienne Westwood",
     piece: "tartan suit, 1998",
     category: "tailoring",
@@ -518,7 +518,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Moschino
   {
     id: "moschino_01",
-    image: "/images/test/moschino_01.webp",
+    image: "/images/test/p_981a98da0c.webp",
     brand: "Moschino",
     piece: "sequined Florence-view jacket, Cruise Me Baby",
     category: "outerwear",
@@ -527,7 +527,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "moschino_02",
-    image: "/images/test/moschino_02.webp",
+    image: "/images/test/p_fe9f05fe0e.webp",
     brand: "Moschino",
     piece: "green belted coat",
     category: "outerwear",
@@ -536,7 +536,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "moschino_03",
-    image: "/images/test/moschino_03.webp",
+    image: "/images/test/p_ce8acf7838.webp",
     brand: "Moschino",
     piece: "leather flared skirt",
     category: "bottoms",
@@ -548,7 +548,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Balenciaga
   {
     id: "balenciaga_01",
-    image: "/images/test/balenciaga_01.webp",
+    image: "/images/test/p_f49c8e9e0f.webp",
     brand: "Balenciaga",
     piece: "black boucle sack dress, 1957",
     category: "dress",
@@ -557,7 +557,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "balenciaga_02",
-    image: "/images/test/balenciaga_02.webp",
+    image: "/images/test/p_970620f25f.webp",
     brand: "Balenciaga",
     piece: "black lace babydoll dress, 1958",
     category: "dress",
@@ -566,7 +566,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "balenciaga_03",
-    image: "/images/test/balenciaga_03.webp",
+    image: "/images/test/p_18366150c0.webp",
     brand: "Balenciaga",
     piece: "embroidered strapless evening gown",
     category: "dress",
@@ -575,7 +575,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "balenciaga_04",
-    image: "/images/test/balenciaga_04.webp",
+    image: "/images/test/p_99fc325bb4.webp",
     brand: "Balenciaga",
     piece: "two strapless evening gowns",
     category: "dress",
@@ -587,7 +587,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Levi's
   {
     id: "levi_s_01",
-    image: "/images/test/levi_s_01.webp",
+    image: "/images/test/p_518515ba4c.webp",
     brand: "Levi's",
     piece: "selvedge denim jeans",
     category: "bottoms",
@@ -596,7 +596,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "levi_s_02",
-    image: "/images/test/levi_s_02.webp",
+    image: "/images/test/p_8c3c186dc2.webp",
     brand: "Levi's",
     piece: "brown duck work trousers",
     category: "bottoms",
@@ -605,7 +605,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "levi_s_03",
-    image: "/images/test/levi_s_03.webp",
+    image: "/images/test/p_b8abbf690a.webp",
     brand: "Levi's",
     piece: "distressed 501 jeans",
     category: "bottoms",
@@ -617,7 +617,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Barbour
   {
     id: "barbour_01",
-    image: "/images/test/barbour_01.webp",
+    image: "/images/test/p_e6a6cc01e2.webp",
     brand: "Barbour",
     piece: "quilted cotton jacket",
     category: "outerwear",
@@ -632,7 +632,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Carhartt
   {
     id: "carhartt_01",
-    image: "/images/test/carhartt_01.webp",
+    image: "/images/test/p_471d249709.webp",
     brand: "Carhartt",
     piece: "hooded duck jacket",
     category: "outerwear",
@@ -644,7 +644,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Dickies
   {
     id: "dickies_01",
-    image: "/images/test/dickies_01.webp",
+    image: "/images/test/p_78bb1f498f.webp",
     brand: "Dickies",
     piece: "brown carpenter jeans",
     category: "bottoms",
@@ -656,7 +656,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Wrangler
   {
     id: "wrangler_01",
-    image: "/images/test/wrangler_01.webp",
+    image: "/images/test/p_42d371ff00.webp",
     brand: "Wrangler",
     piece: "rigid denim jeans",
     category: "bottoms",
@@ -668,7 +668,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Converse
   {
     id: "converse_01",
-    image: "/images/test/converse_01.webp",
+    image: "/images/test/p_237ce177d0.webp",
     brand: "Converse",
     piece: "grey low-top sneakers",
     category: "footwear",
@@ -680,7 +680,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Dr. Martens
   {
     id: "dr_martens_01",
-    image: "/images/test/dr_martens_01.webp",
+    image: "/images/test/p_d5441e85af.webp",
     brand: "Dr. Martens",
     piece: "oxblood lace-up boots",
     category: "footwear",
@@ -692,7 +692,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Red Wing
   {
     id: "red_wing_01",
-    image: "/images/test/red_wing_01.webp",
+    image: "/images/test/p_ffc19a6707.webp",
     brand: "Red Wing",
     piece: "Iron Ranger boots",
     category: "footwear",
@@ -704,7 +704,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // L.L.Bean
   {
     id: "ll_bean_01",
-    image: "/images/test/ll_bean_01.webp",
+    image: "/images/test/p_e6a653f962.webp",
     brand: "L.L.Bean",
     piece: "duck boots",
     category: "footwear",
@@ -716,7 +716,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Lee
   {
     id: "lee_01",
-    image: "/images/test/lee_01.webp",
+    image: "/images/test/p_83bb009bf5.webp",
     brand: "Lee",
     piece: "light blue jeans",
     category: "bottoms",
@@ -728,7 +728,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Schott
   {
     id: "schott_01",
-    image: "/images/test/schott_01.webp",
+    image: "/images/test/p_71437251dd.webp",
     brand: "Schott",
     piece: "Perfecto leather biker jacket",
     category: "outerwear",
@@ -740,7 +740,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Clarks
   {
     id: "clarks_01",
-    image: "/images/test/clarks_01.webp",
+    image: "/images/test/p_aa9f4b7d8f.webp",
     brand: "Clarks",
     piece: "suede Desert Trek shoes",
     category: "footwear",
@@ -752,7 +752,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Ralph Lauren
   {
     id: "ralph_lauren_01",
-    image: "/images/test/ralph_lauren_01.webp",
+    image: "/images/test/p_0b610e1147.webp",
     brand: "Ralph Lauren",
     piece: "striped button-down shirt",
     category: "tops",
@@ -764,7 +764,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Lacoste
   {
     id: "lacoste_01",
-    image: "/images/test/lacoste_01.webp",
+    image: "/images/test/p_f9a12c324d.webp",
     brand: "Lacoste",
     piece: "mint polo shirt",
     category: "tops",
@@ -776,7 +776,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // The North Face
   {
     id: "the_north_face_01",
-    image: "/images/test/the_north_face_01.webp",
+    image: "/images/test/p_7f7d650cd2.webp",
     brand: "The North Face",
     piece: "down parka",
     category: "outerwear",
@@ -788,7 +788,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Birkenstock
   {
     id: "birkenstock_01",
-    image: "/images/test/birkenstock_01.webp",
+    image: "/images/test/p_ff70b609aa.webp",
     brand: "Birkenstock",
     piece: "two-strap sandals",
     category: "footwear",
@@ -800,7 +800,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Patagonia
   {
     id: "patagonia_01",
-    image: "/images/test/patagonia_01.webp",
+    image: "/images/test/p_524cfcb109.webp",
     brand: "Patagonia",
     piece: "orange quilted puffer jacket",
     category: "outerwear",
@@ -812,7 +812,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Columbia
   {
     id: "columbia_01",
-    image: "/images/test/columbia_01.webp",
+    image: "/images/test/p_e92f776fbd.webp",
     brand: "Columbia",
     piece: "blue ski jacket",
     category: "outerwear",
@@ -827,7 +827,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Chanel
   {
     id: "chanel_01",
-    image: "/images/test/chanel_01.webp",
+    image: "/images/test/p_03407f0ea5.webp",
     brand: "Chanel",
     piece: "bouclé suit, Fall-Winter 1972-73",
     category: "tailoring",
@@ -839,7 +839,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Dior
   {
     id: "dior_01",
-    image: "/images/test/dior_01.webp",
+    image: "/images/test/p_a11ef00c13.webp",
     brand: "Dior",
     piece: "pink silk dress, Spring 1948",
     category: "dress",
@@ -851,7 +851,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Yves Saint Laurent
   {
     id: "yves_saint_laurent_01",
-    image: "/images/test/yves_saint_laurent_01.webp",
+    image: "/images/test/p_0b76a4b11e.webp",
     brand: "Yves Saint Laurent",
     piece: "velvet and taffeta evening dress",
     category: "dress",
@@ -863,7 +863,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Givenchy
   {
     id: "givenchy_01",
-    image: "/images/test/givenchy_01.webp",
+    image: "/images/test/p_8f5b9bdd36.webp",
     brand: "Givenchy",
     piece: "sequin and net evening dress, Fall 1982",
     category: "dress",
@@ -875,7 +875,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Gucci
   {
     id: "gucci_01",
-    image: "/images/test/gucci_01.webp",
+    image: "/images/test/p_adad3d8c5a.webp",
     brand: "Gucci",
     piece: "evening ensemble, Fall 2004",
     category: "dress",
@@ -887,7 +887,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Versace
   {
     id: "versace_01",
-    image: "/images/test/versace_01.webp",
+    image: "/images/test/p_8d3287ef6b.webp",
     brand: "Versace",
     piece: "printed evening dress",
     category: "dress",
@@ -899,7 +899,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Valentino
   {
     id: "valentino_01",
-    image: "/images/test/valentino_01.webp",
+    image: "/images/test/p_7a193a1b44.webp",
     brand: "Valentino",
     piece: "red evening gown",
     category: "dress",
@@ -911,7 +911,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Pierre Cardin
   {
     id: "pierre_cardin_01",
-    image: "/images/test/pierre_cardin_01.webp",
+    image: "/images/test/p_63d3812e70.webp",
     brand: "Pierre Cardin",
     piece: "pink heat-moulded dress, 1968",
     category: "dress",
@@ -923,7 +923,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Christian Lacroix
   {
     id: "christian_lacroix_01",
-    image: "/images/test/christian_lacroix_01.webp",
+    image: "/images/test/p_740567c806.webp",
     brand: "Christian Lacroix",
     piece: "strapless rose-print dress, Spring-Summer 1988",
     category: "dress",
@@ -935,7 +935,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Mugler
   {
     id: "mugler_01",
-    image: "/images/test/mugler_01.webp",
+    image: "/images/test/p_2ace159ac0.webp",
     brand: "Mugler",
     piece: "black sculpted evening dress",
     category: "dress",
@@ -947,7 +947,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Lanvin
   {
     id: "lanvin_01",
-    image: "/images/test/lanvin_01.webp",
+    image: "/images/test/p_0d0e2425d9.webp",
     brand: "Lanvin",
     piece: "striped silk day dress, 1928",
     category: "dress",
@@ -959,7 +959,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Schiaparelli
   {
     id: "schiaparelli_01",
-    image: "/images/test/schiaparelli_01.webp",
+    image: "/images/test/p_57a3234c82.webp",
     brand: "Schiaparelli",
     piece: "embroidered purple dress, Summer 1939",
     category: "dress",
@@ -971,7 +971,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Halston
   {
     id: "halston_01",
-    image: "/images/test/halston_01.webp",
+    image: "/images/test/p_af029cc28b.webp",
     brand: "Halston",
     piece: "tan ultrasuede shirt dress, 1972",
     category: "dress",
@@ -983,7 +983,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Alaïa
   {
     id: "alaia_01",
-    image: "/images/test/alaia_01.webp",
+    image: "/images/test/p_cb68725e2e.webp",
     brand: "Alaïa",
     piece: "black fitted gown",
     category: "dress",
@@ -995,7 +995,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Emilio Pucci
   {
     id: "emilio_pucci_01",
-    image: "/images/test/emilio_pucci_01.webp",
+    image: "/images/test/p_6520d7d424.webp",
     brand: "Emilio Pucci",
     piece: "printed silk cocktail dress, 1970s",
     category: "dress",
@@ -1007,7 +1007,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Oscar de la Renta
   {
     id: "oscar_de_la_renta_01",
-    image: "/images/test/oscar_de_la_renta_01.webp",
+    image: "/images/test/p_ba7a7f310f.webp",
     brand: "Oscar de la Renta",
     piece: "one-shoulder cocktail dress, 1966",
     category: "dress",
@@ -1019,7 +1019,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Fendi
   {
     id: "fendi_01",
-    image: "/images/test/fendi_01.webp",
+    image: "/images/test/p_6f16637ad3.webp",
     brand: "Fendi",
     piece: "floral silk tie",
     category: "accessories",
@@ -1031,7 +1031,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Prada
   {
     id: "prada_01",
-    image: "/images/test/prada_01.webp",
+    image: "/images/test/p_d5eeff2a1f.webp",
     brand: "Prada",
     piece: "silver leather wedges, 2005",
     category: "footwear",
@@ -1043,7 +1043,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Hermès
   {
     id: "hermes_01",
-    image: "/images/test/hermes_01.webp",
+    image: "/images/test/p_cb1c5c4102.webp",
     brand: "Hermès",
     piece: "ostrich leather handbag",
     category: "bags",
@@ -1055,7 +1055,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Burberry
   {
     id: "burberry_01",
-    image: "/images/test/burberry_01.webp",
+    image: "/images/test/p_77f450950c.webp",
     brand: "Burberry",
     piece: "cotton gabardine trench coat",
     category: "outerwear",
@@ -1070,7 +1070,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Junya Watanabe
   {
     id: "junya_watanabe_01",
-    image: "/images/test/junya_watanabe_01.webp",
+    image: "/images/test/p_27bdc1a66f.webp",
     brand: "Junya Watanabe",
     piece: "patchwork denim jacket, 2002",
     category: "outerwear",
@@ -1079,7 +1079,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
   {
     id: "junya_watanabe_02",
-    image: "/images/test/junya_watanabe_02.webp",
+    image: "/images/test/p_a40d81c49f.webp",
     brand: "Junya Watanabe",
     piece: "printed cotton ensemble, 2009",
     category: "dress",
@@ -1091,7 +1091,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Undercover
   {
     id: "undercover_01",
-    image: "/images/test/undercover_01.webp",
+    image: "/images/test/p_31d4570736.webp",
     brand: "Undercover",
     piece: "satin dress with organza roses, SS 2024",
     category: "dress",
@@ -1103,7 +1103,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Hussein Chalayan
   {
     id: "hussein_chalayan_01",
-    image: "/images/test/hussein_chalayan_01.webp",
+    image: "/images/test/p_d90ddc5ada.webp",
     brand: "Hussein Chalayan",
     piece: "Airmail dress, 1993",
     category: "dress",
@@ -1115,7 +1115,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Iris van Herpen
   {
     id: "iris_van_herpen_01",
-    image: "/images/test/iris_van_herpen_01.webp",
+    image: "/images/test/p_cf1f9389ca.webp",
     brand: "Iris van Herpen",
     piece: "3D-printed shell ensemble, AW 2011-12",
     category: "dress",
@@ -1127,7 +1127,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Walter Van Beirendonck
   {
     id: "walter_van_beirendonck_01",
-    image: "/images/test/walter_van_beirendonck_01.webp",
+    image: "/images/test/p_98661f4504.webp",
     brand: "Walter Van Beirendonck",
     piece: "padded satin jacket, 2017",
     category: "outerwear",
@@ -1139,7 +1139,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Viktor & Rolf
   {
     id: "viktor_rolf_01",
-    image: "/images/test/viktor_rolf_01.webp",
+    image: "/images/test/p_9d9770ce57.webp",
     brand: "Viktor & Rolf",
     piece: "\"Smoking\" suit, 1998",
     category: "tailoring",
@@ -1151,7 +1151,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Gareth Pugh
   {
     id: "gareth_pugh_01",
-    image: "/images/test/gareth_pugh_01.webp",
+    image: "/images/test/p_c62b12623c.webp",
     brand: "Gareth Pugh",
     piece: "inflatable look, SS 2007",
     category: "dress",
@@ -1163,7 +1163,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Thom Browne
   {
     id: "thom_browne_01",
-    image: "/images/test/thom_browne_01.webp",
+    image: "/images/test/p_579f0ce496.webp",
     brand: "Thom Browne",
     piece: "wool twill coat, Fall-Winter 2017",
     category: "outerwear",
@@ -1175,7 +1175,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Courrèges
   {
     id: "courreges_01",
-    image: "/images/test/courreges_01.webp",
+    image: "/images/test/p_85da114bd6.webp",
     brand: "Courrèges",
     piece: "yellow wool dress, 1967",
     category: "dress",
@@ -1187,7 +1187,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Romeo Gigli
   {
     id: "romeo_gigli_01",
-    image: "/images/test/romeo_gigli_01.webp",
+    image: "/images/test/p_c307dce941.webp",
     brand: "Romeo Gigli",
     piece: "knit dress and shrug, 1990s",
     category: "dress",
@@ -1199,7 +1199,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Dirk Bikkembergs
   {
     id: "dirk_bikkembergs_01",
-    image: "/images/test/dirk_bikkembergs_01.webp",
+    image: "/images/test/p_eaf0a4ff26.webp",
     brand: "Dirk Bikkembergs",
     piece: "striped men's jacket, c. 1997",
     category: "outerwear",
@@ -1211,7 +1211,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Sacai
   {
     id: "sacai_01",
-    image: "/images/test/sacai_01.webp",
+    image: "/images/test/p_fb4dae1e97.webp",
     brand: "Sacai",
     piece: "pleated camouflage two-piece dress, FW 2017",
     category: "dress",
@@ -1223,7 +1223,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Bernhard Willhelm
   {
     id: "bernhard_willhelm_01",
-    image: "/images/test/bernhard_willhelm_01.webp",
+    image: "/images/test/p_14118b50e0.webp",
     brand: "Bernhard Willhelm",
     piece: "pleated dress, SS 2013",
     category: "dress",
@@ -1235,7 +1235,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Marine Serre
   {
     id: "marine_serre_01",
-    image: "/images/test/marine_serre_01.webp",
+    image: "/images/test/p_7b2d9acf50.webp",
     brand: "Marine Serre",
     piece: "cage look, SS 2021",
     category: "dress",
@@ -1247,7 +1247,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Kansai Yamamoto
   {
     id: "kansai_yamamoto_01",
-    image: "/images/test/kansai_yamamoto_01.webp",
+    image: "/images/test/p_62ee08f293.webp",
     brand: "Kansai Yamamoto",
     piece: "striped jumpsuit made for David Bowie, 1973",
     category: "dress",
@@ -1259,7 +1259,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Mihara Yasuhiro
   {
     id: "mihara_yasuhiro_01",
-    image: "/images/test/mihara_yasuhiro_01.webp",
+    image: "/images/test/p_65ad3e5906.webp",
     brand: "Mihara Yasuhiro",
     piece: "denim sneakers with melted soles",
     category: "footwear",
@@ -1271,7 +1271,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Paco Rabanne
   {
     id: "paco_rabanne_01",
-    image: "/images/test/paco_rabanne_01.webp",
+    image: "/images/test/p_a276a56462.webp",
     brand: "Paco Rabanne",
     piece: "metal-plate tunic, 1967",
     category: "dress",
@@ -1283,7 +1283,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Mitsuhiro Matsuda
   {
     id: "mitsuhiro_matsuda_01",
-    image: "/images/test/mitsuhiro_matsuda_01.webp",
+    image: "/images/test/p_6d13f726b8.webp",
     brand: "Mitsuhiro Matsuda",
     piece: "men's suit, c. 1986",
     category: "tailoring",
@@ -1295,7 +1295,7 @@ export const SAMPLE_ITEMS: Item[] = [
   // Yoshiki Hishinuma
   {
     id: "yoshiki_hishinuma_01",
-    image: "/images/test/yoshiki_hishinuma_01.webp",
+    image: "/images/test/p_8cc07da240.webp",
     brand: "Yoshiki Hishinuma",
     piece: "Leaf ensemble, 2001",
     category: "dress",
