@@ -13,7 +13,7 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 1. Player signs up and uploads a photo + brand + permission checkbox.
 2. Photo goes to a moderation queue (auto-check + admin review).
 3. Approved photos enter the game pool.
-4. Rounds and a daily puzzle: photo + 4 brand options, then score, streak and a shareable result.
+4. One daily set of 5 photos for everyone: photo + 4 brand options, then score, streak and a shareable result.
 5. Uploader gets credit ("photo by @username").
 
 ## Tech stack
@@ -33,14 +33,12 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
 - Built (supabase/migrations/20261121000000_uploads.sql): profiles.is_admin, brands (name + modes, seeded from src/data/brands.ts), submissions (stickered image path, brand, era, mode, status pending/approved/rejected/removed, text_detected, permission + terms version), reports (wrong_brand/stolen_photo/brand_visible/inappropriate/other), public "photos" storage bucket (WebP only).
   - Only the server (secret key) inserts submissions and uploads photos. Status changes only through review_submission() (admins). Max 10 pending per player.
   - No public read of submissions (approved rows contain the answer); the server serves the game pool.
-- Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side.
+- Built (supabase/migrations/20261121100000_mode_leaderboards.sql): mode_leaderboards(p_limit) returns the top players of each mode by total score in that mode (rank 1 = champion). The leaderboard page shows all three side by side. Replaced 2026-12-05 by leaderboards() (daily migration).
 - Built (supabase/migrations/20261121200000_mode_rework_brands.sql): syncs brands with src/data/brands.ts (89 brands). A brand's modes = the modes of its photos; brands without photos keep their brands.ts section; streetwear is in no mode.
 - Built (supabase/migrations/20261124000000_categories.sql): submissions.category (kind of piece) + review_submission(..., p_category).
 - Built (supabase/migrations/20261205000000_moderation.sql): submissions.moderation (jsonb: text, logos, unsafe) from the automatic check; text_detected = text or logo found.
 - Built (supabase/migrations/20261204000000_collabs.sql): submissions.collab_brand_ids (up to 2 extra brands for a collaboration, checked by a trigger), review_submission(..., p_collab_brand_ids), and the brands Kiko Kostadinov and Asics.
-- Planned:
-- rounds: which submission is shown on which date
-- answers: user, round, chosen brand, correct?
+- Built (supabase/migrations/20261206000000_daily.sql): dailies (the set of each day, holds the answers, no public read), daily_plays (one per player per day: answers, results, score, started/finished), answer_daily() (checks and saves one answer, updates score and streak after the last round), leaderboards() (today + all time). Drops record_game() and mode_leaderboards(). games.mode can be 'daily'.
 
 ## Non-code requirements
 - Upload terms page (uploader owns the photo and grants a usage license), linked from the upload checkbox
@@ -71,15 +69,14 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Runs with the admin's own login: RLS + review_submission() do the checks, no secret key needed. A header "Admin" link shows for admins only.
      - Make someone an admin: `update public.profiles set is_admin = true where username = '...';`
    - Done 2026-11-22: approved photos are in the game.
-     - GET /api/pool?mode=... returns approved uploads for a mode as game items: image URL, brand, era as the description, uploader as the credit. It uses the secret key and is cached for 60s at the edge.
-     - game_session.tsx loads the pool, then make_game(mode, uploads) mixes it with the sample items. Up to PLAYER_ROUNDS (2) rounds per game are player photos, so uploads get seen.
+     - Replaced 2026-12-05 by the daily set (see "Daily game" below): /api/pool and make_game are gone. src/lib/daily/pool.ts reads approved uploads with the secret key.
      - Upload brands also become answer options for that mode. "Photo by @username" shows under the photo after answering.
      - Photos are shown with object-contain (uploads can be any shape). next.config allows next/image to load from Supabase Storage.
-     - Known limit: answers reach the browser (same as the sample items). The daily challenge / fair leaderboards will need answers checked on the server.
+     - Fixed by the daily game: answers are checked on the server.
    - Done 2026-11-24: answer options match the kind of piece.
      - Every photo has a category (src/lib/game/categories.ts): tops, bottoms, outerwear, dress (incl. full looks), tailoring, footwear, bags, accessories.
      - BRAND_CATEGORIES in src/data/brands.ts lists what each brand is known for (not every licensed product): Lacoste = tops, Timberland = footwear, Levi's = tops/bottoms/outerwear...
-     - wrong_options() in make_game.ts picks, best first: brands in the mode that make that category, then brands from other modes that make it, then any brand in the mode. Every sample photo fills all 3 options from its own mode.
+     - wrong_options() in src/lib/game/options.ts picks, best first: brands in the mode that make that category, then brands from other modes that make it, then any brand in the mode. Every sample photo fills all 3 options from its own mode.
      - Uploads: the uploader picks "What is it?" and the admin can change it. submissions.category was added in supabase/migrations/20261124000000_categories.sql, which also gives review_submission() a p_category parameter. Uploads from before have none, and any brand is allowed for them.
      - When adding a brand to brands.ts, also add it to BRAND_CATEGORIES (TypeScript enforces this).
    - Done 2026-11-24: reports.
@@ -100,6 +97,16 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
      - Never blocks an upload. Without GOOGLE_VISION_API_KEY, or on an error/timeout (8s), moderation stays null ("not checked").
      - The admin card shows the text found, logos with scores, and adult/racy/violence warnings.
 
+## Daily game (2026-12-05)
+- One set of 5 photos a day, the same for everyone: 1 everyday, 2 luxury, 2 avant-garde, easiest first (DAILY_MODES in src/lib/daily/types.ts). A new set starts at midnight Europe/Helsinki.
+- No unlimited play. Modes are internal only (used to build the set and by the admin); the site never shows them. Uploads don't ask for a mode: the admin sets it.
+- The set is made on the first request of the day (src/lib/daily/store.ts, make_daily.ts) and saved in public.dailies, then never changes. Photos never shown before come first, player uploads before samples; after that, the one shown longest ago. A garment is never twice in one set.
+- GET /api/daily sends photos and options only, never answers (plus a logged-in player's earlier answers of today). POST /api/daily/answer checks one answer and returns the reveal.
+  - Logged in: answer_daily() saves it, rounds in order, retry-safe. A play started before midnight can be finished the next day.
+  - Guest: only checked, nothing saved. Progress is kept in localStorage (src/lib/daily/local.ts, current day only).
+- Home page: one daily card (carousel of 4 random avant-garde photos, set number, progress, play button, countdown) and under it a Today / All time leaderboard. /play is the game.
+- Needs SUPABASE_SECRET_KEY; without it /api/daily answers "unavailable".
+
 ## Login with Google (2026-11-24)
 - The login page uses Google's own "Sign in with Google" button (src/components/google_button.tsx, Google Identity Services) plus supabase.auth.signInWithIdToken with a nonce. Login happens on our site, so Google's pop-up names our domain instead of <project>.supabase.co.
 - Needs NEXT_PUBLIC_GOOGLE_CLIENT_ID (the same Web client ID as in Supabase -> Auth -> Google). Without it, the old signInWithOAuth redirect is used.
@@ -113,13 +120,13 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
    - Cap sticker size / covered area so the piece stays playable.
    - Moderation: text detection (e.g. AWS Rekognition) flags photos with readable tags for admin review; add "brand visible" as a report reason.
    - Sticker design: simplified logo badge on a solid blood or bone patch.
-4. Growth: daily challenge, difficulty levels, profiles, uploader badges
+4. Growth: daily challenge (done 2026-12-05), difficulty levels, profiles, uploader badges
 
 ## Backlog (added 2026-11-21)
 
 1. **Rework game modes so photos and brands match each mode's style.** Done 2026-11-21.
    - avant-garde = experimental designers; luxury = big fashion houses; everyday = plain, wearable basics (workwear, denim, boots, sneakers, outdoor). No loud designer names in everyday.
-   - Answer options are no longer a hand-written list: a mode's options are the brands with at least one photo in that mode (mode_brands() in src/lib/game/make_game.ts), so every option can also be the answer.
+   - Answer options are no longer a hand-written list: a mode's options are the brands with at least one photo in that mode (mode_brands() in src/lib/game/options.ts), so every option can also be the answer.
    - Mode thumbnails: avant-garde unchanged, luxury = Chanel suit, everyday = worn Levi's 501s.
 2. **More brands and photos per mode.** First pass done 2026-11-21 (60 CC-licensed Wikimedia Commons photos, logos and labels blurred).
    - Now: avant-garde 64 photos / 27 brands, luxury 36 / 24, everyday 20 / 18 (Vans, Adidas, New Balance and Timberland removed 2026-12-01: logo is the design).

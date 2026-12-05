@@ -9,9 +9,11 @@ Live: https://uknowball-henna.vercel.app
 
 ## Features
 
-- **Three modes:** avant-garde, luxury and everyday, 5 rounds per game.
-- **Believable answer options:** wrong options come from brands in the same mode that make the same kind of piece (no sneaker brand offered for a coat).
-- **Accounts:** email one-time link or Google sign-in, with score, streaks and per-mode leaderboards.
+- **One daily set:** 5 photos a day, the same for everyone (1 everyday, 2 luxury, 2 avant-garde, easiest first). A new set starts at midnight Helsinki time.
+- **Server-checked answers:** the right brand only reaches the browser after the player has chosen, so scores can't be faked.
+- **Believable answer options:** wrong options come from brands of the same style that make the same kind of piece (no sneaker brand offered for a coat).
+- **Accounts:** email one-time link or Google sign-in, with score, daily streaks and two leaderboards (today and all time). Guests can play too; their progress stays in the browser.
+- **Modes are internal:** avant-garde, luxury and everyday sort photos for the daily set. Players never see them; the admin sets them.
 - **Player uploads:**
   - The photo is shrunk in the browser.
   - The player covers tags and logos with stickers or blur boxes.
@@ -100,6 +102,7 @@ For local work you can use Cloudflare's test keys, which always pass:
    | `20261124000000_categories.sql` | Kind of piece on submissions |
    | `20261204000000_collabs.sql` | Collab brands, Kiko Kostadinov, Asics |
    | `20261205000000_moderation.sql` | Results of the automatic photo check |
+   | `20261206000000_daily.sql` | Daily sets and plays, `answer_daily()`, `leaderboards()`; removes `record_game()` and `mode_leaderboards()` |
 
 3. Set up login under **Authentication**:
    - **URL Configuration:** set the Site URL to the live URL, and add `http://localhost:3000/auth/callback` and `<live URL>/auth/callback` as redirect URLs.
@@ -119,8 +122,8 @@ For local work you can use Cloudflare's test keys, which always pass:
 src/
   app/                 pages (App Router) and API routes
     api/uploads/       POST: receives an upload, bakes stickers, saves a pending submission
-    api/pool/          GET: approved player photos for a mode, as game items
-    play/[mode]/       the game
+    api/daily/         GET: today's set (no answers); POST answer/: checks one answer
+    play/              the game
     admin/  upload/  leaderboard/  profile/  login/  privacy/  terms/
   components/          UI (header, game, upload form, sticker editor, admin, ...)
   data/
@@ -128,7 +131,8 @@ src/
     sample_items.ts    built-in sample photos (public/images/test)
     legal.ts           contact email, upload terms version
   lib/
-    game/              building rounds and answer options (make_game.ts)
+    daily/             the day (Helsinki), building and storing the daily set, guest progress
+    game/              answer options (options.ts), kinds of piece
     uploads/           photo shrinking, sticker limits, Sharp processing, Turnstile
     supabase/          browser, server and secret-key clients
     i18n/              English and Russian text (dictionary.ts)
