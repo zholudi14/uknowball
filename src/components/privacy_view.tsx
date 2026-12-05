@@ -28,8 +28,9 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
       {
         title: "Playing without an account",
         text: [
-          "You can play every mode without an account. We then store nothing about you on our servers.",
-          "Your browser remembers your chosen language (in local storage). It never leaves your device.",
+          "You can play the daily set without an account. We then store nothing about you on our servers.",
+          "Your browser remembers your chosen language and your answers in today's set (in local storage), so you can come back to it. Only the current day is kept, and it never leaves your device.",
+          "To check an answer, your browser sends the round and the option you chose. It is not linked to you and not stored.",
         ],
       },
       {
@@ -38,16 +39,17 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Email address: to log you in with a one-time link.",
           "If you log in with Google: your email and profile picture from Google.",
           "Username, total score, games played, and current and best streak: to save your progress and show the leaderboard.",
-          "Each finished game: mode, score and date.",
+          "Your play of each daily set: the option you chose in every round, whether it was right, your score, and when you started and finished. This lets you continue on another device and keeps the leaderboard fair.",
+          "Each finished game: score and date.",
           "Your browser keeps a login cookie, so you stay logged in. It is only used for that.",
-          "Your username, score and best streak are public on the leaderboard. Your email is never shown.",
+          "Your username, score and number of games are public on the leaderboards (today and all time). Your email is never shown.",
         ],
       },
       {
         title: "If you upload a photo",
         text: [
           "The photo, after you cover tags and logos with stickers. Your browser removes location (GPS) and camera data before sending it, and our server removes anything left. We never store your original file.",
-          "What you tell us about the piece: brand or brands, kind of piece, game mode and era, plus the date you agreed to the upload terms and which version.",
+          "What you tell us about the piece: brand or brands, kind of piece and era, plus the date you agreed to the upload terms and which version.",
           "An automatic check of the photo by Google Cloud Vision: readable text, brand logos, and whether it looks inappropriate. It only helps the admin decide and never rejects a photo by itself.",
           "The review result (waiting, approved, rejected or removed) and an optional note from the admin who checked it.",
           "Approved photos are public: everyone playing can see them, credited as \"Photo by @username\". Photo files get random names that say nothing about you.",
@@ -115,8 +117,9 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
       {
         title: "Игра без аккаунта",
         text: [
-          "Во все режимы можно играть без аккаунта. Тогда мы ничего о тебе не храним на своих серверах.",
-          "Браузер запоминает выбранный язык (в local storage). Эти данные не покидают твоё устройство.",
+          "В ежедневный набор можно играть без аккаунта. Тогда мы ничего о тебе не храним на своих серверах.",
+          "Браузер запоминает выбранный язык и твои ответы в сегодняшнем наборе (в local storage), чтобы можно было вернуться к игре. Хранится только текущий день, и эти данные не покидают твоё устройство.",
+          "Чтобы проверить ответ, браузер отправляет номер раунда и выбранный вариант. Это не связано с тобой и не сохраняется.",
         ],
       },
       {
@@ -125,16 +128,17 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Email: чтобы входить по одноразовой ссылке.",
           "При входе через Google: email и фото профиля из Google.",
           "Имя пользователя, общий счёт, число игр, текущая и лучшая серия: чтобы сохранять прогресс и показывать рейтинг.",
-          "Каждая завершённая игра: режим, счёт и дата.",
+          "Твоя игра в каждом ежедневном наборе: выбранный вариант в каждом раунде, верный ли он, счёт, время начала и конца. Так можно продолжить на другом устройстве, а рейтинг остаётся честным.",
+          "Каждая завершённая игра: счёт и дата.",
           "Браузер хранит cookie входа, чтобы ты оставался в аккаунте. Больше ни для чего он не используется.",
-          "Имя пользователя, счёт и лучшая серия видны всем в рейтинге. Email никогда не показывается.",
+          "Имя пользователя, счёт и число игр видны всем в рейтингах (за сегодня и за всё время). Email никогда не показывается.",
         ],
       },
       {
         title: "Если ты загружаешь фото",
         text: [
           "Само фото, после того как ты закрыл бирки и логотипы стикерами. Браузер удаляет геолокацию (GPS) и данные камеры до отправки, а сервер удаляет всё, что осталось. Оригинальный файл мы никогда не храним.",
-          "Что ты указал о вещи: бренд или бренды, тип вещи, режим игры и эпоху, а также дату согласия с правилами загрузки и их версию.",
+          "Что ты указал о вещи: бренд или бренды, тип вещи и эпоху, а также дату согласия с правилами загрузки и их версию.",
           "Автоматическая проверка фото через Google Cloud Vision: читаемый текст, логотипы брендов и не выглядит ли фото неприемлемым. Она только помогает администратору и никогда сама не отклоняет фото.",
           "Результат проверки (ждёт, одобрено, отклонено или удалено) и необязательная заметка администратора, который проверял фото.",
           "Одобренные фото публичны: их видят все игроки, с подписью «Фото: @username». Файлы получают случайные имена, которые ничего о тебе не говорят.",
