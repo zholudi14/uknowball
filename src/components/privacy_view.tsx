@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from "@/data/legal";
 import { useLanguage } from "@/lib/i18n/language_provider";
 
 
-const UPDATED = "2026-12-04";
+const UPDATED = "2026-12-05";
 
 
 type Section = { title: string; text: string[] };
@@ -84,7 +84,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Supabase stores accounts, scores, uploads and photos in the EU.",
           "Vercel hosts the website and keeps short technical logs (such as IP addresses) to run it securely.",
           "Google handles the login if you choose \"Sign in with Google\". The login page loads Google's sign-in button, so Google can see that you opened that page.",
-          "Google Cloud Vision checks uploaded photos for text, logos and inappropriate content. The check runs in the EU, and the version it sees has your stickers as plain blocks.",
+          "Google Cloud Vision checks uploaded photos for text, logos and inappropriate content. The text and content checks run in the EU. The logo check runs on Google's global servers, which may be outside the EU. The version Google sees has your stickers as plain blocks and no location or camera data.",
           "Cloudflare Turnstile checks that uploads come from a person, not a bot. It looks at technical signals from your browser and your IP address, only on the upload page, and not for ads.",
           "Some of these companies are based in the US. Transfers are covered by the EU-US Data Privacy Framework or the EU's standard contractual clauses.",
           "We don't sell your data and there are no ads or ad trackers.",
@@ -171,7 +171,7 @@ const CONTENT: Record<"en" | "ru", { title: string; updated: string; sections: S
           "Supabase хранит аккаунты, результаты, загрузки и фото в ЕС.",
           "Vercel размещает сайт и ведёт короткие технические логи (например, IP-адреса) для безопасной работы.",
           "Google обрабатывает вход, если ты выбираешь «Войти через Google». Страница входа загружает кнопку Google, поэтому Google видит, что ты открыл эту страницу.",
-          "Google Cloud Vision проверяет загруженные фото на текст, логотипы и неприемлемое содержание. Проверка проходит в ЕС, а стикеры в проверяемой версии — просто цветные блоки.",
+          "Google Cloud Vision проверяет загруженные фото на текст, логотипы и неприемлемое содержание. Проверка текста и содержания проходит в ЕС. Проверка логотипов идёт на глобальных серверах Google, которые могут находиться за пределами ЕС. В версии, которую видит Google, стикеры — просто цветные блоки, без данных о местоположении и камере.",
           "Cloudflare Turnstile проверяет, что фото загружает человек, а не бот. Он смотрит на технические данные браузера и IP-адрес, только на странице загрузки и не для рекламы.",
           "Некоторые из этих компаний находятся в США. Передача данных защищена EU-US Data Privacy Framework или стандартными договорными условиями ЕС.",
           "Мы не продаём данные, рекламы и рекламных трекеров нет.",

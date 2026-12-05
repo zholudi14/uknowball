@@ -34,7 +34,7 @@ Live: https://uknowball-henna.vercel.app
 | Database, auth, photo storage | Supabase (Postgres + RLS, Auth, Storage) |
 | Image processing | Sharp |
 | Anti-bot | Cloudflare Turnstile |
-| Automatic photo check | Google Cloud Vision (EU endpoint) |
+| Automatic photo check | Google Cloud Vision (EU endpoint for text + safe search, global for logos) |
 | Hosting | Vercel (deploys every push to `main`) |
 
 
