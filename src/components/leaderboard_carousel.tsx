@@ -1,21 +1,20 @@
 "use client";
 
-// Home page widget (second screen, under the game modes): a frame that shows
-// one game mode's leaderboard at a time and slides to the next mode every 5 seconds.
+// Home page widget (second screen, under the daily card): a frame that shows
+// one leaderboard at a time (today / all time) and slides to the other every 5 seconds.
 //
 // - Frame looks like the header: see-through silver with blur, blood border.
 // - Pauses while the mouse is over it or a link/button inside has focus.
-// - The I / II / III buttons jump to a mode (and restart the 5 seconds).
+// - The Today / All time buttons jump to a board (and restart the 5 seconds).
 // - With "reduce motion" on, slides switch without the sliding animation.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { MODE_NUMBERS, ModeBoard, mode_name } from "@/components/mode_board";
+import { Board, board_name } from "@/components/board";
 import { useAuth } from "@/lib/auth/auth_provider";
-import { MODES } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
-import { useModeBoards } from "@/lib/leaderboard/use_mode_boards";
+import { BOARDS, useBoards } from "@/lib/leaderboard/use_boards";
 
 
 const LIMIT = 5;
@@ -25,7 +24,7 @@ const INTERVAL_MS = 5000;
 export function LeaderboardCarousel({ className = "" }: { className?: string }) {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const boards = useModeBoards(LIMIT);
+  const boards = useBoards(LIMIT);
 
   const [index, set_index] = useState(0);
   const [hovered, set_hovered] = useState(false);
@@ -35,13 +34,13 @@ export function LeaderboardCarousel({ className = "" }: { className?: string }) 
   const paused = hovered || focused;
 
 
-  // One timeout per slide: picking a mode by hand restarts the count.
+  // One timeout per slide: picking a board by hand restarts the count.
   useEffect(() => {
     if (!ready || paused) {
       return;
     }
 
-    const timer = setTimeout(() => set_index((i) => (i + 1) % MODES.length), INTERVAL_MS);
+    const timer = setTimeout(() => set_index((i) => (i + 1) % BOARDS.length), INTERVAL_MS);
 
     return () => clearTimeout(timer);
   }, [ready, paused, index]);
@@ -66,27 +65,26 @@ export function LeaderboardCarousel({ className = "" }: { className?: string }) 
         ${className}
       `}
     >
-      {/* Title and mode buttons */}
+      {/* Title and board buttons */}
       <div className="flex items-center justify-between gap-4 border-b border-blood px-6 py-3">
         <h2 className="text-sm uppercase tracking-[0.3em] font-light">
           {t.leaderboard_title}
         </h2>
 
         <div className="flex gap-1">
-          {MODES.map((mode, i) => (
+          {BOARDS.map((kind, i) => (
             <button
-              key={mode}
+              key={kind}
               type="button"
               onClick={() => set_index(i)}
-              aria-label={mode_name(t, mode)}
               aria-current={i === index}
               className={`
-                min-w-10 cursor-pointer border px-2 py-1 font-display font-light text-lg
+                cursor-pointer border px-2 py-1 text-xs uppercase tracking-[0.15em] font-light
                 transition-colors duration-150
                 ${i === index ? "border-blood bg-blood text-bone" : "border-transparent hover:border-blood"}
               `}
             >
-              {MODE_NUMBERS[mode]}
+              {board_name(t, kind)}
             </button>
           ))}
         </div>
@@ -114,12 +112,12 @@ export function LeaderboardCarousel({ className = "" }: { className?: string }) 
         {/* All slides share one grid cell, so the frame keeps the height of the tallest. */}
         {ready && (
           <div className="grid overflow-hidden" aria-live={paused ? "polite" : "off"}>
-            {MODES.map((mode, i) => (
+            {BOARDS.map((kind, i) => (
               <div
-                key={mode}
+                key={kind}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} / ${MODES.length}`}
+                aria-label={`${i + 1} / ${BOARDS.length}`}
                 aria-hidden={i !== index}
                 inert={i !== index}
                 className="
@@ -132,10 +130,10 @@ export function LeaderboardCarousel({ className = "" }: { className?: string }) 
                   opacity: i === index ? 1 : 0,
                 }}
               >
-                <ModeBoard
+                <Board
                   t={t}
-                  mode={mode}
-                  rows={boards[mode]}
+                  kind={kind}
+                  rows={boards[kind]}
                   my_id={user?.id}
                   variant="compact"
                 />

@@ -36,7 +36,7 @@ export function NavMenu() {
 
 
   const links = [
-    { href: "/#modes", label: t.nav_modes },
+    { href: "/#daily", label: t.nav_play },
     { href: "/#how", label: t.nav_how },
     { href: "/leaderboard", label: t.nav_leaderboard },
     { href: "/upload", label: t.nav_upload },

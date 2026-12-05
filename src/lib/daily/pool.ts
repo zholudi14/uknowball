@@ -1,60 +1,53 @@
-// GET /api/pool?mode=luxury: approved player uploads for one mode, as game items.
+// Every photo that can be in a daily set: the sample items plus approved
+// player uploads (server only: these hold the answers).
 //
 // Submissions aren't readable from the browser (they include the answer,
-// the uploader's id and rejected photos), so the server reads them with the
-// secret key and returns only what a round needs.
-// Cached for a minute at the edge: approving a photo shows up within ~1 minute.
+// the uploader's id and rejected photos), so they are read with the secret key.
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import { SAMPLE_ITEMS } from "@/data/sample_items";
 import { is_category } from "@/lib/game/categories";
 import { is_mode, type GameItem } from "@/lib/game/types";
-import { ADMIN_CONFIGURED, create_admin_client } from "@/lib/supabase/admin";
 
 
-// Plenty for now; random picks happen in the browser.
-const MAX_ITEMS = 500;
+// Plenty for now.
+const MAX_UPLOADS = 2000;
 
 
-type PoolRow = {
+type UploadRow = {
   id: string;
   image_path: string;
   era: string | null;
+  mode: string | null;
   category: string | null;
-  collab_brand_ids: number[];
+  collab_brand_ids: number[] | null;
   brand: { name: string } | null;
   uploader: { username: string } | null;
 };
 
 
-export async function GET(request: Request) {
-  const mode = new URL(request.url).searchParams.get("mode") ?? "";
-
-  if (!is_mode(mode)) {
-    return Response.json({ error: "mode" }, { status: 400 });
-  }
-
-  // No secret key (e.g. local without .env.local): sample items only.
-  if (!ADMIN_CONFIGURED) {
-    return Response.json({ items: [] });
-  }
+export function sample_pool(): GameItem[] {
+  return SAMPLE_ITEMS;
+}
 
 
-  const admin = create_admin_client();
-
+// Approved uploads as game items. Any problem: an empty list (samples only).
+export async function upload_pool(admin: SupabaseClient): Promise<GameItem[]> {
   const { data, error } = await admin
     .from("submissions")
-    .select("id, image_path, era, category, collab_brand_ids, brand:brands(name), uploader:profiles!user_id(username)")
+    .select("id, image_path, era, mode, category, collab_brand_ids, brand:brands(name), uploader:profiles!user_id(username)")
     .eq("status", "approved")
-    .eq("mode", mode)
     .order("reviewed_at", { ascending: false })
-    .limit(MAX_ITEMS);
+    .limit(MAX_UPLOADS);
 
   if (error) {
-    console.error("pool: query failed", error);
-    return Response.json({ items: [] }, { status: 500 });
+    console.error("daily: uploads query failed", error);
+    return [];
   }
 
 
-  const rows = data as unknown as PoolRow[];
+  const rows = data as unknown as UploadRow[];
 
 
   // Names of collab brands (an id list has no join, so look them up once).
@@ -70,8 +63,8 @@ export async function GET(request: Request) {
   }
 
 
-  const items: GameItem[] = rows
-    .filter((row) => row.brand)
+  return rows
+    .filter((row) => row.brand && row.mode && is_mode(row.mode))
     .map((row) => ({
       id: `upload_${row.id}`,
       image: admin.storage.from("photos").getPublicUrl(row.image_path).data.publicUrl,
@@ -79,15 +72,9 @@ export async function GET(request: Request) {
       piece: row.era ?? "",
       category: row.category && is_category(row.category) ? row.category : null,
       group: `upload_${row.id}`,
-      modes: [mode],
+      modes: [row.mode as GameItem["modes"][number]],
       credit: row.uploader?.username,
       submission_id: row.id,
       collab: (row.collab_brand_ids ?? []).flatMap((id) => brand_name.get(id) ?? []),
     }));
-
-
-  return Response.json(
-    { items },
-    { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } },
-  );
 }

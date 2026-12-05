@@ -3,7 +3,7 @@
 // Tracks how far the first screen has been scrolled and stores it in
 // CSS variables on <html>:
 //   --hero-fade: 1 = at the top (hero fully visible), 0 = scrolled past.
-//                The hero uses it as opacity; the game modes use (1 - it).
+//                The hero uses it as opacity; today's set uses (1 - it).
 //   --scroll-y:  scroll position in px, for the collage depth effect.
 
 import { useEffect } from "react";

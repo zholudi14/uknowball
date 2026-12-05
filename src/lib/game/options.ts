@@ -1,38 +1,21 @@
-// Builds one game: a set of rounds for a mode, each with 4 brand options.
+// Answer options for one round: the right brand plus 3 wrong ones.
 //
 // Wrong options make sense for the photo: they come from brands in the same
 // mode that make the same kind of piece (sneakers -> brands that make
 // footwear, jeans -> brands that make trousers). See wrong_options().
 //
-// The pool is the sample items plus approved player uploads for the mode
-// (fetched from /api/pool). Up to PLAYER_ROUNDS rounds per game are player
-// photos, so new uploads get seen even while the sample set is much bigger.
+// Server only (src/lib/daily builds the daily set with it): it reads
+// SAMPLE_ITEMS, which hold the answers.
 
 import { brand_makes } from "@/data/brands";
 import { SAMPLE_ITEMS } from "@/data/sample_items";
+import { shuffle } from "@/lib/daily/shuffle";
 import { collab_name } from "@/lib/uploads/types";
 
 import type { GameItem, Mode, Round } from "./types";
 
 
-export const ROUNDS_PER_GAME = 5;
 const OPTIONS_PER_ROUND = 4;
-
-// Player photos per game, at most (fewer if there aren't enough).
-const PLAYER_ROUNDS = 2;
-
-
-function shuffle<T>(items: readonly T[]): T[] {
-  const copy = [...items];
-
-  // Fisher-Yates: every order is equally likely.
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
 
 
 function items_in(mode: Mode, uploads: GameItem[]): GameItem[] {
@@ -89,43 +72,10 @@ export function wrong_options(item: GameItem, mode: Mode, uploads: GameItem[] = 
 }
 
 
-function pick_items(mode: Mode, uploads: GameItem[], count: number): GameItem[] {
-  const used_groups = new Set<string>();
-  const picked: GameItem[] = [];
-
-
-  // Adds random items from the pool until the game has `limit` items.
-  // Items of a group already used are skipped (no piece twice in one game).
-  function take(pool: GameItem[], limit: number) {
-    for (const item of shuffle(pool)) {
-      if (picked.length >= limit) {
-        return;
-      }
-
-      if (used_groups.has(item.group)) {
-        continue;
-      }
-
-      used_groups.add(item.group);
-      picked.push(item);
-    }
-  }
-
-
-  // Player photos first, then fill up from everything.
-  take(uploads.filter((item) => item.modes.includes(mode)), Math.min(PLAYER_ROUNDS, count));
-  take(items_in(mode, uploads), count);
-
-
-  // Mix them, so player photos aren't always the first rounds.
-  return shuffle(picked);
-}
-
-
 // One round's options. A normal piece gets 3 wrong brands.
 // A collab of n brands gets 3 made-up collabs of n other brands each,
 // so every option reads "A × B" and the format doesn't give the answer away.
-function make_round(item: GameItem, mode: Mode, uploads: GameItem[]): Round {
+export function make_round(item: GameItem, mode: Mode, uploads: GameItem[]): Round {
   const size = 1 + (item.collab?.length ?? 0);
   const answer = collab_name(item.brand, item.collab);
 
@@ -139,9 +89,4 @@ function make_round(item: GameItem, mode: Mode, uploads: GameItem[]): Round {
   }
 
   return { item, answer, options: shuffle([answer, ...wrong]) };
-}
-
-
-export function make_game(mode: Mode, uploads: GameItem[] = []): Round[] {
-  return pick_items(mode, uploads, ROUNDS_PER_GAME).map((item) => make_round(item, mode, uploads));
 }

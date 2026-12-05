@@ -1,16 +1,22 @@
 "use client";
 
-// Loads the top players of every game mode (one Supabase call),
-// grouped by mode. Used by the leaderboard page and the home page widget.
+// Loads both leaderboards in one Supabase call (leaderboards()):
+//   "today" -> today's daily set, best score first, then who finished first;
+//   "all"   -> everyone by total score.
+// Used by the leaderboard page and the home page widget.
 
 import { useEffect, useState } from "react";
 
-import type { Mode } from "@/lib/game/types";
 import { create_client, SUPABASE_CONFIGURED } from "@/lib/supabase/client";
 
 
+export const BOARDS = ["today", "all"] as const;
+
+export type BoardKind = (typeof BOARDS)[number];
+
+
 export type BoardRow = {
-  mode: Mode;
+  board: BoardKind;
   rank: number;
   user_id: string;
   username: string;
@@ -20,15 +26,15 @@ export type BoardRow = {
 
 
 // "loading" -> waiting for Supabase, "error" -> the request failed.
-export type Boards = Record<Mode, BoardRow[]> | "loading" | "error";
+export type Boards = Record<BoardKind, BoardRow[]> | "loading" | "error";
 
 
-function empty_boards(): Record<Mode, BoardRow[]> {
-  return { "avant-garde": [], "luxury": [], "everyday": [] };
+function empty_boards(): Record<BoardKind, BoardRow[]> {
+  return { today: [], all: [] };
 }
 
 
-export function useModeBoards(limit: number): Boards {
+export function useBoards(limit: number): Boards {
   const [boards, set_boards] = useState<Boards>(SUPABASE_CONFIGURED ? "loading" : empty_boards());
 
 
@@ -38,7 +44,7 @@ export function useModeBoards(limit: number): Boards {
     }
 
     create_client()
-      .rpc("mode_leaderboards", { p_limit: limit })
+      .rpc("leaderboards", { p_limit: limit })
       .then(({ data, error }) => {
         if (error) {
           set_boards("error");
@@ -48,7 +54,7 @@ export function useModeBoards(limit: number): Boards {
         const grouped = empty_boards();
 
         for (const row of (data as BoardRow[] | null) ?? []) {
-          grouped[row.mode]?.push(row);
+          grouped[row.board]?.push(row);
         }
 
         set_boards(grouped);

@@ -1,7 +1,7 @@
 "use client";
 
 // Upload page: a logged-in player sends a photo of a piece they own
-// (brand, kind of piece, mode, optional era, terms checkbox), then sees their uploads and
+// (brand, kind of piece, optional era, terms checkbox), then sees their uploads and
 // where each one is in review.
 //
 // The photo is shrunk in the browser first (shrink_photo.ts), the player
@@ -19,10 +19,8 @@ import { SecondaryButton } from "@/components/secondary_button";
 import { StickerEditor } from "@/components/sticker_editor";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/turnstile";
 import { TERMS_VERSION } from "@/data/legal";
-import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
-import { MODES, type Mode } from "@/lib/game/types";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { useLanguage } from "@/lib/i18n/language_provider";
 import { create_client } from "@/lib/supabase/client";
@@ -119,7 +117,6 @@ function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploade
   // Main brand first, then collab brands ("" = dropdown not picked yet).
   const [brand_ids, set_brand_ids] = useState<string[]>([""]);
   const [category, set_category] = useState<Category | "">("");
-  const [mode, set_mode] = useState<Mode | "">("");
   const [era, set_era] = useState("");
   const [permission, set_permission] = useState(false);
 
@@ -177,7 +174,6 @@ function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploade
       !photo ? "photo"
       : !brand_id ? "brand"
       : !category ? "category"
-      : !mode ? "mode"
       : !permission ? "permission"
       : TURNSTILE_ENABLED && !token ? "turnstile"
       : null;
@@ -196,7 +192,6 @@ function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploade
     body.append("brand_id", brand_id);
     body.append("collab_brand_ids", JSON.stringify(collab));
     body.append("category", category);
-    body.append("mode", mode);
     body.append("era", era);
     body.append("permission", "yes");
     body.append("terms_version", TERMS_VERSION);
@@ -214,7 +209,6 @@ function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploade
         set_stickers([]);
         set_brand_ids([""]);
         set_category("");
-        set_mode("");
         set_era("");
         set_permission(false);
 
@@ -337,40 +331,6 @@ function UploadForm({ brands, on_uploaded }: { brands: BrandOption[]; on_uploade
       </div>
 
 
-      {/* Mode */}
-      <fieldset className="flex flex-col gap-3">
-        <legend className={`${LABEL} mb-3`}>{t.upload_mode}</legend>
-
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {MODES.map((value) => (
-            <label key={value} className="cursor-pointer">
-              <input
-                type="radio"
-                name="mode"
-                value={value}
-                checked={mode === value}
-                onChange={() => set_mode(value)}
-                className="peer sr-only"
-              />
-
-              <span
-                className="
-                  flex items-baseline gap-2 border border-blood px-4 py-3 font-light
-                  transition-colors duration-150
-                  hover:bg-blood/10
-                  peer-checked:bg-blood peer-checked:text-bone
-                  peer-focus-visible:outline-2 peer-focus-visible:outline-blood
-                "
-              >
-                <span className="font-display text-xl opacity-70">{MODE_NUMBERS[value]}</span>
-                {mode_name(t, value)}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-
       {/* Era */}
       <div className="flex flex-col gap-3">
         <label htmlFor="upload_era" className={LABEL}>{t.upload_era}</label>
@@ -442,7 +402,6 @@ function form_message(t: Dictionary, state: FormState): string {
     small: t.upload_error_small,
     brand: t.upload_error_brand,
     category: t.upload_error_category,
-    mode: t.upload_error_mode,
     stickers: t.upload_error_stickers,
     permission: t.upload_error_permission,
     terms: t.upload_error_terms,

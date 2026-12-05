@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
       : [],
   },
 
+  // The old per-mode game pages (shared links) now open the daily game.
+  async redirects() {
+    return [{ source: "/play/:mode", destination: "/play", permanent: true }];
+  },
+
   // The upload route reads the sticker images from disk to bake them in.
   outputFileTracingIncludes: {
     "/api/uploads": ["./public/images/stickers/*.png"],

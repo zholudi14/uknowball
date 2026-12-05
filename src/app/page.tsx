@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { GameModes } from "@/components/game_modes";
+import { DailySection } from "@/components/daily_section";
 import { Hero } from "@/components/hero";
 import { HeroCollage } from "@/components/hero_collage";
 import { HowToPlay } from "@/components/how_to_play";
 import { ScrollFade } from "@/components/scroll_fade";
+import { SAMPLE_ITEMS } from "@/data/sample_items";
 
 
 // Every photo in public/images/test can appear in the hero collage.
@@ -24,6 +25,15 @@ function get_hero_images() {
 }
 
 
+// Photos for the daily card's carousel: for now, the avant-garde pool.
+// Only the image paths reach the browser (random names, no brands).
+function get_card_images() {
+  return SAMPLE_ITEMS
+    .filter((item) => item.modes.includes("avant-garde"))
+    .map((item) => item.image);
+}
+
+
 export default function Home() {
   const images = get_hero_images();
 
@@ -35,7 +45,7 @@ export default function Home() {
 
       <Hero />
 
-      <GameModes />
+      <DailySection images={get_card_images()} />
 
       <HowToPlay />
     </main>

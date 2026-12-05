@@ -1,9 +1,9 @@
 "use client";
 
 // First screen of the home page: a museum-label style card with the
-// headline over the photo collage, a button down to the game modes,
+// headline over the photo collage, a button down to today's set,
 // and a small scroll hint. Fades out as you scroll.
-// The leaderboard widget is on the second screen (game_modes.tsx).
+// The leaderboard widget is on the second screen (daily_section.tsx).
 
 import Image from "next/image";
 
@@ -15,8 +15,8 @@ export function Hero() {
   const { t } = useLanguage();
 
 
-  function go_to_modes() {
-    document.getElementById("modes")?.scrollIntoView({ behavior: "smooth" });
+  function go_to_daily() {
+    document.getElementById("daily")?.scrollIntoView({ behavior: "smooth" });
   }
 
 
@@ -52,7 +52,7 @@ export function Hero() {
         </div>
 
 
-        <SecondaryButton onClick={go_to_modes}>
+        <SecondaryButton onClick={go_to_daily}>
           {t.hero_cta}
         </SecondaryButton>
       </div>

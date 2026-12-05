@@ -1,13 +1,11 @@
 "use client";
 
-// One leaderboard per game mode, side by side on the same page.
-// Ranked by total score in that mode. Rank 1 is shown as the mode's champion.
+// Two leaderboards side by side: today's daily set and all time.
 
-import { ModeBoard } from "@/components/mode_board";
+import { Board } from "@/components/board";
 import { useAuth } from "@/lib/auth/auth_provider";
-import { MODES } from "@/lib/game/types";
 import { useLanguage } from "@/lib/i18n/language_provider";
-import { useModeBoards } from "@/lib/leaderboard/use_mode_boards";
+import { BOARDS, useBoards } from "@/lib/leaderboard/use_boards";
 
 
 const LIMIT = 10;
@@ -16,7 +14,7 @@ const LIMIT = 10;
 export function LeaderboardView() {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const boards = useModeBoards(LIMIT);
+  const boards = useBoards(LIMIT);
 
 
   return (
@@ -32,13 +30,13 @@ export function LeaderboardView() {
 
 
       {typeof boards === "object" && (
-        <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-8">
-          {MODES.map((mode) => (
-            <ModeBoard
-              key={mode}
+        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-8">
+          {BOARDS.map((kind) => (
+            <Board
+              key={kind}
               t={t}
-              mode={mode}
-              rows={boards[mode]}
+              kind={kind}
+              rows={boards[kind]}
               my_id={user?.id}
             />
           ))}

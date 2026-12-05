@@ -11,7 +11,6 @@ export type UploadErrorCode =
   | "small"         // shorter side under MIN_SIDE
   | "brand"
   | "category"
-  | "mode"
   | "stickers"      // sticker list broken or covers too much
   | "permission"    // terms box not ticked
   | "terms"         // terms changed since the page loaded

@@ -14,7 +14,6 @@ import { useCallback, useEffect, useState } from "react";
 
 import { ReportsList } from "@/components/admin_reports";
 import { BrandPicker, split_brands, type BrandOption } from "@/components/brand_picker";
-import { MODE_NUMBERS, mode_name } from "@/components/mode_board";
 import { useAuth } from "@/lib/auth/auth_provider";
 import { CATEGORIES, category_name, type Category } from "@/lib/game/categories";
 import { MODES, type Mode } from "@/lib/game/types";
@@ -430,7 +429,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
 
 
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm uppercase tracking-[0.2em] font-light">{t.upload_mode}</legend>
+          <legend className="mb-2 text-sm uppercase tracking-[0.2em] font-light">{t.admin_mode}</legend>
 
           <div className="flex flex-wrap gap-2">
             {MODES.map((value) => (
@@ -452,8 +451,7 @@ function ReviewCard({ row, brands, on_reviewed }: {
                     peer-focus-visible:outline-2 peer-focus-visible:outline-blood
                   "
                 >
-                  <span className="font-display opacity-70">{MODE_NUMBERS[value]}</span>
-                  {mode_name(t, value)}
+                  {value}
                 </span>
               </label>
             ))}

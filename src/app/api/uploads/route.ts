@@ -1,7 +1,7 @@
 // POST /api/uploads: a logged-in player sends one photo for review.
 //
 // Form fields: photo (file), brand_id (main brand), collab_brand_ids (JSON list of
-// other brand ids for a collaboration, may be empty), category, mode, era (optional), permission ("yes"),
+// other brand ids for a collaboration, may be empty), category, era (optional), permission ("yes"),
 // terms_version, turnstile (anti-spam token), stickers (JSON, see stickers.ts).
 //
 // The server bakes the stickers in and re-encodes the photo with Sharp
@@ -15,7 +15,6 @@ import { randomUUID } from "node:crypto";
 
 import { TERMS_VERSION } from "@/data/legal";
 import { is_category } from "@/lib/game/categories";
-import { is_mode } from "@/lib/game/types";
 import { ADMIN_CONFIGURED, create_admin_client } from "@/lib/supabase/admin";
 import { create_client } from "@/lib/supabase/server";
 import { PhotoError, process_photo } from "@/lib/uploads/process_photo";
@@ -88,12 +87,6 @@ export async function POST(request: Request) {
 
   if (!is_category(category)) {
     return fail("category", 400);
-  }
-
-  const mode = read_text(form, "mode") ?? "";
-
-  if (!is_mode(mode)) {
-    return fail("mode", 400);
   }
 
   const era = (read_text(form, "era") ?? "").trim().slice(0, 40) || null;
@@ -183,7 +176,7 @@ export async function POST(request: Request) {
       collab_brand_ids,
       category,
       era,
-      mode,
+      // No mode: the admin picks it in review (players never see modes).
       image_path,
       width: processed.width,
       height: processed.height,

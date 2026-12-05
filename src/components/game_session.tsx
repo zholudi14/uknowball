@@ -1,101 +1,102 @@
 "use client";
 
-// One full game: 5 rounds, then a result screen.
-// Each round shows a photo and 4 brands. After answering, the right brand
-// is revealed with a short description of the piece.
+// Today's daily game: 5 rounds, the same for every player, then a result screen.
+// Each round shows a photo and 4 brands. The server checks the answer and only
+// then sends the right brand, a short description and the uploader's credit.
 // Keyboard: 1-4 to answer, Enter for the next round.
 //
-// Approved player uploads for the mode are fetched first (/api/pool) and
-// mixed into the rounds; their uploader is credited after answering.
+// Logged in: answers are saved on the server, so a reload (or another device)
+// continues where the player stopped, and a finished set can't be played again.
+// Guests: progress is kept in this browser (src/lib/daily/local.ts).
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import { Countdown } from "@/components/countdown";
 import { ReportForm } from "@/components/report_form";
 import { SecondaryButton } from "@/components/secondary_button";
 import { useAuth } from "@/lib/auth/auth_provider";
 import type { Profile } from "@/lib/auth/types";
-import { create_client } from "@/lib/supabase/client";
-import { make_game } from "@/lib/game/make_game";
-import type { GameItem, Mode, Round } from "@/lib/game/types";
+import type { AnswerResponse, DailyView, Reveal } from "@/lib/daily/types";
+import { useDaily } from "@/lib/daily/use_daily";
 import { useLanguage } from "@/lib/i18n/language_provider";
-import type { Dictionary } from "@/lib/i18n/dictionary";
 
 
-type GameSessionProps = {
-  mode: Mode;
-};
-
-
-const MODE_NAME_KEY: Record<Mode, keyof Dictionary> = {
-  "avant-garde": "mode_avant_garde",
-  "luxury": "mode_luxury",
-  "everyday": "mode_everyday",
-};
-
-
-export function GameSession({ mode }: GameSessionProps) {
+export function GameSession() {
   const { t } = useLanguage();
+  const { set_profile } = useAuth();
+  const { state, add_reveal } = useDaily();
 
-  // Rounds are random, so they are made in the browser after the page loads.
-  const [rounds, set_rounds] = useState<Round[] | null>(null);
-  const [index, set_index] = useState(0);
-  const [answers, set_answers] = useState<string[]>([]);
+  // The round on screen. Starts at the first unanswered round once loaded.
+  const [index, set_index] = useState<number | null>(null);
 
-  // Player uploads for this mode, loaded once and reused for "Play again".
-  const uploads = useRef<GameItem[]>([]);
-
-
-  const start_game = useCallback(() => {
-    set_rounds(make_game(mode, uploads.current));
-    set_index(0);
-    set_answers([]);
-  }, [mode]);
+  // The option sent to the server, while waiting for its answer.
+  const [pending, set_pending] = useState<string | null>(null);
+  const [error, set_error] = useState<"failed" | "day_over" | null>(null);
 
 
-  useEffect(() => {
-    let cancelled = false;
+  const ready = state.status === "ready";
+  const view = ready ? state.view : null;
+  const reveals = ready ? state.reveals : [];
 
-    load_uploads(mode).then((items) => {
-      if (!cancelled) {
-        uploads.current = items;
-        start_game();
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [mode, start_game]);
+  if (ready && index === null) {
+    set_index(Math.min(state.reveals.length, state.view.rounds.length));
+  }
 
 
-  const finished = rounds !== null && index >= rounds.length;
-  const round = rounds && !finished ? rounds[index] : null;
-  const chosen = answers[index];
-  const answered = chosen !== undefined;
+  const total = view?.rounds.length ?? 0;
+  const finished = view !== null && index !== null && index >= total;
+  const round = view && index !== null && !finished ? view.rounds[index] : null;
+  const revealed = index !== null ? reveals[index] : undefined;
 
-  const results = rounds
-    ? answers.map((answer, i) => answer === rounds[i].answer)
-    : [];
-
+  const results = reveals.map((reveal) => reveal.correct);
   const score = results.filter(Boolean).length;
 
 
-  const answer = useCallback((brand: string) => {
-    if (!round || answered) {
+  const answer = useCallback(async (choice: string) => {
+    if (!view || index === null || !round || revealed || pending) {
       return;
     }
 
-    set_answers((list) => [...list, brand]);
-  }, [round, answered]);
+    set_pending(choice);
+    set_error(null);
+
+    try {
+      const response = await fetch("/api/daily/answer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ day: view.day, round: index, choice }),
+        signal: AbortSignal.timeout(10_000),
+      });
+
+      const data = (await response.json()) as AnswerResponse & { error?: string };
+
+      if (!response.ok) {
+        set_error(data.error === "day_over" ? "day_over" : "failed");
+        return;
+      }
+
+      const { profile, ...reveal } = data;
+
+      add_reveal(reveal as Reveal);
+
+      if (profile) {
+        set_profile(profile as Profile);
+      }
+    } catch {
+      set_error("failed");
+    } finally {
+      set_pending(null);
+    }
+  }, [view, index, round, revealed, pending, add_reveal, set_profile]);
 
 
   const next = useCallback(() => {
-    if (answered) {
-      set_index((value) => value + 1);
+    if (revealed) {
+      set_index((value) => (value ?? 0) + 1);
     }
-  }, [answered]);
+  }, [revealed]);
 
 
   // Keyboard shortcuts.
@@ -134,14 +135,13 @@ export function GameSession({ mode }: GameSessionProps) {
   }, [round, answer, next]);
 
 
-  const mode_name = String(t[MODE_NAME_KEY[mode]]);
-
-
-  // Loading
-  if (!rounds) {
+  // Loading or failed
+  if (state.status !== "ready" || index === null) {
     return (
       <main className="flex flex-1 items-center justify-center px-6 py-24">
-        <p className="text-blood font-light">{t.game_loading}</p>
+        <p className="text-blood font-light">
+          {state.status === "error" ? t.daily_error : t.game_loading}
+        </p>
       </main>
     );
   }
@@ -149,33 +149,28 @@ export function GameSession({ mode }: GameSessionProps) {
 
   // Result screen
   if (finished) {
-    return (
-      <GameResult
-        mode={mode}
-        mode_name={mode_name}
-        results={results}
-        score={score}
-        on_play_again={start_game}
-      />
-    );
+    return <GameResult view={view!} results={results} score={score} signed_in={state.signed_in} />;
   }
+
+
+  const chosen = revealed?.choice ?? pending ?? undefined;
 
 
   // Round screen
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-10">
-      {/* Top bar: mode, round counter, progress, score */}
+      {/* Top bar: set number, round counter, progress, score */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-blood/40 pb-4 text-blood">
         <div>
-          <p className="font-display font-light text-4xl leading-none">{mode_name}</p>
+          <p className="font-display font-light text-4xl leading-none">uknowball #{view!.number}</p>
 
           <p className="mt-2 text-sm uppercase tracking-[0.25em] font-light">
-            {t.game_round} {index + 1} / {rounds.length}
+            {t.game_round} {index + 1} / {total}
           </p>
         </div>
 
         <div className="flex items-center gap-6">
-          <Progress results={results} total={rounds.length} current={index} />
+          <Progress results={results} total={total} current={index} />
 
           <p className="text-sm uppercase tracking-[0.25em] font-light">
             {t.game_score} {score}
@@ -188,8 +183,8 @@ export function GameSession({ mode }: GameSessionProps) {
         {/* Photo */}
         <div className="relative mx-auto aspect-[3/4] w-full max-w-sm border-8 border-bone bg-bone">
           <Image
-            key={round!.item.id}
-            src={round!.item.image}
+            key={round!.image}
+            src={round!.image}
             alt=""
             fill
             preload
@@ -198,9 +193,9 @@ export function GameSession({ mode }: GameSessionProps) {
           />
 
           {/* Credit for player photos, shown once the answer is out. */}
-          {answered && round!.item.credit && (
+          {revealed?.credit && (
             <p className="absolute top-full -right-2 mt-4 text-sm font-light text-blood">
-              {t.game_photo_by} @{round!.item.credit}
+              {t.game_photo_by} @{revealed.credit}
             </p>
           )}
         </div>
@@ -212,14 +207,15 @@ export function GameSession({ mode }: GameSessionProps) {
             {t.game_question}
           </h1>
 
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-3" aria-busy={pending !== null}>
             {round!.options.map((brand, i) => (
               <li key={brand}>
                 <AnswerOption
                   brand={brand}
                   number={i + 1}
-                  answered={answered}
-                  is_correct={brand === round!.answer}
+                  answered={revealed !== undefined}
+                  waiting={pending !== null}
+                  is_correct={brand === revealed?.answer}
                   is_chosen={brand === chosen}
                   on_choose={() => answer(brand)}
                 />
@@ -230,23 +226,29 @@ export function GameSession({ mode }: GameSessionProps) {
 
           {/* Reveal after answering */}
           <div aria-live="polite" className="min-h-28 text-blood">
-            {answered && (
+            {error && (
+              <p className="font-light">
+                {error === "day_over" ? t.daily_day_over : t.daily_answer_error}
+              </p>
+            )}
+
+            {revealed && (
               <div className="flex flex-col items-start gap-4 animate-[photo-in_300ms_ease-out_both]">
                 <p className="font-light leading-relaxed">
-                  {chosen === round!.answer
+                  {revealed.correct
                     ? t.game_correct
-                    : `${t.game_wrong} ${round!.answer}.`}
+                    : `${t.game_wrong} ${revealed.answer}.`}
                   {" "}
-                  <span className="italic">{round!.item.piece}</span>
+                  <span className="italic">{revealed.piece}</span>
                 </p>
 
                 <SecondaryButton onClick={next} autoFocus>
-                  {index + 1 < rounds.length ? t.game_next : t.game_finish}
+                  {index + 1 < total ? t.game_next : t.game_finish}
                 </SecondaryButton>
 
                 {/* Player photos can be reported (wrong brand, tag visible, ...). */}
-                {round!.item.submission_id && (
-                  <ReportForm key={round!.item.id} t={t} submission_id={round!.item.submission_id} />
+                {revealed.submission_id && (
+                  <ReportForm key={revealed.submission_id} t={t} submission_id={revealed.submission_id} />
                 )}
               </div>
             )}
@@ -258,37 +260,21 @@ export function GameSession({ mode }: GameSessionProps) {
 }
 
 
-// Approved uploads for a mode. Any problem just means a game of sample photos.
-async function load_uploads(mode: Mode): Promise<GameItem[]> {
-  try {
-    const response = await fetch(`/api/pool?mode=${mode}`, { signal: AbortSignal.timeout(5000) });
-
-    if (!response.ok) {
-      return [];
-    }
-
-    const { items } = (await response.json()) as { items?: GameItem[] };
-
-    return items ?? [];
-  } catch {
-    return [];
-  }
-}
-
-
 type AnswerOptionProps = {
   brand: string;
   number: number;
   answered: boolean;
+  waiting: boolean;
   is_correct: boolean;
   is_chosen: boolean;
   on_choose: () => void;
 };
 
 
-// Before answering: a normal SecondaryButton.
-// After: a still block showing the right answer (filled) and a wrong pick (crossed out).
-function AnswerOption({ brand, number, answered, is_correct, is_chosen, on_choose }: AnswerOptionProps) {
+// Before answering: a normal SecondaryButton (locked while the answer is checked,
+// with the pick outlined). After: a still block showing the right answer (filled)
+// and a wrong pick (crossed out).
+function AnswerOption({ brand, number, answered, waiting, is_correct, is_chosen, on_choose }: AnswerOptionProps) {
   const label = (
     <span className="flex w-full items-center gap-4">
       <span className="text-sm opacity-60">{number}</span>
@@ -299,7 +285,11 @@ function AnswerOption({ brand, number, answered, is_correct, is_chosen, on_choos
 
   if (!answered) {
     return (
-      <SecondaryButton className="w-full text-left" onClick={on_choose}>
+      <SecondaryButton
+        className={`w-full text-left ${waiting && is_chosen ? "outline-2 outline-blood" : ""}`}
+        disabled={waiting}
+        onClick={on_choose}
+      >
         {label}
       </SecondaryButton>
     );
@@ -357,48 +347,23 @@ function Progress({ results, total, current }: ProgressProps) {
 
 
 type GameResultProps = {
-  mode: Mode;
-  mode_name: string;
+  view: DailyView;
   results: boolean[];
   score: number;
-  on_play_again: () => void;
+  signed_in: boolean;
 };
 
 
-function GameResult({ mode, mode_name, results, score, on_play_again }: GameResultProps) {
+function GameResult({ view, results, score, signed_in }: GameResultProps) {
   const { t } = useLanguage();
-  const { configured, user, profile, set_profile } = useAuth();
+  const { configured, profile } = useAuth();
   const [copied, set_copied] = useState(false);
-  const [save_state, set_save_state] = useState<"idle" | "saved" | "error">("idle");
-  const saved_once = useRef(false);
-
-
-  // Logged in: save this game once (the server updates score and streak).
-  useEffect(() => {
-    if (!configured || !user || saved_once.current) {
-      return;
-    }
-
-    saved_once.current = true;
-
-    create_client()
-      .rpc("record_game", { p_mode: mode, p_score: score, p_total: results.length })
-      .then(({ data, error }) => {
-        if (error) {
-          set_save_state("error");
-          return;
-        }
-
-        set_profile(data as Profile);
-        set_save_state("saved");
-      });
-  }, [configured, user, mode, score, results.length, set_profile]);
 
 
   async function share() {
     const squares = results.map((right) => (right ? "■" : "□")).join("");
-    const url = `${window.location.origin}/play/${mode}`;
-    const text = `uknowball · ${mode_name} ${score}/${results.length}\n${squares}`;
+    const url = window.location.origin;
+    const text = `uknowball #${view.number} · ${score}/${results.length}\n${squares}`;
 
     try {
       if (navigator.share) {
@@ -418,7 +383,7 @@ function GameResult({ mode, mode_name, results, score, on_play_again }: GameResu
   return (
     <main className="flex flex-1 items-center justify-center px-6 py-16">
       <div className="flex w-full max-w-md flex-col items-center border border-blood bg-bone/85 px-8 py-12 text-center text-blood backdrop-blur-sm">
-        <p className="text-sm uppercase tracking-[0.3em] font-light">{mode_name}</p>
+        <p className="text-sm uppercase tracking-[0.3em] font-light">uknowball #{view.number}</p>
 
         <h1 className="mt-3 font-display font-light text-5xl">{t.result_title}</h1>
 
@@ -434,20 +399,18 @@ function GameResult({ mode, mode_name, results, score, on_play_again }: GameResu
         </div>
 
 
-        {/* Saved to profile, or a nudge to log in */}
+        {/* Streak, or a nudge to log in */}
         {configured && (
-          <p aria-live="polite" className="mt-6 text-sm font-light">
-            {save_state === "saved" && profile && (
+          <p className="mt-6 text-sm font-light">
+            {signed_in && profile && (
               <>
                 {t.result_saved} {profile.current_streak} {t.profile_days}
               </>
             )}
 
-            {save_state === "error" && t.result_save_error}
-
-            {!user && (
+            {!signed_in && (
               <Link
-                href={`/login?next=/play/${mode}`}
+                href="/login?next=/play"
                 className="underline underline-offset-4 decoration-1 hover:decoration-2"
               >
                 {t.result_login}
@@ -457,18 +420,24 @@ function GameResult({ mode, mode_name, results, score, on_play_again }: GameResu
         )}
 
 
+        <Countdown until={view.resets_at} className="mt-6 font-light" />
+
+
         <div className="mt-10 flex w-full flex-col gap-3">
           <SecondaryButton className="w-full" onClick={share}>
             {copied ? t.result_copied : t.result_share}
           </SecondaryButton>
 
-          <SecondaryButton className="w-full" onClick={on_play_again}>
-            {t.result_again}
-          </SecondaryButton>
+          <Link
+            href="/leaderboard"
+            className="mt-2 font-light underline underline-offset-4 decoration-1 hover:decoration-2"
+          >
+            {t.result_leaderboard}
+          </Link>
 
           <Link
-            href="/#modes"
-            className="mt-2 font-light underline underline-offset-4 decoration-1 hover:decoration-2"
+            href="/"
+            className="font-light underline underline-offset-4 decoration-1 hover:decoration-2"
           >
             {t.result_back}
           </Link>
