@@ -129,9 +129,15 @@ A web game: the player is shown a photo of an archive fashion piece and picks th
    - Answer options are no longer a hand-written list: a mode's options are the brands with at least one photo in that mode (mode_brands() in src/lib/game/options.ts), so every option can also be the answer.
    - Mode thumbnails: avant-garde unchanged, luxury = Chanel suit, everyday = worn Levi's 501s.
 2. **More brands and photos per mode.** First pass done 2026-11-21 (60 CC-licensed Wikimedia Commons photos, logos and labels blurred).
-   - Now: avant-garde 64 photos / 27 brands, luxury 36 / 24, everyday 20 / 18 (Vans, Adidas, New Balance and Timberland removed 2026-12-01: logo is the design).
+   - Now: avant-garde 48 photos / 28 brands, luxury 30 / 24, everyday 29 / 18 (Vans, Adidas, New Balance and Timberland removed 2026-12-01: logo is the design).
    - Most new brands have one photo each. Next: more photos per brand.
-   - No open-licensed photos found yet for: Ann Demeulemeester, Helmut Lang, Number (N)ine, CCP, BBS, Miu Miu, Dior Homme, Fred Perry, Champion, and the streetwear brands.
+   - No open-licensed photos found yet for: Ann Demeulemeester, Number (N)ine, CCP, BBS, Miu Miu, Fred Perry, Champion, and the streetwear brands.
+   - Done 2026-12-07: menswear balance. The sample set is about 70% menswear, 30% womenswear (75 / 32 of 107).
+     - 33 men's photos added (CC BY / BY-SA / CC0 from Flickr and Wikimedia Commons; many from the reseller account "Menswear Market" on Flickr, CC BY 2.0). 46 women's photos removed.
+     - Women's pieces stay mainly for brands with no open-licensed men's photo found (CDG, Issey Miyake, Chanel, Schiaparelli...). Keep the 70/30 balance when adding photos.
+     - Dior photos are Hedi Slimane era Dior Homme only (brand shown as "Dior"). Only two so far: a suit and the coated skinny jeans.
+     - Skipped: Undercover "Twin Peaks at Nordstrom" Flickr photos (re-posted Nordstrom product shots, license not trustworthy) and anything where a logo pattern is the design (Burberry check, Gucci horsebit / GG).
+     - p_981a98da0c.webp (old moschino_01) is no longer in the game but was kept because it is in the 2026-12-07 daily set. Delete it and its credits entry from 2026-12-08.
    - Main source: player uploads (step 3). Until then: more CC-licensed photos and the admin's own pieces.
 3. **"No name" pieces.** A piece that looks designer but is an unbranded or no-name brand. Makes rounds harder and more fun.
    - Open questions:

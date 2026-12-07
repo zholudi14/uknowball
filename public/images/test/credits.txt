@@ -1,6 +1,6 @@
 PHOTO CREDITS - uknowball
 
-All photos come from Wikimedia Commons and are used under the license listed for each.
+All photos come from Wikimedia Commons or Flickr and are used under the license listed for each.
 
 Changes made to every photo:
   - cropped or padded to a 3:4 portrait (noted per photo), resized to 675 x 900 px,
@@ -14,41 +14,17 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
 
 ------------------------------------------------------------------------
 
-  Title:    Comme des Garçons dress in red, white and blue
-  Author:   Peloponnesian Folklore Foundation
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Comme_des_Gar%C3%A7ons_dress_in_red,_white_and_blue.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Jumper dress by Rei Kawakubo for Comme des Garcons, 1983-84
   Author:   Photographer working for Rhode Island School of Design Museum of Art
   License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
   Source:   https://commons.wikimedia.org/wiki/File:Jumper_dress_by_Rei_Kawakubo_for_Comme_des_Garcons,_1983-84.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    1997 Comme des Garçons white dress
-  Author:   we-make-money-not-art
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:1997_Comme_des_Gar%C3%A7ons_white_dress.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Lumps and Bumps, Collection SS 1997. Comme des Garçons
   Author:   we-make-money-not-art
   License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
   Source:   https://commons.wikimedia.org/wiki/File:Lumps_and_Bumps,_Collection_SS_1997._Comme_des_Gar%C3%A7ons.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Comme des Garcons at the Met 01
-  Author:   vi_britannia57
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Comme_des_Garcons_at_the_Met_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    2008 shirt by Rei Kawakubo for Comme des Garçons, hairstyles print 01
-  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2008_shirt_by_Rei_Kawakubo_for_Comme_des_Gar%C3%A7ons,_hairstyles_print_01.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    Raf Simons black cotton cape for a man, Autumn-Winter 1999-2000 01
   Author:   Staff photographer, Rhode Island School of Design Museum of Art
@@ -86,12 +62,6 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:Raf_Simons_Bodysnatcher_pants,_Autumn_Winter_2004-2005_02.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    2008 Rick Owens woman's jacket, leather, cotton, and rayon 01
-  Author:   Staff photographer for Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2008_Rick_Owens_woman%27s_jacket,_leather,_cotton,_and_rayon_01.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    2015 Rick Owens man's jumpsuit, Sphinx collection, cashmere knit 01
   Author:   Staff photographer for Rhode Island School of Design Museum of Art
   License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
@@ -127,54 +97,6 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
   Source:   https://commons.wikimedia.org/wiki/File:Rick_Owens_Dunk.png
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-  Title:    A dress by Alexander McQueen, Savage Beauty at V&A
-  Author:   Isabell Schulz ( photos · photo sets )
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:A_dress_by_Alexander_McQueen,_Savage_Beauty_at_V%26A.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    A dress by Alexander McQueen, back view, Savage Beauty at V&A
-  Author:   Isabell Schulz ( photos · photo sets )
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:A_dress_by_Alexander_McQueen,_back_view,_Savage_Beauty_at_V%26A.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Alexander McQueen - Rendezvous Exhibit 2 - by Ralph Perez
-  Author:   ralphsanchez
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Alexander_McQueen_-_Rendezvous_Exhibit_2_-_by_Ralph_Perez.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Alexander McQueen - Rendezvous Exhibit by Ralph Sanchez (eye dress)
-  Author:   ralphsanchez
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Alexander_McQueen_-_Rendezvous_Exhibit_by_Ralph_Sanchez_(eye_dress).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    1957 Balenciaga chemise or sack dress, black bouclé wool 01
-  Author:   Staff photographer, Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:1957_Balenciaga_chemise_or_sack_dress,_black_boucl%C3%A9_wool_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Babydoll dress by Balenciaga, 1958
-  Author:   Regan Vercruysse
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Babydoll_dress_by_Balenciaga,_1958.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Balenciaga Museoa exhibit 04
-  Author:   Kippelboy
-  License:  CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Balenciaga_Museoa_exhibit_04.JPG
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Balenciaga Museoa exhibit 08
-  Author:   Kippelboy
-  License:  CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Balenciaga_Museoa_exhibit_08.JPG
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Green Barbour Endurance jacket
   Author:   Robert Sheie, Menswear Market
   License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
@@ -187,89 +109,17 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:2008_Dries_van_Noten_coat,_Orbis-printed_silk_by_Jakob_Schlaepfer.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    2008 Dries van Noten dress, printed silk 01
-  Author:   Staff photographer, Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2008_Dries_van_Noten_dress,_printed_silk_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Dries van Noten ensemble (51461)
-  Author:   Rhododendrites
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Dries_van_Noten_ensemble_(51461).jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Dries van Noten ensemble (51462)
-  Author:   Rhododendrites
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Dries_van_Noten_ensemble_(51462).jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Dries van Noten ensemble (51496)
-  Author:   Rhododendrites
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Dries_van_Noten_ensemble_(51496).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Black pleated polyester ensemble by Issey Miyake, 2004
-  Author:   Peloponnesian Folklore Foundation
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Black_pleated_polyester_ensemble_by_Issey_Miyake,_2004.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Gunpowder Dress by Cai Guo-Qiang for Issey Miyake, printed polyester, 1998 01
   Author:   Photographer from the Rhode Island School of Design Museum of Art
   License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
   Source:   https://commons.wikimedia.org/wiki/File:Gunpowder_Dress_by_Cai_Guo-Qiang_for_Issey_Miyake,_printed_polyester,_1998_01.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    Issey Miyake gown
-  Author:   ellenm1
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Issey_Miyake_gown.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Issey Miyake, Summer 1984 - Indigo Batik Dress 01
-  Author:   Photographer from the Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Issey_Miyake,_Summer_1984_-_Indigo_Batik_Dress_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Issey miyake, due completi in poliestere plissettato, 1995
   Author:   Sailko
   License:  CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
   Source:   https://commons.wikimedia.org/wiki/File:Issey_miyake,_due_completi_in_poliestere_plissettato,_1995.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    1996 Jean-Paul Gaultier pantsuit, Spring-Summer collection, optical stripe illusion 01
-  Author:   Staff photographer, Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:1996_Jean-Paul_Gaultier_pantsuit,_Spring-Summer_collection,_optical_stripe_illusion_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Gaultier cone-bra dress (24216)
-  Author:   Rhododendrites
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Gaultier_cone-bra_dress_(24216).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Jean Paul Gaultier Kunsthal Rotterdam (8556755551)
-  Author:   FaceMePLS from The Hague, The Netherlands
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_Kunsthal_Rotterdam_(8556755551).jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Jean Paul Gaultier Kunsthal Rotterdam (8556756925)
-  Author:   FaceMePLS from The Hague, The Netherlands
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_Kunsthal_Rotterdam_(8556756925).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Jean Paul Gaultier Kunsthal Rotterdam (8556757589)
-  Author:   FaceMePLS from The Hague, The Netherlands
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_Kunsthal_Rotterdam_(8556757589).jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    Jeans MET 1978.175.1 F
   Author:   Levi Strauss & Co.
@@ -289,35 +139,11 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:Levi%27s_501.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    1997 Maison Martin Margiela white dress and red coat, Winter 1997-98 collection 2
-  Author:   we-make-money-not-art
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:1997_Maison_Martin_Margiela_white_dress_and_red_coat,_Winter_1997-98_collection_2.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    2001 Maison Margiela top made from white cotton gloves 01
   Author:   Staff photographer, Rhode Island School of Design Museum of Art
   License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
   Source:   https://commons.wikimedia.org/wiki/File:2001_Maison_Margiela_top_made_from_white_cotton_gloves_01.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    2005 Autumn-Winter Maison Margiela 'Artisanal' top, made from nylon stockings 01
-  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2005_Autumn-Winter_Maison_Margiela_%27Artisanal%27_top,_made_from_nylon_stockings_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    2009 Maison Martin Margiela dress
-  Author:   Helena
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2009_Maison_Martin_Margiela_dress.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    2012 Maison Margiela evening dress, sequins and fringe, Spring-Summer collection 01
-  Author:   Staff photographer, Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:2012_Maison_Margiela_evening_dress,_sequins_and_fringe,_Spring-Summer_collection_01.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    Franco moschino, giacchino collezione cruise me baby, con veduta di firenze, in paillettes, perline e seta, p-e 1993, 01
   Author:   Sailko
@@ -325,76 +151,16 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:Franco_moschino,_giacchino_collezione_cruise_me_baby,_con_veduta_di_firenze,_in_paillettes,_perline_e_seta,_p-e_1993,_01.jpg
   Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    Moschino Green Coat (1417077841)
-  Author:   Housing Works Thrift Shops from New York, NY, USA
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Moschino_Green_Coat_(1417077841).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Moschino Pleather Skirt (3148704288)
-  Author:   Housing Works Thrift Shops from New York, NY, USA
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Moschino_Pleather_Skirt_(3148704288).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    1981 Vivienne Westwood and Malcolm McLaren dress and sash, Pirates collection
-  Author:   Staff photographer, Rhode Island School of Design Museum of Art
-  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
-  Source:   https://commons.wikimedia.org/wiki/File:1981_Vivienne_Westwood_and_Malcolm_McLaren_dress_and_sash,_Pirates_collection.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Evening dress inspired by Queen Elizabeth the first Westwood 1997
-  Author:   Mx Lucy
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Evening_dress_inspired_by_Queen_Elizabeth_the_first_Westwood_1997.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    V&A- Vivienne Westwood Watteau evening dress 1996
-  Author:   moorina
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:V%26A-_Vivienne_Westwood_Watteau_evening_dress_1996.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Vivienne Westwood "Anglomania" dress
-  Author:   Peloponnesian Folklore Foundation
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_%22Anglomania%22_dress.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Vivienne Westwood Harris Tweed Suit 1998
   Author:   Sargoth
   License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
   Source:   https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_Harris_Tweed_Suit_1998.JPG
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    Yohji Yamamoto 1991
-  Author:   Manuelarosi
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Yohji_Yamamoto_1991.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Yohji Yamamoto dress
-  Author:   Museum at FIT
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Yohji_Yamamoto_dress.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Yohji Yamamoto polyester gown 1998
-  Author:   ellenm1
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Yohji_Yamamoto_polyester_gown_1998.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Yohji yamamoto, giacca maschile omaggio a mirò, a-i 1991-92 (massa lombarda RA, archivi mazzini) 01
   Author:   Francesco Bini
   License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
   Source:   https://commons.wikimedia.org/wiki/File:Yohji_yamamoto,_giacca_maschile_omaggio_a_mir%C3%B2,_a-i_1991-92_(massa_lombarda_RA,_archivi_mazzini)_01.jpg
-  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Youji yamamoto, completo di giacca e gonna in lana e seta, a-i 2003-2004
-  Author:   Sailko
-  License:  CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
-  Source:   https://commons.wikimedia.org/wiki/File:Youji_yamamoto,_completo_di_giacca_e_gonna_in_lana_e_seta,_a-i_2003-2004.jpg
   Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    Carhartt Hooded Jacket (9808828856)
@@ -499,35 +265,11 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:Chanel_suit_designed_by_Gaston_Berthelet_for_Chanel,_Fall-Winter_1972-3.jpg
   Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
 
-  Title:    Pink silk dress by Christian Dior, Paris, Spring 1948
-  Author:   Laura Blanchard from Philadelphia, USA
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-  Source:   https://commons.wikimedia.org/wiki/File:Pink_silk_dress_by_Christian_Dior,_Paris,_Spring_1948.jpg
-  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Yves Saint Laurent evening dress
-  Author:   Museum at FIT
-  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
-  Source:   https://commons.wikimedia.org/wiki/File:Yves_Saint_Laurent_evening_dress.jpg
-  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
-
   Title:    Givenchy evening dress, Fall 1982. White sequins and black net
   Author:   Laura Blanchard
   License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
   Source:   https://commons.wikimedia.org/wiki/File:Givenchy_evening_dress,_Fall_1982._White_sequins_and_black_net.jpg
   Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Gucci ensemble (24177p)
-  Author:   Rhododendrites
-  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0
-  Source:   https://commons.wikimedia.org/wiki/File:Gucci_ensemble_(24177p).jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    Gianni Versace evening dress vintage
-  Author:   ellenm1
-  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0
-  Source:   https://commons.wikimedia.org/wiki/File:Gianni_Versace_evening_dress_vintage.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    Valentino's Dress in the textile museum
   Author:   3aiclil1
@@ -595,12 +337,6 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Source:   https://commons.wikimedia.org/wiki/File:Fendi_tie_(2).jpg
   Modified: yes - cropped to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
 
-  Title:    Pair of shoes, silver leather wedges, Prada, Italy, 2005
-  Author:   Prada, photo: Victoria and Albert Museum
-  License:  CC BY 4.0 - https://creativecommons.org/licenses/by/4.0
-  Source:   https://commons.wikimedia.org/wiki/File:Pair_of_shoes,_silver_leather_wedges,_Prada,_Italy,_2005.jpg
-  Modified: yes - padded with the photo's own background color to 3:4, brand logo/label blurred, resized, converted to WebP, shown in black and white
-
   Title:    Kelly Bag
   Author:   Wen-Cheng Liu
   License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
@@ -611,12 +347,6 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   Author:   MB-one
   License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0
   Source:   https://commons.wikimedia.org/wiki/File:Burberrys_Trenchcoat.jpg
-  Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
-
-  Title:    2002 Junya Watanabe for Comme des Garçons jacket, blue denim jeans patchwork 01
-  Author:   Staff photographer for the Rhode Island School of Design Museum of Art
-  License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
-  Source:   https://commons.wikimedia.org/wiki/File:2002_Junya_Watanabe_for_Comme_des_Gar%C3%A7ons_jacket,_blue_denim_jeans_patchwork_01.jpg
   Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
 
   Title:    2009 Junya Watanabe for Comme des Garcons ensemble, printed cotton 01
@@ -732,3 +462,201 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   License:  CC0 - http://creativecommons.org/publicdomain/zero/1.0/deed.en
   Source:   https://commons.wikimedia.org/wiki/File:2001_Yoshiki_Hishinuma_Leaf_Ensemble_02.jpg
   Modified: yes - cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Dior Homme Suit
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/11091800614
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Dior Jeans by Hedi Slimane
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/18023775304
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Black Burberry Suit
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/13972948504
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Gucci Boots
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/13993154123
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Prada Leather Jacket
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/21145682491
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Versace Silk Print Shirt
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/13939082174
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Vintage Versace Shirt
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/16458843383
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Yves Saint Laurent leopard print loafers
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Yves_Saint_Laurent_leopard_print_loafers.jpg
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Moschino / Men
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/16279646116
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Coat designed by Alexander McQueen for David Bowie
+  Author:   Vladimir
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Coat_designed_by_Alexander_McQueen_for_David_Bowie.jpg
+  Modified: yes - cropped, center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Coat made of silk, Alexander McQueen, Savage Beauty
+  Author:   Malcolm Murdoch
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Coat_made_of_silk%2C_Alexander_McQueen%2C_Savage_Beauty.jpg
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    2023-07-15-Balenciaga-Arena
+  Author:   Mossmoon
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2023-07-15-Balenciaga-Arena.jpg
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    2023-07-15-Balenciaga-High
+  Author:   Mossmoon
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2023-07-15-Balenciaga-High.jpg
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, resized, converted to WebP, shown in black and white
+
+  Title:    2023-07-15-Balenciaga-Triple-S-2
+  Author:   Mossmoon
+  License:  CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2023-07-15-Balenciaga-Triple-S-2.jpg
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Helmut Lang jeans
+  Author:   Kent Wang
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://www.flickr.com/photos/27454212@N00/30595088
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, resized, converted to WebP, shown in black and white
+
+  Title:    Helmut Lang, 4 months
+  Author:   Kent Wang
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://www.flickr.com/photos/27454212@N00/91125378
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, resized, converted to WebP, shown in black and white
+
+  Title:    Rick Owens Geobasket sneaker
+  Author:   Reddeleon
+  License:  CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Rick_Owens_Geobasket_sneaker.jpg
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, resized, converted to WebP, shown in black and white
+
+  Title:    Yohji Yamamoto wool suit c 1990
+  Author:   ellenm1
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:Yohji_Yamamoto_wool_suit_c_1990.jpg
+  Modified: yes - cropped, center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Finally Chesthair, 1997. Walter Van Beirendonck
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://www.flickr.com/photos/44124408791@N01/4120452154
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    1998 Walter Van Beirendonck 'Wolf Highshoe' trainers
+  Author:   we-make-money-not-art
+  License:  CC BY-SA 2.0 - https://creativecommons.org/licenses/by-sa/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:1998_Walter_Van_Beirendonck_%27Wolf_Highshoe%27_trainers.jpg
+  Modified: yes - padded to 3:4 with a blurred copy of the photo, resized, converted to WebP, shown in black and white
+
+  Title:    2012 Walter van Beirendonck look from 'Cloud 9' collection
+  Author:   Rosa Menkman
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2012_Walter_van_Beirendonck_look_from_%27Cloud_9%27_collection.jpg
+  Modified: yes - cropped, padded to 3:4 with a blurred copy of the photo, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    2011 Walter van Beirendonck look from 'Hand on Heart' collection
+  Author:   Rosa Menkman
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:2011_Walter_van_Beirendonck_look_from_%27Hand_on_Heart%27_collection.jpg
+  Modified: yes - cropped, padded to 3:4 with a blurred copy of the photo, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    1994 Walter van Beirendonck look from 'Robinet d'Amour' (Labours of Love) collection
+  Author:   Rosa Menkman
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://commons.wikimedia.org/wiki/File:1994_Walter_van_Beirendonck_look_from_%27Robinet_d%27Amour%27_%28Labours_of_Love%29_collection.jpg
+  Modified: yes - cropped, center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Jean Paul Gaultier Homme Dress Shirt
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/48215007366
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Psychadelic Dr Martens
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/14879269075
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Barbour International
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/11983494293
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Barbour Loden Coat
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/8394780985
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    chuck-taylor
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/14303365145
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Plaid Converse / Made in USA
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/14692791588
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Green Cardigan by Polo RL
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/15168022883
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Ralph Lauren Purple Label Floral
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/14692626450
+  Modified: yes - center-cropped to 3:4, resized, converted to WebP, shown in black and white
+
+  Title:    Double RL Denim
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/14198351081
+  Modified: yes - center-cropped to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    RRL Cardigan / Double RL Wool Jumper
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/15167496454
+  Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white

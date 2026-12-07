@@ -1,6 +1,9 @@
 // Sample items for the game, using the test photos in public/images/test.
 // Each item: one photo, its brand, a short description, what kind of piece it is
 // (picks the answer options, see src/lib/game/categories.ts) and the modes it fits.
+//
+// Balance: about 70% menswear, 30% womenswear. Women's pieces stay mainly for brands
+// with no open-licensed men's photos yet. Dior photos are Hedi Slimane era Dior Homme only.
 
 import type { Item } from "@/lib/game/types";
 
@@ -8,30 +11,12 @@ import type { Item } from "@/lib/game/types";
 export const SAMPLE_ITEMS: Item[] = [
   // Comme des Garçons
   {
-    id: "cdg_03",
-    image: "/images/test/p_11f3f261bb.webp",
-    brand: "Comme des Garçons",
-    piece: "dress in red, white and blue",
-    category: "dress",
-    group: "cdg_red_white_blue_dress",
-    modes: ["avant-garde"],
-  },
-  {
     id: "cdg_04",
     image: "/images/test/p_409f2fccf9.webp",
     brand: "Comme des Garçons",
     piece: "jumper dress, 1983-84",
     category: "dress",
     group: "cdg_jumper_dress",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "cdg_06",
-    image: "/images/test/p_370e0e37cb.webp",
-    brand: "Comme des Garçons",
-    piece: "white ruffled dress, 1997",
-    category: "dress",
-    group: "cdg_white_dress",
     modes: ["avant-garde"],
   },
   {
@@ -43,36 +28,9 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "cdg_lumps_and_bumps",
     modes: ["avant-garde"],
   },
-  {
-    id: "cdg_09",
-    image: "/images/test/p_2857272022.webp",
-    brand: "Comme des Garçons",
-    piece: "cage dresses, Met exhibition",
-    category: "dress",
-    group: "cdg_cage_dresses",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "cdg_11",
-    image: "/images/test/p_db4344ea32.webp",
-    brand: "Comme des Garçons",
-    piece: "printed tee with sequined sleeves, 2008",
-    category: "tops",
-    group: "cdg_hairstyles_tee",
-    modes: ["avant-garde"],
-  },
 
 
   // Rick Owens
-  {
-    id: "rick_owens_01",
-    image: "/images/test/p_bf2bcf6b56.webp",
-    brand: "Rick Owens",
-    piece: "woman's leather jacket, 2008",
-    category: "outerwear",
-    group: "rick_jacket_2008",
-    modes: ["avant-garde"],
-  },
   {
     id: "rick_owens_02",
     image: "/images/test/p_9445076c45.webp",
@@ -125,6 +83,15 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "Dunk high sneakers",
     category: "footwear",
     group: "rick_dunks",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "rick_owens_09",
+    image: "/images/test/p_cec527e113.webp",
+    brand: "Rick Owens",
+    piece: "Geobasket sneakers",
+    category: "footwear",
+    group: "rick_owens_09",
     modes: ["avant-garde"],
   },
 
@@ -185,7 +152,7 @@ export const SAMPLE_ITEMS: Item[] = [
     modes: ["avant-garde"],
   },
 
-  // --- Added from Wikimedia Commons (museum and owner photos) ---
+  // --- Added from Wikimedia Commons and Flickr (museum and owner photos) ---
 
 
   // Dries Van Noten
@@ -198,54 +165,9 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "dries_van_noten_01",
     modes: ["avant-garde"],
   },
-  {
-    id: "dries_van_noten_02",
-    image: "/images/test/p_6f2ea15102.webp",
-    brand: "Dries Van Noten",
-    piece: "printed silk dress, 2008",
-    category: "dress",
-    group: "dries_van_noten_02",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "dries_van_noten_03",
-    image: "/images/test/p_ca3c365727.webp",
-    brand: "Dries Van Noten",
-    piece: "tulip-print coat",
-    category: "outerwear",
-    group: "dries_van_noten_03",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "dries_van_noten_04",
-    image: "/images/test/p_16a61e9e63.webp",
-    brand: "Dries Van Noten",
-    piece: "layered ensemble",
-    category: "dress",
-    group: "dries_van_noten_04",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "dries_van_noten_05",
-    image: "/images/test/p_e909959862.webp",
-    brand: "Dries Van Noten",
-    piece: "jacquard ensemble",
-    category: "dress",
-    group: "dries_van_noten_05",
-    modes: ["avant-garde"],
-  },
 
 
   // Maison Margiela
-  {
-    id: "maison_margiela_01",
-    image: "/images/test/p_16f4c035c6.webp",
-    brand: "Maison Margiela",
-    piece: "red coat over white dress, AW 1997-98",
-    category: "outerwear",
-    group: "maison_margiela_01",
-    modes: ["avant-garde"],
-  },
   {
     id: "maison_margiela_02",
     image: "/images/test/p_2f1dd4cfee.webp",
@@ -255,45 +177,9 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "maison_margiela_02",
     modes: ["avant-garde"],
   },
-  {
-    id: "maison_margiela_03",
-    image: "/images/test/p_6acfae659e.webp",
-    brand: "Maison Margiela",
-    piece: "Artisanal top made from nylon stockings, AW 2005",
-    category: "tops",
-    group: "maison_margiela_03",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "maison_margiela_04",
-    image: "/images/test/p_a4021b69f0.webp",
-    brand: "Maison Margiela",
-    piece: "fringed dress, 2009",
-    category: "dress",
-    group: "maison_margiela_04",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "maison_margiela_05",
-    image: "/images/test/p_3d3fe5ea0f.webp",
-    brand: "Maison Margiela",
-    piece: "sequin and fringe evening dress, SS 2012",
-    category: "dress",
-    group: "maison_margiela_05",
-    modes: ["avant-garde"],
-  },
 
 
   // Issey Miyake
-  {
-    id: "issey_miyake_01",
-    image: "/images/test/p_9a10b1096f.webp",
-    brand: "Issey Miyake",
-    piece: "black pleated polyester ensemble, 2004",
-    category: "dress",
-    group: "issey_miyake_01",
-    modes: ["avant-garde"],
-  },
   {
     id: "issey_miyake_02",
     image: "/images/test/p_4fbb601f2c.webp",
@@ -301,24 +187,6 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "Gunpowder dress with Cai Guo-Qiang, 1998",
     category: "dress",
     group: "issey_miyake_02",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "issey_miyake_03",
-    image: "/images/test/p_866f437561.webp",
-    brand: "Issey Miyake",
-    piece: "sheer layered gown",
-    category: "dress",
-    group: "issey_miyake_03",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "issey_miyake_04",
-    image: "/images/test/p_7174f29fa2.webp",
-    brand: "Issey Miyake",
-    piece: "indigo batik dress, Summer 1984",
-    category: "dress",
-    group: "issey_miyake_04",
     modes: ["avant-garde"],
   },
   {
@@ -334,80 +202,17 @@ export const SAMPLE_ITEMS: Item[] = [
 
   // Jean Paul Gaultier
   {
-    id: "jean_paul_gaultier_01",
-    image: "/images/test/p_2800574c40.webp",
+    id: "jean_paul_gaultier_06",
+    image: "/images/test/p_e890b18a67.webp",
     brand: "Jean Paul Gaultier",
-    piece: "optical-stripe pantsuit, SS 1996",
-    category: "tailoring",
-    group: "jean_paul_gaultier_01",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "jean_paul_gaultier_02",
-    image: "/images/test/p_f534963f8f.webp",
-    brand: "Jean Paul Gaultier",
-    piece: "cone-bra dress",
-    category: "dress",
-    group: "jean_paul_gaultier_02",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "jean_paul_gaultier_03",
-    image: "/images/test/p_7e52c693ad.webp",
-    brand: "Jean Paul Gaultier",
-    piece: "cage corset",
+    piece: "men's floral print shirt",
     category: "tops",
-    group: "jean_paul_gaultier_03",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "jean_paul_gaultier_04",
-    image: "/images/test/p_a6293d765f.webp",
-    brand: "Jean Paul Gaultier",
-    piece: "striped sailor sweater and wide trousers",
-    category: "dress",
-    group: "jean_paul_gaultier_04",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "jean_paul_gaultier_05",
-    image: "/images/test/p_354d45c894.webp",
-    brand: "Jean Paul Gaultier",
-    piece: "double-breasted navy coat dress",
-    category: "dress",
-    group: "jean_paul_gaultier_05",
+    group: "jean_paul_gaultier_06",
     modes: ["avant-garde"],
   },
 
 
   // Yohji Yamamoto
-  {
-    id: "yohji_yamamoto_01",
-    image: "/images/test/p_da3cfd3a2c.webp",
-    brand: "Yohji Yamamoto",
-    piece: "wooden-slat top and skirt, AW 1991-92",
-    category: "dress",
-    group: "yohji_yamamoto_01",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "yohji_yamamoto_02",
-    image: "/images/test/p_136eaad973.webp",
-    brand: "Yohji Yamamoto",
-    piece: "printed dress",
-    category: "dress",
-    group: "yohji_yamamoto_02",
-    modes: ["avant-garde"],
-  },
-  {
-    id: "yohji_yamamoto_03",
-    image: "/images/test/p_463dff2d1c.webp",
-    brand: "Yohji Yamamoto",
-    piece: "polyester gown, 1998",
-    category: "dress",
-    group: "yohji_yamamoto_03",
-    modes: ["avant-garde"],
-  },
   {
     id: "yohji_yamamoto_04",
     image: "/images/test/p_20168a1b52.webp",
@@ -418,92 +223,38 @@ export const SAMPLE_ITEMS: Item[] = [
     modes: ["avant-garde"],
   },
   {
-    id: "yohji_yamamoto_05",
-    image: "/images/test/p_0f94361680.webp",
+    id: "yohji_yamamoto_06",
+    image: "/images/test/p_61ad0edc13.webp",
     brand: "Yohji Yamamoto",
-    piece: "wool and silk jacket and skirt, AW 2003-04",
+    piece: "men's pinstripe wool suit, c. 1990",
     category: "tailoring",
-    group: "yohji_yamamoto_05",
+    group: "yohji_yamamoto_06",
     modes: ["avant-garde"],
   },
 
 
   // Alexander McQueen
   {
-    id: "alexander_mcqueen_01",
-    image: "/images/test/p_b4651b32af.webp",
+    id: "alexander_mcqueen_05",
+    image: "/images/test/p_67f1f066d0.webp",
     brand: "Alexander McQueen",
-    piece: "gilded feather coat, Savage Beauty",
+    piece: "Union Jack coat made for David Bowie",
     category: "outerwear",
-    group: "alexander_mcqueen_01",
+    group: "alexander_mcqueen_05",
     modes: ["luxury"],
   },
   {
-    id: "alexander_mcqueen_02",
-    image: "/images/test/p_085a390849.webp",
+    id: "alexander_mcqueen_06",
+    image: "/images/test/p_b0f11a05d7.webp",
     brand: "Alexander McQueen",
-    piece: "open-back tailored dress",
-    category: "dress",
-    group: "alexander_mcqueen_02",
-    modes: ["luxury"],
-  },
-  {
-    id: "alexander_mcqueen_03",
-    image: "/images/test/p_8cac3aa175.webp",
-    brand: "Alexander McQueen",
-    piece: "embroidered silk dress",
-    category: "dress",
-    group: "alexander_mcqueen_03",
-    modes: ["luxury"],
-  },
-  {
-    id: "alexander_mcqueen_04",
-    image: "/images/test/p_01a6d30c9f.webp",
-    brand: "Alexander McQueen",
-    piece: "printed panel dress",
-    category: "dress",
-    group: "alexander_mcqueen_04",
+    piece: "pink silk frock coat with thorn print",
+    category: "outerwear",
+    group: "alexander_mcqueen_06",
     modes: ["luxury"],
   },
 
 
   // Vivienne Westwood
-  {
-    id: "vivienne_westwood_01",
-    image: "/images/test/p_9841388d3c.webp",
-    brand: "Vivienne Westwood",
-    piece: "Pirates dress and sash, 1981",
-    category: "dress",
-    group: "vivienne_westwood_01",
-    modes: ["luxury"],
-  },
-  {
-    id: "vivienne_westwood_02",
-    image: "/images/test/p_c940635489.webp",
-    brand: "Vivienne Westwood",
-    piece: "evening dress inspired by Elizabeth I, 1997",
-    category: "dress",
-    group: "vivienne_westwood_02",
-    modes: ["luxury"],
-  },
-  {
-    id: "vivienne_westwood_03",
-    image: "/images/test/p_cf62bed10a.webp",
-    brand: "Vivienne Westwood",
-    piece: "Watteau evening dress, 1996",
-    category: "dress",
-    group: "vivienne_westwood_03",
-    modes: ["luxury"],
-  },
-  {
-    id: "vivienne_westwood_04",
-    image: "/images/test/p_a871fee54d.webp",
-    brand: "Vivienne Westwood",
-    piece: "Anglomania check dress",
-    category: "dress",
-    group: "vivienne_westwood_04",
-    modes: ["luxury"],
-  },
   {
     id: "vivienne_westwood_05",
     image: "/images/test/p_c22314baf9.webp",
@@ -517,69 +268,42 @@ export const SAMPLE_ITEMS: Item[] = [
 
   // Moschino
   {
-    id: "moschino_01",
-    image: "/images/test/p_981a98da0c.webp",
+    id: "moschino_04",
+    image: "/images/test/p_7944d5706f.webp",
     brand: "Moschino",
-    piece: "sequined Florence-view jacket, Cruise Me Baby",
+    piece: "men's padded jacket with knit sleeves",
     category: "outerwear",
-    group: "moschino_01",
-    modes: ["luxury"],
-  },
-  {
-    id: "moschino_02",
-    image: "/images/test/p_fe9f05fe0e.webp",
-    brand: "Moschino",
-    piece: "green belted coat",
-    category: "outerwear",
-    group: "moschino_02",
-    modes: ["luxury"],
-  },
-  {
-    id: "moschino_03",
-    image: "/images/test/p_ce8acf7838.webp",
-    brand: "Moschino",
-    piece: "leather flared skirt",
-    category: "bottoms",
-    group: "moschino_03",
+    group: "moschino_04",
     modes: ["luxury"],
   },
 
 
   // Balenciaga
   {
-    id: "balenciaga_01",
-    image: "/images/test/p_f49c8e9e0f.webp",
+    id: "balenciaga_05",
+    image: "/images/test/p_86d555c397.webp",
     brand: "Balenciaga",
-    piece: "black boucle sack dress, 1957",
-    category: "dress",
-    group: "balenciaga_01",
+    piece: "white Arena high-top sneakers",
+    category: "footwear",
+    group: "balenciaga_05",
     modes: ["luxury"],
   },
   {
-    id: "balenciaga_02",
-    image: "/images/test/p_970620f25f.webp",
+    id: "balenciaga_06",
+    image: "/images/test/p_2cc7a00fc5.webp",
     brand: "Balenciaga",
-    piece: "black lace babydoll dress, 1958",
-    category: "dress",
-    group: "balenciaga_02",
+    piece: "patchwork leather high-top sneakers",
+    category: "footwear",
+    group: "balenciaga_06",
     modes: ["luxury"],
   },
   {
-    id: "balenciaga_03",
-    image: "/images/test/p_18366150c0.webp",
+    id: "balenciaga_07",
+    image: "/images/test/p_d6ac564023.webp",
     brand: "Balenciaga",
-    piece: "embroidered strapless evening gown",
-    category: "dress",
-    group: "balenciaga_03",
-    modes: ["luxury"],
-  },
-  {
-    id: "balenciaga_04",
-    image: "/images/test/p_99fc325bb4.webp",
-    brand: "Balenciaga",
-    piece: "two strapless evening gowns",
-    category: "dress",
-    group: "balenciaga_04",
+    piece: "Triple S sneakers",
+    category: "footwear",
+    group: "balenciaga_07",
     modes: ["luxury"],
   },
 
@@ -624,9 +348,27 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "barbour_01",
     modes: ["everyday"],
   },
+  {
+    id: "barbour_02",
+    image: "/images/test/p_7560479f05.webp",
+    brand: "Barbour",
+    piece: "waxed motorcycle jacket",
+    category: "outerwear",
+    group: "barbour_02",
+    modes: ["everyday"],
+  },
+  {
+    id: "barbour_03",
+    image: "/images/test/p_523b744bf6.webp",
+    brand: "Barbour",
+    piece: "green loden coat",
+    category: "outerwear",
+    group: "barbour_03",
+    modes: ["everyday"],
+  },
 
 
-  // --- Mode rework: everyday basics (one photo per brand) ---
+  // --- Mode rework: everyday basics ---
 
 
   // Carhartt
@@ -675,6 +417,24 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "converse_01",
     modes: ["everyday"],
   },
+  {
+    id: "converse_02",
+    image: "/images/test/p_4371ef4b1a.webp",
+    brand: "Converse",
+    piece: "black leather high-tops",
+    category: "footwear",
+    group: "converse_02",
+    modes: ["everyday"],
+  },
+  {
+    id: "converse_03",
+    image: "/images/test/p_bb9e3fc85c.webp",
+    brand: "Converse",
+    piece: "plaid high-tops",
+    category: "footwear",
+    group: "converse_03",
+    modes: ["everyday"],
+  },
 
 
   // Dr. Martens
@@ -685,6 +445,15 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "oxblood lace-up boots",
     category: "footwear",
     group: "dr_martens_01",
+    modes: ["everyday"],
+  },
+  {
+    id: "dr_martens_02",
+    image: "/images/test/p_7fadfc83b8.webp",
+    brand: "Dr. Martens",
+    piece: "heat-print lace-up boots",
+    category: "footwear",
+    group: "dr_martens_02",
     modes: ["everyday"],
   },
 
@@ -759,6 +528,42 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "ralph_lauren_01",
     modes: ["everyday"],
   },
+  {
+    id: "ralph_lauren_02",
+    image: "/images/test/p_2a982119a8.webp",
+    brand: "Ralph Lauren",
+    piece: "plaid wool cardigan",
+    category: "tops",
+    group: "ralph_lauren_02",
+    modes: ["everyday"],
+  },
+  {
+    id: "ralph_lauren_03",
+    image: "/images/test/p_ab7298602e.webp",
+    brand: "Ralph Lauren",
+    piece: "Purple Label floral shirt",
+    category: "tops",
+    group: "ralph_lauren_03",
+    modes: ["everyday"],
+  },
+  {
+    id: "ralph_lauren_04",
+    image: "/images/test/p_ce9fe0834b.webp",
+    brand: "Ralph Lauren",
+    piece: "Double RL denim jacket",
+    category: "outerwear",
+    group: "ralph_lauren_04",
+    modes: ["everyday"],
+  },
+  {
+    id: "ralph_lauren_05",
+    image: "/images/test/p_68415120f4.webp",
+    brand: "Ralph Lauren",
+    piece: "Double RL wool cardigan",
+    category: "tops",
+    group: "ralph_lauren_05",
+    modes: ["everyday"],
+  },
 
 
   // Lacoste
@@ -821,7 +626,7 @@ export const SAMPLE_ITEMS: Item[] = [
   },
 
 
-  // --- Mode rework: luxury houses (one photo per brand) ---
+  // --- Mode rework: luxury houses ---
 
 
   // Chanel
@@ -838,24 +643,33 @@ export const SAMPLE_ITEMS: Item[] = [
 
   // Dior
   {
-    id: "dior_01",
-    image: "/images/test/p_a11ef00c13.webp",
+    id: "dior_02",
+    image: "/images/test/p_29e9a51c03.webp",
     brand: "Dior",
-    piece: "pink silk dress, Spring 1948",
-    category: "dress",
-    group: "dior_01",
+    piece: "Dior Homme slim suit, Hedi Slimane era",
+    category: "tailoring",
+    group: "dior_02",
+    modes: ["luxury"],
+  },
+  {
+    id: "dior_03",
+    image: "/images/test/p_c2fb61db9a.webp",
+    brand: "Dior",
+    piece: "Dior Homme coated skinny jeans by Hedi Slimane",
+    category: "bottoms",
+    group: "dior_03",
     modes: ["luxury"],
   },
 
 
   // Yves Saint Laurent
   {
-    id: "yves_saint_laurent_01",
-    image: "/images/test/p_0b76a4b11e.webp",
+    id: "yves_saint_laurent_02",
+    image: "/images/test/p_2ad757033f.webp",
     brand: "Yves Saint Laurent",
-    piece: "velvet and taffeta evening dress",
-    category: "dress",
-    group: "yves_saint_laurent_01",
+    piece: "leopard-print pony hair loafers",
+    category: "footwear",
+    group: "yves_saint_laurent_02",
     modes: ["luxury"],
   },
 
@@ -874,24 +688,33 @@ export const SAMPLE_ITEMS: Item[] = [
 
   // Gucci
   {
-    id: "gucci_01",
-    image: "/images/test/p_adad3d8c5a.webp",
+    id: "gucci_02",
+    image: "/images/test/p_d35c8bef81.webp",
     brand: "Gucci",
-    piece: "evening ensemble, Fall 2004",
-    category: "dress",
-    group: "gucci_01",
+    piece: "black leather zip ankle boots",
+    category: "footwear",
+    group: "gucci_02",
     modes: ["luxury"],
   },
 
 
   // Versace
   {
-    id: "versace_01",
-    image: "/images/test/p_8d3287ef6b.webp",
+    id: "versace_02",
+    image: "/images/test/p_1150d69289.webp",
     brand: "Versace",
-    piece: "printed evening dress",
-    category: "dress",
-    group: "versace_01",
+    piece: "Gianni Versace silk shirt with portrait print",
+    category: "tops",
+    group: "versace_02",
+    modes: ["luxury"],
+  },
+  {
+    id: "versace_03",
+    image: "/images/test/p_52d159713e.webp",
+    brand: "Versace",
+    piece: "star-print short-sleeve shirt",
+    category: "tops",
+    group: "versace_03",
     modes: ["luxury"],
   },
 
@@ -1030,12 +853,12 @@ export const SAMPLE_ITEMS: Item[] = [
 
   // Prada
   {
-    id: "prada_01",
-    image: "/images/test/p_d5eeff2a1f.webp",
+    id: "prada_02",
+    image: "/images/test/p_2652f46b5b.webp",
     brand: "Prada",
-    piece: "silver leather wedges, 2005",
-    category: "footwear",
-    group: "prada_01",
+    piece: "black leather zip jacket",
+    category: "outerwear",
+    group: "prada_02",
     modes: ["luxury"],
   },
 
@@ -1062,21 +885,21 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "burberry_01",
     modes: ["luxury"],
   },
+  {
+    id: "burberry_02",
+    image: "/images/test/p_bdf33d3f79.webp",
+    brand: "Burberry",
+    piece: "black double-breasted suit",
+    category: "tailoring",
+    group: "burberry_02",
+    modes: ["luxury"],
+  },
 
 
-  // --- Mode rework: more avant-garde designers (one photo per brand) ---
+  // --- Mode rework: more avant-garde designers ---
 
 
   // Junya Watanabe
-  {
-    id: "junya_watanabe_01",
-    image: "/images/test/p_27bdc1a66f.webp",
-    brand: "Junya Watanabe",
-    piece: "patchwork denim jacket, 2002",
-    category: "outerwear",
-    group: "junya_watanabe_01",
-    modes: ["avant-garde"],
-  },
   {
     id: "junya_watanabe_02",
     image: "/images/test/p_a40d81c49f.webp",
@@ -1132,6 +955,51 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "padded satin jacket, 2017",
     category: "outerwear",
     group: "walter_van_beirendonck_01",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "walter_van_beirendonck_02",
+    image: "/images/test/p_68d88baaf9.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "\"Finally Chesthair\" printed top, 1997",
+    category: "tops",
+    group: "walter_van_beirendonck_02",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "walter_van_beirendonck_03",
+    image: "/images/test/p_db40199f5f.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "\"Wolf Highshoe\" trainers, 1998",
+    category: "footwear",
+    group: "walter_van_beirendonck_03",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "walter_van_beirendonck_04",
+    image: "/images/test/p_a56c0a8b2c.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "fluffy knit look from \"Cloud 9\", SS 2012",
+    category: "tops",
+    group: "walter_van_beirendonck_04",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "walter_van_beirendonck_05",
+    image: "/images/test/p_77050ffb95.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "fringed knit coat from \"Hand on Heart\", AW 2011-12",
+    category: "outerwear",
+    group: "walter_van_beirendonck_05",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "walter_van_beirendonck_06",
+    image: "/images/test/p_2744ff4937.webp",
+    brand: "Walter Van Beirendonck",
+    piece: "printed sweater from \"Robinet d'Amour\", SS 1994",
+    category: "tops",
+    group: "walter_van_beirendonck_06",
     modes: ["avant-garde"],
   },
 
@@ -1300,6 +1168,27 @@ export const SAMPLE_ITEMS: Item[] = [
     piece: "Leaf ensemble, 2001",
     category: "dress",
     group: "yoshiki_hishinuma_01",
+    modes: ["avant-garde"],
+  },
+
+
+  // Helmut Lang
+  {
+    id: "helmut_lang_01",
+    image: "/images/test/p_ce649b1b14.webp",
+    brand: "Helmut Lang",
+    piece: "raw denim jeans",
+    category: "bottoms",
+    group: "helmut_lang_jeans",
+    modes: ["avant-garde"],
+  },
+  {
+    id: "helmut_lang_02",
+    image: "/images/test/p_16b288d145.webp",
+    brand: "Helmut Lang",
+    piece: "denim jeans after four months of wear",
+    category: "bottoms",
+    group: "helmut_lang_jeans",
     modes: ["avant-garde"],
   },
 ];

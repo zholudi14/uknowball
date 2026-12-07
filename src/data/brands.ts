@@ -155,7 +155,7 @@ export const BRAND_CATEGORIES: Record<Brand, Category[]> = {
   "Thom Browne": ["tops", "bottoms", "outerwear", "tailoring", "footwear"],
   "Undercover": ["dress", "tops", "bottoms", "outerwear", "footwear"],
   "Viktor & Rolf": ["dress", "outerwear", "tailoring"],
-  "Walter Van Beirendonck": ["tops", "outerwear", "tailoring"],
+  "Walter Van Beirendonck": ["tops", "outerwear", "tailoring", "footwear"],
   "Yohji Yamamoto": [...RTW, "footwear"],
   "Yoshiki Hishinuma": ["dress", "tops", "outerwear"],
 
@@ -163,7 +163,7 @@ export const BRAND_CATEGORIES: Record<Brand, Category[]> = {
   "Alaïa": ["dress", "tops", "bottoms", "footwear", "bags"],
   "Alexander McQueen": [...RTW, "footwear", "bags", "accessories"],
   "Balenciaga": [...RTW, "footwear", "bags"],
-  "Burberry": ["outerwear", "tops", "accessories", "bags"],
+  "Burberry": ["outerwear", "tops", "tailoring", "accessories", "bags"],
   "Chanel": [...RTW, "footwear", "bags", "accessories"],
   "Christian Lacroix": ["dress", "tailoring"],
   "Dior": [...RTW, "footwear", "bags", "accessories"],
