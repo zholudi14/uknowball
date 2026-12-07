@@ -660,6 +660,15 @@ export const SAMPLE_ITEMS: Item[] = [
     group: "dior_03",
     modes: ["luxury"],
   },
+  {
+    id: "dior_04",
+    image: "/images/test/p_cab31d0d9a.webp",
+    brand: "Dior",
+    piece: "Dior Homme coated skinny jeans by Hedi Slimane",
+    category: "bottoms",
+    group: "dior_03",
+    modes: ["luxury"],
+  },
 
 
   // Yves Saint Laurent

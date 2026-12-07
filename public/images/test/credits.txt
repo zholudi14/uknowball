@@ -660,3 +660,9 @@ CC0 photos are public domain dedications; credit is given as a courtesy.
   License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
   Source:   https://www.flickr.com/photos/85546319@N04/15167496454
   Modified: yes - padded with the photo's own background color to 3:4, labels, logos and captions blurred, resized, converted to WebP, shown in black and white
+
+  Title:    Dior Jeans by Hedi Sliman
+  Author:   Menswear Market
+  License:  CC BY 2.0 - https://creativecommons.org/licenses/by/2.0/
+  Source:   https://www.flickr.com/photos/85546319@N04/18460293899
+  Modified: yes - padded with the photo's own background color to 3:4, resized, converted to WebP, shown in black and white
